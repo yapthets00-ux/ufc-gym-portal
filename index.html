@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="theme-color" content="#0b0b0d">
+<meta name="color-scheme" content="dark">
+<title>UFC GYM — портал</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0b0d; --surface:#16181d; --surface-2:#1d2027; --line:#2a2e37; --line-2:#3a3f4a;
+  --text:#ffffff; --text-2:#c9ccd3; --muted:#8b919d;
+  --red:#d20a0a; --red-press:#a80808; --red-glow:rgba(210,10,10,.35);
+  --wait:#f0b232; --ok:#38c983; --bad:#ff4d4d; --done:#5aa9ff;
+  --head:'Oswald','Roboto Condensed','Arial Narrow',sans-serif-condensed,Impact,sans-serif;
+  --body:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --st:max(env(safe-area-inset-top),var(--tg-content-safe-area-inset-top,0px));
+  --sb:max(env(safe-area-inset-bottom),var(--tg-safe-area-inset-bottom,0px));
+  --oct:polygon(29% 0,71% 0,100% 29%,100% 71%,71% 100%,29% 100%,0 71%,0 29%);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text)}
+body{font:400 16px/1.45 var(--body);min-height:100vh;-webkit-font-smoothing:antialiased;overscroll-behavior-y:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.app{max-width:560px;margin:0 auto;overflow-x:clip;padding:calc(var(--st) + 14px) 18px calc(var(--sb) + 28px);min-height:100vh;position:relative}
+.screen{display:none}
+.screen.active{display:block;animation:enter .28s cubic-bezier(.2,.7,.2,1)}
+@keyframes enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.screen.active,.spin{animation:none!important}*{transition:none!important}}
+
+/* ---------- Верхняя строка ---------- */
+.topbar{display:flex;align-items:center;justify-content:space-between;height:32px;margin-bottom:20px}
+.wordmark{font:700 19px/1 var(--head);letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.wordmark i{display:block;width:16px;height:16px;background:var(--red);clip-path:var(--oct)}
+.wordmark span{color:var(--muted);font-weight:500;letter-spacing:.04em}
+.demo{font:600 12px/1 var(--body);color:var(--wait);border:1px solid rgba(240,178,50,.45);padding:6px 10px;border-radius:999px;display:none}
+.is-demo .demo{display:inline-block}
+
+/* ---------- Меню ---------- */
+.hero{position:relative;padding:6px 0 26px}
+.hero svg.octo{position:absolute;right:-92px;top:-40px;width:215px;height:215px;opacity:.9;pointer-events:none}
+.hero h1{font:700 46px/.98 var(--head);text-transform:uppercase;letter-spacing:.01em;margin:0;position:relative;max-width:85%;word-break:break-word}
+.hero p{margin:14px 0 0;color:var(--muted);font-size:15px;position:relative}
+.menu{display:grid;gap:12px}
+.card{position:relative;display:flex;align-items:center;gap:16px;width:100%;min-height:92px;padding:16px 16px 16px 14px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:16px;transition:transform .15s,border-color .15s,background .15s;overflow:hidden}
+.card::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;background:var(--red);border-radius:0 3px 3px 0;transform:scaleY(.0);transition:transform .2s}
+.card:active{transform:scale(.985);background:var(--surface-2)}
+.card:active::before,.card:focus-visible::before{transform:scaleY(1)}
+.card:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.badge{flex:none;width:54px;height:54px;display:grid;place-items:center;background:var(--red);clip-path:var(--oct)}
+.badge svg{width:26px;height:26px}
+.card.locked .badge{background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--line-2)}
+.card.locked .badge svg{opacity:.55}
+.card-body{flex:1;min-width:0}
+.card-title{font:600 21px/1.1 var(--head);text-transform:uppercase;letter-spacing:.02em}
+.card-text{color:var(--muted);font-size:14px;margin-top:4px}
+.card .chev{flex:none;width:22px;height:22px;color:var(--muted)}
+.card .lock{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--wait);margin-top:6px;font-weight:600}
+.card .lock svg{width:13px;height:13px}
+.foot{margin-top:26px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:12px}
+
+/* ---------- Экран раздела ---------- */
+.back{display:none;align-items:center;gap:6px;height:40px;padding:0 12px 0 6px;margin:-6px 0 8px -6px;border:0;background:none;color:var(--text-2);font-weight:600;font-size:15px;border-radius:10px}
+.back svg{width:22px;height:22px}
+.no-tg .back{display:inline-flex}
+.sec-title{font:700 34px/1 var(--head);text-transform:uppercase;margin:0 0 6px;letter-spacing:.01em}
+.sec-sub{color:var(--muted);font-size:14px;margin:0 0 18px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line);margin:0 -18px 20px;padding:0 18px;position:sticky;top:0;background:var(--bg);z-index:5}
+.tab{height:50px;border:0;background:none;font:600 16px/1 var(--head);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);position:relative}
+.tab[aria-selected="true"]{color:var(--text)}
+.tab[aria-selected="true"]::after{content:"";position:absolute;left:18%;right:18%;bottom:-1px;height:3px;background:var(--red);border-radius:3px 3px 0 0}
+.pane{display:none}
+.pane.active{display:block}
+
+/* ---------- Форма ---------- */
+.group{margin-bottom:26px}
+.field,.group,.banner,.note{scroll-margin-top:76px}
+.group-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.step{width:26px;height:26px;display:grid;place-items:center;font:600 14px/1 var(--head);background:var(--surface-2);clip-path:var(--oct);color:var(--text)}
+.group-head h3{margin:0;font:600 17px/1 var(--head);text-transform:uppercase;letter-spacing:.06em}
+.field{margin-bottom:14px}
+.field:last-child{margin-bottom:0}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label.lbl,.lbl{display:block;font-size:14px;font-weight:500;color:var(--text-2);margin:0 0 7px}
+.lbl .req{color:var(--red);margin-left:2px}
+.lbl .opt{color:var(--muted);font-weight:400}
+.inp,select.inp,textarea.inp{width:100%;min-height:52px;padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;font-size:16px;outline:none;transition:border-color .15s,box-shadow .15s;appearance:none;-webkit-appearance:none}
+textarea.inp{min-height:96px;resize:vertical;line-height:1.4}
+select.inp{padding-right:42px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%238b919d' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
+select.inp:invalid,select.inp option[value=""]{color:var(--muted)}
+.inp::placeholder{color:#5e6470}
+.inp:focus{border-color:var(--red);box-shadow:0 0 0 3px var(--red-glow)}
+.inp:disabled{opacity:.5}
+.inp.invalid{border-color:var(--bad);box-shadow:0 0 0 3px rgba(255,77,77,.18)}
+input[type=date].inp{min-height:52px;color-scheme:dark}
+.hint{font-size:13px;color:var(--muted);margin-top:6px}
+.affix{position:relative}
+.affix .inp{padding-right:58px}
+.affix span{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:14px;font-weight:600}
+.hidden{display:none!important}
+
+/* Чипы (радио) */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips label{display:inline-flex;align-items:center;min-height:44px;padding:0 15px;border:1px solid var(--line);background:var(--surface);border-radius:999px;font-size:15px;font-weight:500;color:var(--text-2);transition:all .15s}
+.chips input:checked+label{background:var(--red);border-color:var(--red);color:#fff}
+.chips input:focus-visible+label{outline:2px solid #fff;outline-offset:2px}
+.chips.invalid label{border-color:var(--bad)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--surface);border:1px solid var(--line);padding:5px;border-radius:14px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{min-height:48px;display:grid;place-items:center;text-align:center;padding:4px 6px;font-size:14px;font-weight:600;line-height:1.15;border-radius:10px;color:var(--text-2)}
+.seg input:checked+label{background:var(--surface-2);color:#fff;box-shadow:inset 0 -2px 0 var(--red)}
+
+/* Поиск услуги */
+.search{position:relative}
+.results{position:absolute;left:0;right:0;top:calc(100% + 6px);background:var(--surface-2);border:1px solid var(--line-2);border-radius:12px;max-height:280px;overflow:auto;z-index:20;box-shadow:0 18px 40px rgba(0,0,0,.55);display:none}
+.results.open{display:block}
+.results button{display:flex;justify-content:space-between;gap:10px;width:100%;min-height:48px;padding:12px 14px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;font-size:14px}
+.results button:last-child{border-bottom:0}
+.results button:active{background:var(--line)}
+.results small{color:var(--muted);white-space:nowrap}
+
+/* Калькулятор скидки */
+.calc{display:grid;grid-template-columns:1fr 1fr 1fr;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:4px}
+.calc div{padding:12px 10px;background:var(--surface)}
+.calc div+div{border-left:1px solid var(--line)}
+.calc span{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+.calc strong{font:600 17px/1.1 var(--head);letter-spacing:.02em;word-break:break-word}
+.calc .pct strong{color:var(--red);font-size:22px}
+.note{font-size:14px;border-radius:12px;padding:12px 14px;margin-top:10px;display:none}
+.note.show{display:block}
+.note.err{background:rgba(255,77,77,.1);color:#ff8a8a;border:1px solid rgba(255,77,77,.3)}
+.note.warn{background:rgba(240,178,50,.08);color:#f4c862;border:1px solid rgba(240,178,50,.3)}
+.note.ok{background:rgba(56,201,131,.08);color:#6fe0a8;border:1px solid rgba(56,201,131,.3)}
+
+/* Счётчик */
+.counter{display:grid;grid-template-columns:56px 1fr 56px;gap:8px}
+.counter button{height:56px;border:1px solid var(--line);background:var(--surface);border-radius:12px;font:600 26px/1 var(--head)}
+.counter button:active{background:var(--surface-2)}
+.counter .inp{text-align:center;font:600 26px/1 var(--head);height:56px;min-height:56px;padding:0;-moz-appearance:textfield}
+.counter .inp::-webkit-inner-spin-button,.counter .inp::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.counter button:disabled{opacity:.4}
+.toggle{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:56px;padding:10px 14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;font-size:15px}
+.toggle input{appearance:none;-webkit-appearance:none;flex:none;width:50px;height:30px;border-radius:999px;background:var(--line-2);position:relative;transition:background .2s;margin:0}
+.toggle input::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s}
+.toggle input:checked{background:var(--red)}
+.toggle input:checked::after{transform:translateX(20px)}
+.static{min-height:52px;display:flex;align-items:center;gap:10px;padding:0 14px;border:1px dashed var(--line-2);border-radius:12px;color:var(--text-2);font-weight:600}
+.static svg{width:18px;height:18px;color:var(--ok)}
+
+/* Фото чека */
+.photo{position:relative;display:flex;align-items:center;gap:14px;min-height:76px;padding:12px;border:1px dashed var(--line-2);border-radius:14px;background:var(--surface)}
+.photo input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.photo .ph{flex:none;width:52px;height:52px;border-radius:10px;background:var(--surface-2);display:grid;place-items:center;overflow:hidden}
+.photo .ph svg{width:24px;height:24px;color:var(--muted)}
+.photo .ph img{width:100%;height:100%;object-fit:cover}
+.photo b{display:block;font-weight:600;font-size:15px}
+.photo small{color:var(--muted);font-size:13px}
+.photo .clear{position:relative;z-index:2;margin-left:auto;border:0;background:var(--surface-2);height:40px;padding:0 12px;border-radius:10px;font-size:14px;color:var(--text-2)}
+
+/* Кнопка отправки */
+.submitbar{position:sticky;bottom:0;margin:10px -18px 0;padding:16px 18px calc(var(--sb) + 14px);background:linear-gradient(to top,var(--bg) 70%,rgba(11,11,13,0));z-index:6}
+.btn{width:100%;min-height:56px;border:0;border-radius:14px;background:var(--red);color:#fff;font:600 18px/1 var(--head);text-transform:uppercase;letter-spacing:.06em;display:flex;align-items:center;justify-content:center;gap:10px;transition:background .15s,transform .1s}
+.btn:active{background:var(--red-press);transform:scale(.99)}
+.btn:disabled{opacity:.6}
+.btn.ghost{background:var(--surface);border:1px solid var(--line);color:var(--text)}
+.btn.ghost:active{background:var(--surface-2)}
+.spin{width:18px;height:18px;border:2.5px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:rot .7s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.banner{display:none;margin-bottom:18px;padding:14px;border-radius:12px;background:rgba(255,77,77,.1);border:1px solid rgba(255,77,77,.35);color:#ffb0b0;font-size:15px}
+.banner.show{display:block}
+
+/* ---------- История ---------- */
+.hist-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;color:var(--muted);font-size:14px}
+.refresh{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 12px;border:1px solid var(--line);background:var(--surface);border-radius:10px;font-size:14px;font-weight:600;color:var(--text-2)}
+.refresh svg{width:16px;height:16px}
+.list{display:grid;gap:10px}
+.item{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 14px 13px}
+.item-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.item h4{margin:0;font-size:16px;font-weight:600;line-height:1.3}
+.item .sub{color:var(--text-2);font-size:14px;margin-top:3px;line-height:1.35}
+.item .meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;color:var(--muted);font-size:13px}
+.item .amt{font:600 17px/1 var(--head);white-space:nowrap;letter-spacing:.02em}
+.item a{color:var(--done);text-decoration:none;font-weight:600}
+.pill{flex:none;display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap;background:rgba(255,255,255,.06);color:var(--text-2)}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.pill.wait{color:var(--wait);background:rgba(240,178,50,.1)}
+.pill.ok{color:var(--ok);background:rgba(56,201,131,.1)}
+.pill.bad{color:var(--bad);background:rgba(255,77,77,.1)}
+.pill.done{color:var(--done);background:rgba(90,169,255,.1)}
+.pill.muted{color:var(--muted)}
+.skel{height:96px;border-radius:14px;background:linear-gradient(90deg,var(--surface) 0%,var(--surface-2) 50%,var(--surface) 100%);background-size:200% 100%;animation:sh 1.2s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+.empty{text-align:center;padding:40px 10px;color:var(--muted)}
+.empty b{display:block;color:var(--text);font:600 20px/1.2 var(--head);text-transform:uppercase;margin-bottom:6px}
+
+/* ---------- Центральные экраны: успех, нет доступа, ошибка ---------- */
+.center{text-align:center;padding-top:8vh}
+.big-oct{width:112px;height:112px;margin:0 auto 26px;display:grid;place-items:center;background:var(--red);clip-path:var(--oct)}
+.big-oct svg{width:50px;height:50px}
+.big-oct.dim{background:var(--surface-2)}
+.center h2{font:700 34px/1.02 var(--head);text-transform:uppercase;margin:0 0 12px}
+.center p{color:var(--text-2);margin:0 auto 22px;max-width:340px}
+.code{display:inline-block;font:600 22px/1 var(--head);letter-spacing:.06em;padding:12px 18px;border:1px solid var(--line-2);border-radius:12px;margin-bottom:22px;background:var(--surface)}
+.idbox{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:360px;margin:0 auto 14px;padding:10px 10px 10px 18px;background:var(--surface);border:1px solid var(--line-2);border-radius:14px}
+.idbox b{font:600 26px/1 var(--head);letter-spacing:.06em}
+.idbox button{height:44px;padding:0 14px;border:0;border-radius:10px;background:var(--red);color:#fff;font-weight:600;font-size:14px}
+.stack{display:grid;gap:10px;max-width:360px;margin:0 auto}
+.loader{display:grid;place-items:center;min-height:70vh}
+.loader .big-oct{animation:pulse 1.1s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(.9);opacity:.7}}
+.toast{position:fixed;left:50%;bottom:calc(var(--sb) + 90px);transform:translateX(-50%) translateY(20px);background:#fff;color:#0b0b0d;padding:12px 18px;border-radius:12px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:all .25s;z-index:50;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- Загрузка -->
+  <section class="screen active" id="s-loading">
+    <div class="loader"><div class="big-oct"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></div></div>
+  </section>
+
+  <!-- Меню -->
+  <section class="screen" id="s-menu">
+    <div class="topbar"><div class="wordmark"><i></i>UFC GYM <span>Ташкент</span></div><div class="demo">Демо-режим</div></div>
+    <div class="hero">
+      <svg class="octo" viewBox="0 0 100 100" aria-hidden="true"><polygon points="29,2 71,2 98,29 98,71 71,98 29,98 2,71 2,29" fill="none" stroke="#d20a0a" stroke-width="1.2" opacity=".55"/><polygon points="33,12 67,12 88,33 88,67 67,88 33,88 12,67 12,33" fill="none" stroke="#2a2e37" stroke-width="1"/></svg>
+      <h1 id="hello">Привет</h1>
+      <p>Что оформляем?</p>
+    </div>
+    <nav class="menu" id="menu"></nav>
+    <div class="foot"><span id="foot-id"></span><span id="foot-name"></span></div>
+  </section>
+
+  <!-- Заявка на скидку -->
+  <section class="screen" id="s-discount" data-section="discount">
+    <button class="back" data-back type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg>Меню</button>
+    <h2 class="sec-title">Заявка на скидку</h2>
+    <p class="sec-sub">Заявка уйдёт на согласование в Telegram</p>
+    <div class="tabs" role="tablist"><button class="tab" role="tab" data-tab="form" aria-selected="true">Новая заявка</button><button class="tab" role="tab" data-tab="history" aria-selected="false">История</button></div>
+    <div class="pane active" data-pane="form">
+      <form id="f-discount" novalidate autocomplete="off">
+        <div class="banner" role="alert"></div>
+        <div class="group">
+          <div class="group-head"><span class="step">1</span><h3>Менеджер</h3></div>
+          <div class="field">
+            <label class="lbl" for="d-manager">Кто оформляет<span class="req">*</span></label>
+            <select class="inp" id="d-manager" required></select>
+          </div>
+          <div class="field hidden" id="d-manager-other-f">
+            <input class="inp" id="d-manager-other" maxlength="120" placeholder="Введите имя менеджера">
+          </div>
+        </div>
+        <div class="group">
+          <div class="group-head"><span class="step">2</span><h3>Клиент</h3></div>
+          <div class="field">
+            <label class="lbl" for="d-client">ФИО клиента<span class="req">*</span></label>
+            <input class="inp" id="d-client" maxlength="180" placeholder="Иванов Иван Иванович" autocomplete="off">
+          </div>
+          <div class="field">
+            <label class="lbl" for="d-phone">Телефон<span class="req">*</span></label>
+            <input class="inp" id="d-phone" type="tel" inputmode="tel" maxlength="20" placeholder="+998 90 123 45 67">
+            <div class="hint">От 9 до 15 цифр, можно с +998</div>
+          </div>
+        </div>
+        <div class="group">
+          <div class="group-head"><span class="step">3</span><h3>Услуга и цена</h3></div>
+          <div class="field search">
+            <label class="lbl" for="d-search">Быстрый поиск</label>
+            <input class="inp" id="d-search" type="search" placeholder="Стандарт 12, массаж, VIP…" autocomplete="off">
+            <div class="results" id="d-results"></div>
+          </div>
+          <div class="field">
+            <label class="lbl" for="d-category">Категория<span class="req">*</span></label>
+            <select class="inp" id="d-category"></select>
+          </div>
+          <div class="field">
+            <label class="lbl" for="d-service">Услуга<span class="req">*</span></label>
+            <select class="inp" id="d-service" disabled><option value="">Сначала выберите категорию</option></select>
+          </div>
+          <div class="hidden" id="d-manual">
+            <div class="field">
+              <label class="lbl" for="d-manual-name">Название услуги<span class="req">*</span></label>
+              <input class="inp" id="d-manual-name" maxlength="220" placeholder="Введите название услуги">
+            </div>
+            <div class="field">
+              <label class="lbl" for="d-manual-price">Полная цена<span class="req">*</span></label>
+              <div class="affix"><input class="inp" id="d-manual-price" inputmode="numeric" placeholder="0"><span>сум</span></div>
+            </div>
+          </div>
+          <div class="row2 field">
+            <div>
+              <label class="lbl" for="d-final">Итоговая цена<span class="req">*</span></label>
+              <input class="inp" id="d-final" inputmode="numeric" placeholder="0" disabled>
+            </div>
+            <div>
+              <label class="lbl" for="d-amount">Сумма скидки</label>
+              <input class="inp" id="d-amount" inputmode="numeric" placeholder="0" disabled>
+            </div>
+          </div>
+          <div class="calc" aria-live="polite">
+            <div><span>Полная цена</span><strong id="d-m-full">0</strong></div>
+            <div><span>Скидка</span><strong id="d-m-disc">0</strong></div>
+            <div class="pct"><span>Процент</span><strong id="d-m-pct">0%</strong></div>
+          </div>
+          <div class="note err" id="d-calc-err"></div>
+          <div class="note warn" id="d-calc-warn"></div>
+        </div>
+        <div class="group">
+          <div class="group-head"><span class="step">4</span><h3>Условия</h3></div>
+          <div class="field">
+            <span class="lbl">Тип оплаты<span class="req">*</span></span>
+            <div class="chips" id="d-pay"></div>
+          </div>
+          <div class="field">
+            <label class="lbl" for="d-approved">С кем согласовано<span class="req">*</span></label>
+            <input class="inp" id="d-approved" maxlength="160" placeholder="Имя или ФИО">
+          </div>
+          <div class="field">
+            <label class="lbl" for="d-reason">Причина скидки<span class="req">*</span></label>
+            <textarea class="inp" id="d-reason" maxlength="500" placeholder="Почему клиенту положена скидка"></textarea>
+          </div>
+          <div class="field">
+            <label class="lbl" for="d-comment">Комментарий <span class="opt">— необязательно</span></label>
+            <textarea class="inp" id="d-comment" maxlength="800" placeholder="Дополнительная информация"></textarea>
+          </div>
+        </div>
+        <div class="submitbar"><button class="btn" type="submit">Отправить заявку</button></div>
+      </form>
+    </div>
+    <div class="pane" data-pane="history"></div>
+  </section>
+
+  <!-- Отчёт ОП -->
+  <section class="screen" id="s-op" data-section="op">
+    <button class="back" data-back type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg>Меню</button>
+    <h2 class="sec-title">Отчёт ОП</h2>
+    <p class="sec-sub">Анкета продажи и фото чека</p>
+    <div class="tabs" role="tablist"><button class="tab" role="tab" data-tab="form" aria-selected="true">Новая продажа</button><button class="tab" role="tab" data-tab="history" aria-selected="false">История</button></div>
+    <div class="pane active" data-pane="form">
+      <form id="f-op" novalidate autocomplete="off">
+        <div class="banner" role="alert"></div>
+        <div class="group">
+          <div class="group-head"><span class="step">1</span><h3>Клиент</h3></div>
+          <div class="field">
+            <label class="lbl" for="o-last">Фамилия<span class="req">*</span></label>
+            <input class="inp" id="o-last" maxlength="200" placeholder="Введите фамилию">
+          </div>
+          <div class="row2 field">
+            <div><label class="lbl" for="o-first">Имя<span class="req">*</span></label><input class="inp" id="o-first" maxlength="200" placeholder="Имя"></div>
+            <div><label class="lbl" for="o-sure">Отчество <span class="opt">— необяз.</span></label><input class="inp" id="o-sure" maxlength="200" placeholder="Отчество"></div>
+          </div>
+          <div class="field">
+            <label class="lbl" for="o-birth">Дата рождения<span class="req">*</span></label>
+            <input class="inp" id="o-birth" type="date" min="1900-01-01">
+          </div>
+          <div class="field">
+            <label class="lbl" for="o-phone">Телефон клиента<span class="req">*</span></label>
+            <input class="inp" id="o-phone" type="tel" inputmode="tel" maxlength="19" placeholder="+998 (__) ___-__-__">
+          </div>
+        </div>
+        <div class="group">
+          <div class="group-head"><span class="step">2</span><h3>Продажа</h3></div>
+          <div class="field">
+            <label class="lbl" for="o-amount">Сумма продажи<span class="req">*</span></label>
+            <div class="affix"><input class="inp" id="o-amount" inputmode="decimal" placeholder="0"><span>UZS</span></div>
+            <div class="hint">Дробную часть можно указать через запятую</div>
+          </div>
+          <div class="field">
+            <label class="lbl" for="o-service">Услуга<span class="req">*</span></label>
+            <select class="inp" id="o-service"></select>
+          </div>
+          <div class="field">
+            <span class="lbl">Вид оплаты<span class="req">*</span></span>
+            <div class="chips" id="o-pay"></div>
+          </div>
+        </div>
+        <div class="group">
+          <div class="group-head"><span class="step">3</span><h3>Дополнительно</h3></div>
+          <div class="field">
+            <label class="lbl" for="o-manager">Менеджер<span class="req">*</span></label>
+            <select class="inp" id="o-manager"></select>
+          </div>
+          <div class="field">
+            <label class="lbl" for="o-comment">Комментарий <span class="opt">— необязательно</span></label>
+            <textarea class="inp" id="o-comment" maxlength="2000" placeholder="Примечание к продаже"></textarea>
+          </div>
+          <div class="field">
+            <span class="lbl">Фото чека <span class="opt">— необязательно</span></span>
+            <div class="photo" id="o-photo">
+              <input type="file" id="o-receipt" accept="image/*" aria-label="Выбрать фото чека">
+              <div class="ph" id="o-ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></div>
+              <div><b id="o-photo-t">Сфотографировать чек</b><small id="o-photo-s">Или выбрать из галереи</small></div>
+              <button type="button" class="clear hidden" id="o-photo-x">Убрать</button>
+            </div>
+          </div>
+        </div>
+        <div class="submitbar"><button class="btn" type="submit">Сохранить продажу</button></div>
+      </form>
+    </div>
+    <div class="pane" data-pane="history"></div>
+  </section>
+
+  <!-- Учёт тренеров -->
+  <section class="screen" id="s-trenery" data-section="trenery">
+    <button class="back" data-back type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg>Меню</button>
+    <h2 class="sec-title">Учёт тренеров</h2>
+    <p class="sec-sub">Заполняйте после каждого группового занятия</p>
+    <div class="tabs" role="tablist"><button class="tab" role="tab" data-tab="form" aria-selected="true">Новая запись</button><button class="tab" role="tab" data-tab="history" aria-selected="false">История</button></div>
+    <div class="pane active" data-pane="form">
+      <div id="t-loading"><div class="skel" style="height:220px;margin-bottom:12px"></div><div class="skel"></div></div>
+      <form id="f-trenery" class="hidden" novalidate autocomplete="off">
+        <div class="banner" role="alert"></div>
+        <div class="group">
+          <div class="group-head"><span class="step">1</span><h3>Занятие</h3></div>
+          <div class="row2 field">
+            <div><label class="lbl" for="t-date">Дата<span class="req">*</span></label><input class="inp" id="t-date" type="date"></div>
+            <div><label class="lbl" for="t-time">Время начала<span class="req">*</span></label><select class="inp" id="t-time"></select></div>
+          </div>
+          <div class="field">
+            <label class="lbl" for="t-klass">Направление<span class="req">*</span></label>
+            <select class="inp" id="t-klass"></select>
+          </div>
+          <div class="field">
+            <label class="lbl" for="t-trainer">Фактический тренер<span class="req">*</span></label>
+            <select class="inp" id="t-trainer"></select>
+          </div>
+        </div>
+        <div class="group">
+          <div class="group-head"><span class="step">2</span><h3>Итог</h3></div>
+          <div class="field">
+            <span class="lbl">Статус занятия<span class="req">*</span></span>
+            <div class="seg" id="t-status">
+              <input type="radio" name="t-status" id="ts1" value="Проведена" checked><label for="ts1">Проведена</label>
+              <input type="radio" name="t-status" id="ts2" value="Отменена"><label for="ts2">Отменена</label>
+              <input type="radio" name="t-status" id="ts3" value="Тренер отсутствовал"><label for="ts3">Тренер отсутствовал</label>
+            </div>
+          </div>
+          <div class="field">
+            <label class="lbl" for="t-count">Количество участников<span class="req">*</span></label>
+            <div class="counter"><button type="button" id="t-minus" aria-label="Меньше">−</button><input class="inp" id="t-count" type="number" inputmode="numeric" min="0" max="500" value="0"><button type="button" id="t-plus" aria-label="Больше">+</button></div>
+          </div>
+          <div class="field">
+            <label class="toggle" for="t-repl"><span>Тренер проводил занятие по замене</span><input type="checkbox" id="t-repl"></label>
+          </div>
+          <div class="field">
+            <label class="lbl" for="t-comment">Комментарий <span class="opt">— необязательно</span></label>
+            <textarea class="inp" id="t-comment" maxlength="500" placeholder="Причина отмены, замена…"></textarea>
+          </div>
+          <div class="field">
+            <span class="lbl">Кто заполнил</span>
+            <div class="static"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span id="t-admin">—</span></div>
+            <div class="hint">Определяется по вашему Telegram</div>
+          </div>
+          <div class="note warn" id="t-zero"></div>
+        </div>
+        <div class="submitbar"><button class="btn" type="submit">Отправить запись</button></div>
+      </form>
+    </div>
+    <div class="pane" data-pane="history"></div>
+  </section>
+
+  <!-- Успех -->
+  <section class="screen" id="s-success">
+    <div class="center">
+      <div class="big-oct"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg></div>
+      <h2 id="ok-title">Готово</h2>
+      <div class="code hidden" id="ok-code"></div>
+      <p id="ok-text"></p>
+      <div class="stack">
+        <button class="btn" id="ok-again" type="button">Ещё одна</button>
+        <button class="btn ghost" id="ok-history" type="button">Открыть историю</button>
+        <button class="btn ghost" id="ok-menu" type="button">В меню</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Нет доступа -->
+  <section class="screen" id="s-noaccess">
+    <button class="back" data-back type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg>Меню</button>
+    <div class="center">
+      <div class="big-oct dim"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg></div>
+      <h2>Нужен доступ</h2>
+      <p id="na-text">Этот раздел открыт только сотрудникам из списка. Отправьте администратору ваш Telegram ID — он добавит вас за минуту.</p>
+      <div class="idbox"><b id="na-id">—</b><button type="button" id="na-copy">Скопировать</button></div>
+      <div class="stack"><button class="btn ghost" id="na-menu" type="button">Вернуться в меню</button></div>
+    </div>
+  </section>
+
+  <!-- Ошибка входа -->
+  <section class="screen" id="s-fatal">
+    <div class="center">
+      <div class="big-oct dim"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M12 7v6M12 16.5v.5"/></svg></div>
+      <h2 id="fatal-title">Не удалось войти</h2>
+      <p id="fatal-text"></p>
+      <div class="stack"><button class="btn" id="fatal-retry" type="button">Попробовать снова</button></div>
+    </div>
+  </section>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+'use strict';
+// =====================================================================
+// НАСТРОЙКА: вставьте сюда адрес веб-приложения Apps Script (…/exec).
+// Пусто → портал работает в демо-режиме на тестовых данных.
+// =====================================================================
+const API_URL = '';
+
+const tg = window.Telegram && window.Telegram.WebApp;
+const INIT_DATA = tg && tg.initData ? tg.initData : '';
+const DEMO = !API_URL || !INIT_DATA;
+const IN_TG = Boolean(INIT_DATA);
+
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const money = new Intl.NumberFormat('ru-RU');
+const fmtMoney = v => money.format(Math.round(Number(v) || 0)) + ' сум';
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+const state = { init: null, screen: 's-loading', stack: [], section: null, success: null, trOptions: null, history: {} };
+
+// ---------------------------------------------------------------------
+// Telegram
+// ---------------------------------------------------------------------
+function setupTelegram() {
+  document.body.classList.toggle('no-tg', !IN_TG);
+  document.body.classList.toggle('is-demo', DEMO);
+  if (!tg) return;
+  try {
+    tg.ready();
+    tg.expand();
+    if (tg.setHeaderColor) tg.setHeaderColor('#0b0b0d');
+    if (tg.setBackgroundColor) tg.setBackgroundColor('#0b0b0d');
+    if (tg.setBottomBarColor) tg.setBottomBarColor('#0b0b0d');
+    if (tg.disableVerticalSwipes) tg.disableVerticalSwipes();
+    if (tg.BackButton) tg.BackButton.onClick(goBack);
+  } catch (_) {}
+}
+const haptic = {
+  tap() { try { tg && tg.HapticFeedback && tg.HapticFeedback.impactOccurred('light'); } catch (_) {} },
+  pick() { try { tg && tg.HapticFeedback && tg.HapticFeedback.selectionChanged(); } catch (_) {} },
+  ok() { try { tg && tg.HapticFeedback && tg.HapticFeedback.notificationOccurred('success'); } catch (_) {} },
+  err() { try { tg && tg.HapticFeedback && tg.HapticFeedback.notificationOccurred('error'); } catch (_) {} }
+};
+
+// ---------------------------------------------------------------------
+// API
+// ---------------------------------------------------------------------
+class ApiError extends Error { constructor(message, code, extra) { super(message); this.code = code || 'ERROR'; Object.assign(this, extra || {}); } }
+
+async function api(action, payload, timeoutMs) {
+  if (DEMO) return demoApi(action, payload || {});
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs || 30000);
+  let response;
+  try {
+    // text/plain — «простой» запрос без CORS preflight; редирект Apps Script fetch проходит сам.
+    response = await fetch(API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action, initData: INIT_DATA, payload: payload || {} }),
+      redirect: 'follow',
+      signal: controller.signal
+    });
+  } catch (e) {
+    clearTimeout(timer);
+    if (e.name === 'AbortError') throw new ApiError('Сервер долго не отвечает. Проверьте интернет и попробуйте ещё раз — дубль не создастся.', 'NETWORK');
+    throw new ApiError('Нет связи с сервером. Проверьте интернет и попробуйте ещё раз.', 'NETWORK');
+  }
+  clearTimeout(timer);
+  let body;
+  try { body = await response.json(); }
+  catch (_) { throw new ApiError('Сервер ответил с ошибкой (' + response.status + '). Попробуйте ещё раз через минуту.', 'SERVER'); }
+  if (!body || !body.ok) {
+    const { ok, error, code, ...extra } = body || {};
+    throw new ApiError(error || 'Не удалось выполнить действие.', code, extra);
+  }
+  return body.data;
+}
+
+const newId = () => {
+  const b = new Uint8Array(12);
+  (window.crypto || window.msCrypto).getRandomValues(b);
+  return Array.from(b, x => x.toString(16).padStart(2, '0')).join('');
+};
+
+// ---------------------------------------------------------------------
+// Навигация
+// ---------------------------------------------------------------------
+function show(id, push) {
+  if (push !== false && state.screen && state.screen !== id && state.screen !== 's-loading') state.stack.push(state.screen);
+  $$('.screen').forEach(s => s.classList.toggle('active', s.id === id));
+  state.screen = id;
+  window.scrollTo(0, 0);
+  if (tg && tg.BackButton) {
+    const showBack = !['s-menu', 's-loading', 's-fatal'].includes(id);
+    try { showBack ? tg.BackButton.show() : tg.BackButton.hide(); } catch (_) {}
+  }
+}
+function goBack() {
+  haptic.tap();
+  const results = $('#d-results');
+  if (results.classList.contains('open')) { results.classList.remove('open'); return; }
+  if (state.screen === 's-success') { show('s-menu', false); state.stack = []; return; }
+  const prev = state.stack.pop() || 's-menu';
+  show(prev === 's-success' ? 's-menu' : prev, false);
+}
+$$('[data-back]').forEach(b => b.addEventListener('click', goBack));
+
+function toast(text) {
+  const t = $('#toast');
+  t.textContent = text;
+  t.classList.add('show');
+  clearTimeout(toast.t);
+  toast.t = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+// ---------------------------------------------------------------------
+// Меню
+// ---------------------------------------------------------------------
+const ICONS = {
+  op: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>',
+  discount: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><path d="m9 15 6-6"/><circle cx="9.5" cy="9.5" r=".6" fill="#fff"/><circle cx="14.5" cy="14.5" r=".6" fill="#fff"/></svg>',
+  trenery: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14" r="7"/><path d="M12 14V10.5M10 3h4M12 3v4M18.5 7.5l1.5-1.5"/></svg>'
+};
+const SECTIONS = [
+  { id: 'op', title: 'Отчёт ОП', text: 'Продажа клиенту и фото чека' },
+  { id: 'discount', title: 'Заявка на скидку', text: 'Согласование цены в Telegram' },
+  { id: 'trenery', title: 'Учёт тренеров', text: 'Групповые занятия и участники' }
+];
+
+function renderMenu() {
+  const d = state.init;
+  const first = (d.user.accessName || d.user.firstName || d.user.name || '').split(/\s+/)[0];
+  $('#hello').textContent = first ? 'Привет, ' + first : 'Привет';
+  $('#foot-id').textContent = 'Telegram ID ' + d.user.id;
+  $('#foot-name').textContent = d.user.accessName || '';
+  $('#menu').innerHTML = SECTIONS.map(s => {
+    const locked = !d.access[s.id];
+    return '<button class="card' + (locked ? ' locked' : '') + '" type="button" data-open="' + s.id + '">' +
+      '<span class="badge">' + ICONS[s.id] + '</span>' +
+      '<span class="card-body"><span class="card-title">' + s.title + '</span><span class="card-text" style="display:block">' + s.text + '</span>' +
+      (locked ? '<span class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Нужен доступ</span>' : '') +
+      '</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></button>';
+  }).join('');
+  $$('[data-open]').forEach(b => b.addEventListener('click', () => { haptic.tap(); openSection(b.dataset.open); }));
+}
+
+function openSection(id) {
+  if (!state.init.access[id]) return showNoAccess(id);
+  state.section = id;
+  show('s-' + id);
+  selectTab(id, 'form');
+  if (id === 'trenery') loadTrenery();
+}
+
+function showNoAccess(section, telegramId) {
+  const title = (SECTIONS.find(s => s.id === section) || {}).title || 'Этот раздел';
+  $('#na-text').textContent = 'Раздел «' + title + '» открыт только сотрудникам из списка доступа. Отправьте администратору ваш Telegram ID — после добавления раздел откроется в течение минуты.';
+  $('#na-id').textContent = telegramId || state.init.user.id;
+  show('s-noaccess');
+}
+$('#na-menu').addEventListener('click', () => { state.stack = []; show('s-menu', false); });
+$('#na-copy').addEventListener('click', async () => {
+  const id = $('#na-id').textContent;
+  try { await navigator.clipboard.writeText(id); toast('Telegram ID скопирован'); haptic.ok(); }
+  catch (_) {
+    const r = document.createRange(); r.selectNodeContents($('#na-id'));
+    const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+    toast('Выделено — скопируйте вручную');
+  }
+});
+
+// ---------------------------------------------------------------------
+// Вкладки и история
+// ---------------------------------------------------------------------
+$$('.tabs').forEach(tabs => tabs.addEventListener('click', e => {
+  const btn = e.target.closest('.tab'); if (!btn) return;
+  haptic.pick();
+  selectTab(tabs.closest('.screen').dataset.section, btn.dataset.tab);
+}));
+function selectTab(section, tab) {
+  const screen = $('#s-' + section);
+  $$('.tab', screen).forEach(t => t.setAttribute('aria-selected', String(t.dataset.tab === tab)));
+  $$('.pane', screen).forEach(p => p.classList.toggle('active', p.dataset.pane === tab));
+  if (tab === 'history') loadHistory(section);
+}
+
+async function loadHistory(section) {
+  const pane = $('#s-' + section + ' [data-pane="history"]');
+  pane.innerHTML = '<div class="list"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>';
+  try {
+    const data = await api(section + '.history', {});
+    renderHistory(section, pane, data.items || []);
+  } catch (e) {
+    if (e.code === 'NO_ACCESS') return showNoAccess(section, e.telegramId);
+    pane.innerHTML = '<div class="banner show">' + esc(e.message) + '</div><button class="btn ghost" type="button" data-reload>Повторить</button>';
+    $('[data-reload]', pane).addEventListener('click', () => loadHistory(section));
+  }
+}
+
+function fmtDateTime(iso) {
+  const d = new Date(iso);
+  if (isNaN(d)) return '';
+  return d.toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Tashkent' }).replace(',', '');
+}
+
+function renderHistory(section, pane, items) {
+  const empty = {
+    discount: ['Заявок пока нет', 'Здесь появятся заявки, которые вы отправите через портал.'],
+    op: ['Продаж пока нет', 'Здесь появятся продажи, которые вы сохраните через портал.'],
+    trenery: ['Записей пока нет', 'Здесь появятся занятия, которые вы отметите через портал.']
+  }[section];
+  const head = '<div class="hist-head"><span>' + (items.length ? 'Последние ' + items.length + ', новые сверху' : '') + '</span>' +
+    '<button class="refresh" type="button" data-reload><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg>Обновить</button></div>';
+  if (!items.length) {
+    pane.innerHTML = head + '<div class="empty"><b>' + empty[0] + '</b>' + empty[1] + '</div>';
+  } else {
+    pane.innerHTML = head + '<div class="list">' + items.map(it =>
+      '<article class="item"><div class="item-top"><div><h4>' + esc(it.title) + '</h4>' +
+      (it.subtitle ? '<div class="sub">' + esc(it.subtitle) + '</div>' : '') + '</div>' +
+      '<span class="pill ' + esc(it.tone || 'muted') + '">' + esc(it.status) + '</span></div>' +
+      '<div class="meta"><span>' + esc(fmtDateTime(it.createdAt)) + (section === 'discount' ? ' · ' + esc(it.key) : '') +
+      (it.note ? ' · ' + esc(it.note) : '') + (it.link ? ' · <a href="' + esc(it.link) + '" target="_blank" rel="noopener">Чек</a>' : '') + '</span>' +
+      (it.amount != null && it.amount !== '' ? '<span class="amt">' + esc(fmtMoney(it.amount)) + '</span>' : '') + '</div></article>'
+    ).join('') + '</div>';
+  }
+  $('[data-reload]', pane).addEventListener('click', () => { haptic.tap(); loadHistory(section); });
+  $$('a', pane).forEach(a => a.addEventListener('click', e => {
+    if (tg && tg.openLink) { e.preventDefault(); tg.openLink(a.href); }
+  }));
+}
+
+// ---------------------------------------------------------------------
+// Общие помощники форм
+// ---------------------------------------------------------------------
+function fillSelect(sel, items, placeholder, value) {
+  sel.innerHTML = '<option value="">' + esc(placeholder) + '</option>' +
+    items.map(i => typeof i === 'string' ? '<option>' + esc(i) + '</option>' : '<option value="' + esc(i.value) + '">' + esc(i.label) + '</option>').join('');
+  if (value != null) sel.value = value;
+}
+function fillChips(box, name, items) {
+  box.innerHTML = items.map((v, i) => '<input type="radio" name="' + name + '" id="' + name + i + '" value="' + esc(v) + '"><label for="' + name + i + '">' + esc(v) + '</label>').join('');
+  box.addEventListener('change', () => { haptic.pick(); box.classList.remove('invalid'); });
+}
+const chipValue = name => { const c = $('input[name="' + name + '"]:checked'); return c ? c.value : ''; };
+
+function formError(form, message, field) {
+  const b = $('.banner', form);
+  b.textContent = message;
+  b.classList.add('show');
+  haptic.err();
+  if (field) {
+    field.classList.add('invalid');
+    field.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (field.focus && field.tagName !== 'DIV') setTimeout(() => field.focus({ preventScroll: true }), 350);
+  } else {
+    b.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+}
+function clearFormError(form) {
+  $('.banner', form).classList.remove('show');
+  $$('.invalid', form).forEach(f => f.classList.remove('invalid'));
+}
+$$('form').forEach(f => {
+  f.addEventListener('input', e => e.target.classList && e.target.classList.remove('invalid'));
+  f.addEventListener('change', e => e.target.classList && e.target.classList.remove('invalid'));
+});
+
+function setBusy(form, busy, text) {
+  const btn = $('.btn[type="submit"]', form);
+  if (!btn.dataset.label) btn.dataset.label = btn.textContent;
+  btn.disabled = busy;
+  btn.innerHTML = busy ? '<span class="spin"></span>' + esc(text || 'Сохраняем…') : esc(btn.dataset.label);
+  form.dataset.busy = busy ? '1' : '';
+}
+
+function remember(key, value) { try { localStorage.setItem('ufc_portal_' + key, value); } catch (_) {} }
+function recall(key) { try { return localStorage.getItem('ufc_portal_' + key) || ''; } catch (_) { return ''; } }
+
+async function submitSection(section, form, payload, busyText, onSuccess) {
+  if (form.dataset.busy) return;
+  clearFormError(form);
+  setBusy(form, true, busyText);
+  try {
+    const result = await api(section + '.submit', payload, section === 'op' ? 120000 : 60000);
+    setBusy(form, false);
+    haptic.ok();
+    onSuccess(result);
+  } catch (e) {
+    setBusy(form, false);
+    if (e.code === 'NO_ACCESS') return showNoAccess(section, e.telegramId);
+    if (e.code === 'AUTH_EXPIRED' || e.code === 'AUTH') return fatal('Сессия устарела', e.message);
+    formError(form, e.message);
+  }
+}
+
+function showSuccess(opts) {
+  state.success = opts;
+  $('#ok-title').textContent = opts.title;
+  $('#ok-code').textContent = opts.code || '';
+  $('#ok-code').classList.toggle('hidden', !opts.code);
+  $('#ok-text').textContent = (opts.text || '') + (DEMO ? ' Демо-режим: данные никуда не отправлены.' : '');
+  $('#ok-again').textContent = opts.again;
+  show('s-success');
+}
+$('#ok-again').addEventListener('click', () => { haptic.tap(); state.stack = ['s-menu']; show('s-' + state.success.section, false); selectTab(state.success.section, 'form'); });
+$('#ok-history').addEventListener('click', () => { haptic.tap(); state.stack = ['s-menu']; show('s-' + state.success.section, false); selectTab(state.success.section, 'history'); });
+$('#ok-menu').addEventListener('click', () => { haptic.tap(); state.stack = []; show('s-menu', false); });
+
+// ---------------------------------------------------------------------
+// ЗАЯВКА НА СКИДКУ
+// ---------------------------------------------------------------------
+const D = { form: $('#f-discount'), catalog: [], service: null, calc: { full: 0, final: 0, discount: 0, pct: 0, valid: false }, submissionId: newId() };
+const parseMoney = v => { const d = String(v || '').replace(/[^\d]/g, ''); return d ? Number(d) : 0; };
+const setMoney = (input, v) => { input.value = money.format(Math.max(Math.round(v || 0), 0)); };
+const fmtPct = v => Number(v || 0).toLocaleString('ru-RU', { maximumFractionDigits: 2 }) + '%';
+
+function initDiscount(cfg) {
+  D.catalog = cfg.catalog;
+  const mgr = $('#d-manager');
+  fillSelect(mgr, cfg.managers.map(m => ({ value: m, label: m })).concat([{ value: '__other__', label: 'Другой менеджер' }]), 'Выберите менеджера');
+  const saved = recall('discount_manager');
+  const savedOther = recall('discount_manager_other');
+  if (saved && Array.from(mgr.options).some(o => o.value === saved)) { mgr.value = saved; $('#d-manager-other').value = savedOther; }
+  else if (cfg.defaultManager) mgr.value = cfg.defaultManager;
+  else if (cfg.defaultManagerOther) { mgr.value = '__other__'; $('#d-manager-other').value = cfg.defaultManagerOther; }
+  syncManagerOther();
+  fillSelect($('#d-category'), [...new Set(D.catalog.map(s => s.category))], 'Выберите категорию');
+  fillChips($('#d-pay'), 'd-pay', cfg.paymentTypes);
+}
+function syncManagerOther() { $('#d-manager-other-f').classList.toggle('hidden', $('#d-manager').value !== '__other__'); }
+$('#d-manager').addEventListener('change', syncManagerOther);
+const managerName = () => $('#d-manager').value === '__other__' ? $('#d-manager-other').value.trim() : $('#d-manager').value;
+
+function populateServices(selectId) {
+  const cat = $('#d-category').value;
+  const items = D.catalog.filter(s => s.category === cat).map(s => ({ value: s.id, label: s.name + ' — ' + fmtMoney(s.price) }));
+  if (cat === 'Прочие услуги') items.push({ value: '__manual__', label: 'Другая услуга — ввести вручную' });
+  fillSelect($('#d-service'), items, cat ? 'Выберите услугу' : 'Сначала выберите категорию');
+  $('#d-service').disabled = !items.length;
+  if (selectId) $('#d-service').value = selectId;
+  selectService();
+}
+$('#d-category').addEventListener('change', () => populateServices());
+$('#d-service').addEventListener('change', selectService);
+
+function selectService() {
+  const id = $('#d-service').value;
+  const manual = id === '__manual__';
+  $('#d-manual').classList.toggle('hidden', !manual);
+  if (!manual) { $('#d-manual-name').value = ''; $('#d-manual-price').value = ''; }
+  if (manual) { D.service = { id, category: 'Прочие услуги', name: '', price: parseMoney($('#d-manual-price').value) }; return updateManual(); }
+  D.service = D.catalog.find(s => s.id === id) || null;
+  if (!D.service) return resetCalc();
+  const free = D.service.price === 0;
+  $('#d-final').disabled = free; $('#d-amount').disabled = free;
+  setMoney($('#d-final'), D.service.price); setMoney($('#d-amount'), 0);
+  calcFromFinal();
+}
+function updateManual() {
+  if (!D.service || D.service.id !== '__manual__') return;
+  const full = parseMoney($('#d-manual-price').value);
+  D.service.name = $('#d-manual-name').value.trim();
+  D.service.price = full;
+  if (full <= 0) { resetCalc(true); return; }
+  $('#d-final').disabled = false; $('#d-amount').disabled = false;
+  if (!$('#d-final').value || parseMoney($('#d-final').value) > full) { setMoney($('#d-final'), full); setMoney($('#d-amount'), 0); }
+  calcFromFinal();
+}
+function resetCalc(keepService) {
+  if (!keepService) D.service = null;
+  $('#d-final').disabled = true; $('#d-amount').disabled = true;
+  $('#d-final').value = ''; $('#d-amount').value = '';
+  D.calc = { full: 0, final: 0, discount: 0, pct: 0, valid: false };
+  renderCalc();
+}
+function calcFromFinal() {
+  if (!D.service) return resetCalc();
+  const full = D.service.price, final = parseMoney($('#d-final').value);
+  setMoney($('#d-amount'), Math.max(full - final, 0));
+  updateCalc(full, final, full - final);
+}
+function calcFromDiscount() {
+  if (!D.service) return resetCalc();
+  const full = D.service.price, disc = parseMoney($('#d-amount').value);
+  setMoney($('#d-final'), Math.max(full - disc, 0));
+  updateCalc(full, full - disc, disc);
+}
+function updateCalc(full, final, discount) {
+  const free = full === 0 && final === 0;
+  D.calc = { full, final, discount: Math.max(discount, 0), pct: full > 0 ? Math.max(discount / full * 100, 0) : 0, valid: final >= 0 && final <= full && (free || final < full) };
+  renderCalc();
+}
+function renderCalc() {
+  const c = D.calc;
+  $('#d-m-full').textContent = money.format(c.full);
+  $('#d-m-disc').textContent = money.format(c.discount);
+  $('#d-m-pct').textContent = fmtPct(c.pct);
+  let err = '';
+  if (D.service && (c.final < 0 || c.final > c.full)) err = 'Итоговая цена должна быть от 0 до полной цены.';
+  else if (D.service && D.service.price > 0 && c.final === c.full) err = 'Для заявки на скидку итоговая цена должна быть ниже полной цены.';
+  $('#d-calc-err').textContent = err; $('#d-calc-err').classList.toggle('show', !!err);
+  const big = !err && c.valid && c.full > 0 && c.pct >= 50;
+  $('#d-calc-warn').textContent = big ? 'Скидка ' + fmtPct(c.pct) + ' — это много. Проверьте итоговую цену и укажите в причине, кто согласовал.' : '';
+  $('#d-calc-warn').classList.toggle('show', big);
+}
+function moneyInput(input, after) {
+  input.addEventListener('input', () => {
+    const caret = input.selectionStart;
+    const digitsBefore = caret == null ? null : input.value.slice(0, caret).replace(/\D/g, '').length;
+    setMoney(input, parseMoney(input.value));
+    if (digitsBefore != null && document.activeElement === input) {
+      let pos = 0, seen = 0;
+      while (pos < input.value.length && seen < digitsBefore) { if (/\d/.test(input.value[pos])) seen++; pos++; }
+      try { input.setSelectionRange(pos, pos); } catch (_) {}
+    }
+    after();
+  });
+}
+moneyInput($('#d-manual-price'), updateManual);
+moneyInput($('#d-final'), calcFromFinal);
+moneyInput($('#d-amount'), calcFromDiscount);
+$('#d-manual-name').addEventListener('input', updateManual);
+
+// Быстрый поиск: собственный список (datalist в Telegram работает плохо).
+const norm = s => String(s).toLowerCase().replace(/ё/g, 'е').replace(/[_]/g, ' ');
+$('#d-search').addEventListener('input', () => {
+  const q = norm($('#d-search').value).trim();
+  const box = $('#d-results');
+  if (q.length < 2) { box.classList.remove('open'); return; }
+  const words = q.split(/\s+/);
+  const hits = D.catalog.filter(s => { const n = norm(s.name + ' ' + s.category); return words.every(w => n.includes(w)); }).slice(0, 12);
+  box.innerHTML = hits.length
+    ? hits.map(s => '<button type="button" data-id="' + esc(s.id) + '"><span>' + esc(s.name.replace(/^UFC[_ ]UZ[_ ]/, '')) + '</span><small>' + esc(fmtMoney(s.price)) + '</small></button>').join('')
+    : '<button type="button" disabled><span>Ничего не найдено</span></button>';
+  box.classList.add('open');
+});
+$('#d-results').addEventListener('click', e => {
+  const b = e.target.closest('button[data-id]'); if (!b) return;
+  haptic.pick();
+  const s = D.catalog.find(x => x.id === b.dataset.id);
+  $('#d-category').value = s.category;
+  populateServices(s.id);
+  $('#d-search').value = '';
+  $('#d-results').classList.remove('open');
+  $('#d-category').classList.remove('invalid'); $('#d-service').classList.remove('invalid');
+  if (!$('#d-final').disabled) $('#d-final').focus();
+});
+document.addEventListener('click', e => { if (!e.target.closest('.search')) $('#d-results').classList.remove('open'); });
+
+D.form.addEventListener('submit', e => {
+  e.preventDefault();
+  if (D.form.dataset.busy) return;
+  clearFormError(D.form);
+  const phoneDigits = $('#d-phone').value.replace(/\D/g, '').length;
+  const manual = $('#d-service').value === '__manual__';
+  const fail = (m, f) => formError(D.form, m, f);
+  if (!managerName()) return fail('Укажите менеджера.', $('#d-manager').value === '__other__' ? $('#d-manager-other') : $('#d-manager'));
+  if (!$('#d-client').value.trim()) return fail('Укажите ФИО клиента.', $('#d-client'));
+  if (!$('#d-phone').value.trim()) return fail('Укажите телефон клиента.', $('#d-phone'));
+  if (phoneDigits < 9 || phoneDigits > 15) return fail('Проверьте телефон клиента: нужно от 9 до 15 цифр.', $('#d-phone'));
+  if (!D.service) return fail('Выберите услугу.', $('#d-category').value ? $('#d-service') : $('#d-category'));
+  if (manual && !$('#d-manual-name').value.trim()) return fail('Введите название услуги.', $('#d-manual-name'));
+  if (manual && parseMoney($('#d-manual-price').value) <= 0) return fail('Укажите полную цену услуги.', $('#d-manual-price'));
+  if (!D.calc.valid) return fail('Проверьте итоговую цену и размер скидки.', $('#d-final'));
+  if (!chipValue('d-pay')) return fail('Выберите тип оплаты.', $('#d-pay'));
+  if (!$('#d-approved').value.trim()) return fail('Укажите, с кем согласована скидка.', $('#d-approved'));
+  if (!$('#d-reason').value.trim()) return fail('Укажите причину скидки.', $('#d-reason'));
+
+  const payload = {
+    submissionId: D.submissionId,
+    manager: managerName(),
+    clientName: $('#d-client').value.trim(),
+    phone: $('#d-phone').value.trim(),
+    serviceId: D.service.id,
+    manualServiceName: manual ? $('#d-manual-name').value.trim() : '',
+    manualFullPrice: manual ? parseMoney($('#d-manual-price').value) : null,
+    finalPrice: D.calc.final,
+    paymentType: chipValue('d-pay'),
+    reason: $('#d-reason').value.trim(),
+    approvedBy: $('#d-approved').value.trim(),
+    comment: $('#d-comment').value.trim()
+  };
+  submitSection('discount', D.form, payload, 'Отправляем…', r => {
+    remember('discount_manager', $('#d-manager').value);
+    remember('discount_manager_other', $('#d-manager-other').value.trim());
+    resetDiscount();
+    showSuccess({
+      section: 'discount', title: 'Заявка отправлена', code: r.requestNumber,
+      text: 'Статус: «Ожидает внесения в 1С». ' + (r.notified ? 'Уведомление ушло на согласование в Telegram.' : 'Уведомление в Telegram не отправлено — сообщите ответственному.'),
+      again: 'Новая заявка'
+    });
+  });
+});
+function resetDiscount() {
+  ['#d-client', '#d-phone', '#d-approved', '#d-reason', '#d-comment', '#d-search'].forEach(s => { $(s).value = ''; });
+  $$('input[name="d-pay"]').forEach(i => { i.checked = false; });
+  $('#d-category').value = '';
+  populateServices();
+  D.submissionId = newId();
+}
+
+// ---------------------------------------------------------------------
+// ОТЧЁТ ОП
+// ---------------------------------------------------------------------
+const O = { form: $('#f-op'), photo: null, submissionId: newId(), defaultManager: '' };
+function initOp(cfg) {
+  if (!cfg) return;
+  fillSelect($('#o-service'), cfg.services, 'Выберите услугу');
+  fillChips($('#o-pay'), 'o-pay', cfg.payments);
+  O.defaultManager = cfg.defaultManager;
+  fillSelect($('#o-manager'), cfg.managers, 'Выберите менеджера');
+  restoreOpManager(cfg.managers);
+  const now = new Date();
+  $('#o-birth').max = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+}
+function restoreOpManager(managers) {
+  const saved = recall('op_manager');
+  $('#o-manager').value = saved && (managers || []).concat(Array.from($('#o-manager').options).map(o => o.value)).includes(saved) ? saved : O.defaultManager || '';
+}
+$('#o-amount').addEventListener('input', () => {
+  const input = $('#o-amount');
+  const n = input.value.replace(/\s/g, '').replace('.', ',').replace(/[^\d,]/g, '');
+  if (!n) { input.value = ''; return; }
+  const hasDec = n.includes(','), parts = n.split(',');
+  let whole = parts[0].replace(/\D/g, '').replace(/^0+(?=\d)/, '') || '0';
+  whole = whole.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  input.value = whole + (hasDec ? ',' + parts.slice(1).join('').replace(/\D/g, '').slice(0, 2) : '');
+});
+function formatUzPhone(input) {
+  let d = input.value.replace(/\D/g, '');
+  if (d.length === 9) d = '998' + d;
+  if (d.length === 12 && d.indexOf('998') === 0) input.value = '+998 (' + d.slice(3, 5) + ') ' + d.slice(5, 8) + '-' + d.slice(8, 10) + '-' + d.slice(10, 12);
+}
+$('#o-phone').addEventListener('blur', () => formatUzPhone($('#o-phone')));
+
+$('#o-receipt').addEventListener('change', () => {
+  const file = $('#o-receipt').files[0];
+  if (!file) return;
+  $('#o-photo-t').textContent = 'Обрабатываем фото…';
+  compressImage(file).then(res => {
+    O.photo = res;
+    $('#o-ph').innerHTML = '<img alt="" src="data:' + res.type + ';base64,' + res.base64 + '">';
+    $('#o-photo-t').textContent = 'Фото чека добавлено';
+    $('#o-photo-s').textContent = Math.max(1, Math.round(res.base64.length * 0.75 / 1024)) + ' КБ · нажмите, чтобы заменить';
+    $('#o-photo-x').classList.remove('hidden');
+    haptic.pick();
+  }).catch(() => { clearPhoto(); formError(O.form, 'Не удалось прочитать фото чека. Выберите файл ещё раз.'); });
+});
+$('#o-photo-x').addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); clearPhoto(); });
+function clearPhoto() {
+  O.photo = null;
+  $('#o-receipt').value = '';
+  $('#o-ph').innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+  $('#o-photo-t').textContent = 'Сфотографировать чек';
+  $('#o-photo-s').textContent = 'Или выбрать из галереи';
+  $('#o-photo-x').classList.add('hidden');
+}
+// Сжатие в браузере: длинная сторона до 1600 px, JPEG 0.8.
+function compressImage(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = reject;
+    reader.onload = () => {
+      const original = String(reader.result);
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const max = 1600;
+          let w = img.naturalWidth, h = img.naturalHeight;
+          if (w > max || h > max) { if (w > h) { h = Math.round(h * max / w); w = max; } else { w = Math.round(w * max / h); h = max; } }
+          const canvas = document.createElement('canvas');
+          canvas.width = w; canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          resolve({ base64: canvas.toDataURL('image/jpeg', 0.8).split(',')[1], type: 'image/jpeg' });
+        } catch (_) { resolve({ base64: original.split(',')[1] || '', type: file.type || 'image/jpeg' }); }
+      };
+      // Формат не открывается (например, HEIC) — отправляем оригинал, как старая форма.
+      img.onerror = () => resolve({ base64: original.split(',')[1] || '', type: file.type || 'image/jpeg' });
+      img.src = original;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+O.form.addEventListener('submit', e => {
+  e.preventDefault();
+  if (O.form.dataset.busy) return;
+  clearFormError(O.form);
+  const fail = (m, f) => formError(O.form, m, f);
+  formatUzPhone($('#o-phone'));
+  const today = $('#o-birth').max;
+  const birth = $('#o-birth').value;
+  if (!$('#o-last').value.trim()) return fail('Укажите фамилию клиента.', $('#o-last'));
+  if (!$('#o-first').value.trim()) return fail('Укажите имя клиента.', $('#o-first'));
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(birth) || birth > today || birth < '1900-01-01') return fail('Укажите корректную дату рождения (не позже сегодняшнего дня).', $('#o-birth'));
+  if ($('#o-phone').value.replace(/\D/g, '').length < 9) return fail('Укажите телефон клиента полностью (минимум 9 цифр).', $('#o-phone'));
+  if (!$('#o-amount').value.trim()) return fail('Укажите сумму продажи.', $('#o-amount'));
+  if (!$('#o-service').value) return fail('Выберите услугу.', $('#o-service'));
+  if (!chipValue('o-pay')) return fail('Выберите вид оплаты.', $('#o-pay'));
+  if (!$('#o-manager').value) return fail('Выберите менеджера из списка.', $('#o-manager'));
+  if (O.photo && O.photo.base64.length * 0.75 > 15 * 1024 * 1024) return fail('Фото чека слишком большое (больше 15 МБ). Сделайте фото заново.');
+
+  const payload = {
+    submissionId: O.submissionId,
+    lastName: $('#o-last').value.trim(), firstName: $('#o-first').value.trim(), sureName: $('#o-sure').value.trim(),
+    birthDate: birth, phone: $('#o-phone').value.trim(), amount: $('#o-amount').value.trim(),
+    service: $('#o-service').value, payments: chipValue('o-pay'), managerName: $('#o-manager').value,
+    comment: $('#o-comment').value.trim()
+  };
+  if (O.photo) { payload.receiptBase64 = O.photo.base64; payload.receiptType = O.photo.type; }
+  submitSection('op', O.form, payload, O.photo ? 'Загружаем чек…' : 'Сохраняем…', r => {
+    remember('op_manager', payload.managerName);
+    ['#o-last', '#o-first', '#o-sure', '#o-birth', '#o-phone', '#o-amount', '#o-comment'].forEach(s => { $(s).value = ''; });
+    $('#o-service').value = '';
+    $$('input[name="o-pay"]').forEach(i => { i.checked = false; });
+    clearPhoto();
+    O.submissionId = newId();
+    showSuccess({ section: 'op', title: 'Продажа сохранена', text: r.warning || 'Строка добавлена в таблицу продаж' + (r.receiptUrl ? ', чек загружен в папку «Чеки продаж».' : '.'), again: 'Новая продажа' });
+  });
+});
+
+// ---------------------------------------------------------------------
+// УЧЁТ ТРЕНЕРОВ
+// ---------------------------------------------------------------------
+const T = { form: $('#f-trenery'), submissionId: newId(), zeroConfirmed: false };
+async function loadTrenery() {
+  if (state.trOptions) return;
+  $('#t-loading').classList.remove('hidden');
+  T.form.classList.add('hidden');
+  try {
+    const o = await api('trenery.options', {});
+    state.trOptions = o;
+    fillSelect($('#t-time'), o.times, 'Время');
+    fillSelect($('#t-klass'), o.classes, 'Выберите направление');
+    fillSelect($('#t-trainer'), o.trainers, 'Выберите тренера');
+    $('#t-date').value = o.today; $('#t-date').max = o.today;
+    $('#t-admin').textContent = o.admin;
+    $('#t-loading').classList.add('hidden');
+    T.form.classList.remove('hidden');
+    syncStatus();
+  } catch (e) {
+    if (e.code === 'NO_ACCESS') return showNoAccess('trenery', e.telegramId);
+    $('#t-loading').innerHTML = '<div class="banner show">' + esc(e.message) + '</div><button class="btn ghost" type="button" id="t-retry">Повторить</button>';
+    $('#t-retry').addEventListener('click', () => { $('#t-loading').innerHTML = '<div class="skel" style="height:220px"></div>'; loadTrenery(); });
+  }
+}
+const trStatus = () => chipValue('t-status');
+function syncStatus() {
+  const cancelled = trStatus() !== 'Проведена';
+  if (cancelled) $('#t-count').value = 0;
+  ['#t-count', '#t-minus', '#t-plus'].forEach(s => { $(s).disabled = cancelled; });
+  T.zeroConfirmed = false; $('#t-zero').classList.remove('show');
+}
+$('#t-status').addEventListener('change', () => { haptic.pick(); syncStatus(); });
+$('#t-minus').addEventListener('click', () => { haptic.tap(); $('#t-count').value = Math.max(0, (Number($('#t-count').value) || 0) - 1); T.zeroConfirmed = false; });
+$('#t-plus').addEventListener('click', () => { haptic.tap(); $('#t-count').value = Math.min(500, (Number($('#t-count').value) || 0) + 1); T.zeroConfirmed = false; $('#t-zero').classList.remove('show'); });
+$('#t-count').addEventListener('input', () => { T.zeroConfirmed = false; });
+
+T.form.addEventListener('submit', e => {
+  e.preventDefault();
+  if (T.form.dataset.busy) return;
+  clearFormError(T.form);
+  const fail = (m, f) => formError(T.form, m, f);
+  const count = Number($('#t-count').value);
+  const status = trStatus();
+  if (!$('#t-date').value) return fail('Выберите корректную дату', $('#t-date'));
+  if ($('#t-date').value > state.trOptions.today) return fail('Дата занятия не может быть позже сегодняшней', $('#t-date'));
+  if (!$('#t-time').value) return fail('Выберите время тренировки', $('#t-time'));
+  if (!$('#t-klass').value) return fail('Выберите направление', $('#t-klass'));
+  if (!$('#t-trainer').value) return fail('Выберите тренера', $('#t-trainer'));
+  if (!Number.isInteger(count) || count < 0 || count > 500) return fail('Количество участников: от 0 до 500', $('#t-count'));
+  if (status !== 'Проведена' && count !== 0) return fail('Для отменённого занятия нужно установить 0 участников.', $('#t-count'));
+  if (status === 'Проведена' && count === 0 && !T.zeroConfirmed) {
+    T.zeroConfirmed = true;
+    $('#t-zero').textContent = 'Занятие отмечено как проведённое, но участников 0. Если так и есть — нажмите «Отправить запись» ещё раз. Иначе укажите количество.';
+    $('#t-zero').classList.add('show');
+    $('#t-zero').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    haptic.err();
+    return;
+  }
+  const payload = {
+    submissionId: T.submissionId, date: $('#t-date').value, time: $('#t-time').value, klass: $('#t-klass').value,
+    trainer: $('#t-trainer').value, count, status, replacement: $('#t-repl').checked, comment: $('#t-comment').value
+  };
+  submitSection('trenery', T.form, payload, 'Сохраняем…', r => {
+    $('#t-count').value = 0; $('#t-comment').value = ''; $('#t-repl').checked = false;
+    $('#ts1').checked = true; syncStatus();
+    T.submissionId = newId();
+    showSuccess({
+      section: 'trenery', title: r.duplicate ? 'Сохранено, проверьте дубль' : 'Запись сохранена',
+      text: (r.duplicate ? 'Найдена похожая тренировка — сообщите ответственному для проверки. ' : '') +
+        (r.notified ? 'Подтверждение отправлено вам в чат с ботом.' : 'Подтверждение в чат не отправлено: откройте бота и нажмите «Start».'),
+      again: 'Новая запись'
+    });
+  });
+});
+
+// ---------------------------------------------------------------------
+// Запуск
+// ---------------------------------------------------------------------
+function fatal(title, text) {
+  $('#fatal-title').textContent = title;
+  $('#fatal-text').textContent = text;
+  show('s-fatal', false);
+  haptic.err();
+}
+$('#fatal-retry').addEventListener('click', () => {
+  if (tg && tg.close && /устарел/i.test($('#fatal-title').textContent)) { tg.close(); return; }
+  start();
+});
+
+async function start() {
+  show('s-loading', false);
+  try {
+    const data = await api('init', {});
+    state.init = data;
+    initDiscount(data.discount);
+    initOp(data.op);
+    renderMenu();
+    state.stack = [];
+    show('s-menu', false);
+    // Прямая ссылка на раздел: ?section=op или startapp=op
+    const startParam = (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) || new URLSearchParams(location.search).get('section');
+    if (startParam && SECTIONS.some(s => s.id === startParam)) openSection(startParam);
+  } catch (e) {
+    if (e.code === 'AUTH_EXPIRED') fatal('Сессия устарела', e.message);
+    else if (e.code === 'AUTH') fatal('Откройте через Telegram', e.message);
+    else fatal('Не удалось загрузить портал', e.message);
+  }
+}
+
+// ---------------------------------------------------------------------
+// ДЕМО-РЕЖИМ: тестовые данные, ничего не отправляется
+// ---------------------------------------------------------------------
+const DEMO_DB = {
+  discount: [
+    { key: 'SK-20261215-0004', createdAt: '2026-12-15T09:12:00Z', title: 'Каримова Дилноза', subtitle: 'UFC_UZ_Женский стандарт 12 мес', amount: 7200000, note: 'Скидка 15.29%', status: 'Внесено в 1С', tone: 'done' },
+    { key: 'SK-20261214-0002', createdAt: '2026-12-14T13:40:00Z', title: 'Алиев Тимур', subtitle: 'UFC_UZ_Мужской VIP 12 мес', amount: 20000000, note: 'Скидка 20%', status: 'Одобрено', tone: 'ok' },
+    { key: 'SK-20261212-0007', createdAt: '2026-12-12T07:05:00Z', title: 'Ким Александр', subtitle: 'Мануальная Терапия', amount: 200000, note: 'Скидка 55.56%', status: 'Отклонено', tone: 'bad' }
+  ],
+  op: [
+    { key: '1', createdAt: '2026-12-15T11:20:00Z', title: 'Юсупов Шахзод', subtitle: 'Мужской стандарт 6 мес', amount: 6400000, note: 'Терминал', status: 'Проведено в ПО', tone: 'done', link: 'https://drive.google.com/' },
+    { key: '2', createdAt: '2026-12-14T15:02:00Z', title: 'Рахимова Мадина', subtitle: 'Женский дневной 3 мес', amount: 2200000, note: 'Клик', status: 'Не проведено в ПО', tone: 'wait' }
+  ],
+  trenery: [
+    { key: 'a', createdAt: '2026-12-15T14:10:00Z', title: 'Boxing · 19:00', subtitle: 'Амирхан Бафоев', note: '15.12.2026 · участников: 11', status: 'Проведена', tone: 'ok' },
+    { key: 'b', createdAt: '2026-12-14T03:30:00Z', title: 'Yoga · 08:00', subtitle: 'Настя (Yoga)', note: '14.12.2026 · участников: 0', status: 'Отменена', tone: 'bad' }
+  ]
+};
+const DEMO_CATALOG = [
+  ['visit-single-m', 'Разовые услуги', 'UFC_UZ_Разовое посещение клуба М', 250000], ['visit-trial-m', 'Разовые услуги', 'UFC_UZ_Пробное посещение клуба М', 0],
+  ['pt-12', 'Индивидуальные тренировки', 'UFC UZ Индивидуальные занятия 12 занятий', 2500000], ['pt-combat-12', 'Индивидуальные тренировки', 'UFC UZ Индивидуальные занятия БоевЕдин 12 занятий', 3500000],
+  ['manual', 'Массаж', 'Мануальная Терапия', 450000], ['massage-back', 'Массаж', 'Health Energy Спина', 300000],
+  ['locker-rent', 'Прочие услуги', 'UFC_UZ_Аренда шкафчика', 300000],
+  ['vip-m-12', 'Членства — VIP', 'UFC_UZ_Мужской VIP 12 мес', 25000000],
+  ['standard-f-12', 'Членства — Стандарт', 'UFC_UZ_Женский стандарт 12 мес', 8500000], ['standard-m-12', 'Членства — Стандарт', 'UFC_UZ_Мужской стандарт 12 мес', 10000000],
+  ['standard-m-1', 'Членства — Стандарт', 'UFC_UZ_Мужской стандарт 1 мес', 2000000]
+].map(([id, category, name, price]) => ({ id, category, name, price }));
+let demoCounter = 8;
+function demoApi(action, payload) {
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const today = new Date().toISOString().slice(0, 10);
+  const reply = async (data, ms) => { await wait(ms || 450); return JSON.parse(JSON.stringify(data)); };
+  switch (action) {
+    case 'init': return reply({
+      user: { id: '512345678', name: 'Руслан Галеев', firstName: 'Руслан', accessName: 'Руслан Галеев' },
+      access: { discount: true, op: true, trenery: true },
+      discount: { catalog: DEMO_CATALOG, managers: ['Руслан Галеев', 'Махтиева Сибель', 'Фатиханов Рустам'], paymentTypes: ['Наличные', 'Терминал', 'Клик', 'Пейми', 'Узум', 'Алиф', 'UZQR', 'Расчетный счет', 'Перечисление', 'Другое'], defaultManager: 'Руслан Галеев', defaultManagerOther: '' },
+      op: { managers: ['Руслан', 'Сибель', 'Камила'], services: ['Разовое посещение клуба', 'Мужской стандарт 1 мес', 'Мужской стандарт 6 мес', 'Мужской стандарт 12 мес', 'Женский стандарт 12 мес', 'Женский дневной 3 мес', 'Массаж', 'Аренда шкафчика', 'Погашение долга'], payments: ['Наличные', 'Клик', 'Пейми', 'Терминал', 'Расчетный счет', 'Узум', 'Алиф', 'Погашение задолженности'], defaultManager: 'Руслан' },
+      today
+    }, 600);
+    case 'trenery.options': return reply({ trainers: ['Амирхан Бафоев', 'Кабул Комилджанов', 'Бобур Тохтаев', 'Зарина', 'Камила (Cycling)', 'Настя (Yoga)'], classes: ['Boxing', 'Boxing Ladies', 'BJJ', 'Cycling', 'Stretching', 'Yoga', 'MMA'], times: ['07:00', '08:00', '09:00', '18:00', '19:00', '20:00'], admin: 'Линара Шакирова', today, statuses: [] });
+    case 'discount.history': case 'op.history': case 'trenery.history':
+      return reply({ items: DEMO_DB[action.split('.')[0]] }, 700);
+    case 'discount.submit': {
+      const number = 'SK-' + today.replace(/-/g, '') + '-' + String(demoCounter++).padStart(4, '0');
+      const svc = DEMO_CATALOG.find(s => s.id === payload.serviceId) || { name: payload.manualServiceName, price: payload.manualFullPrice };
+      DEMO_DB.discount.unshift({ key: number, createdAt: new Date().toISOString(), title: payload.clientName, subtitle: svc.name, amount: payload.finalPrice, note: 'Скидка ' + Math.round((svc.price - payload.finalPrice) / svc.price * 10000) / 100 + '%', status: 'Ожидает', tone: 'wait' });
+      return reply({ requestNumber: number, status: 'Ожидает внесения в 1С', notified: true }, 900);
+    }
+    case 'op.submit':
+      DEMO_DB.op.unshift({ key: String(Date.now()), createdAt: new Date().toISOString(), title: payload.lastName + ' ' + payload.firstName, subtitle: payload.service, amount: Number(payload.amount.replace(/\s/g, '').replace(',', '.')), note: payload.payments, status: 'Не проведено в ПО', tone: 'wait' });
+      return reply({ status: 'ok', receiptUrl: payload.receiptBase64 ? 'https://drive.google.com/' : '', warning: '' }, 1100);
+    case 'trenery.submit':
+      DEMO_DB.trenery.unshift({ key: String(Date.now()), createdAt: new Date().toISOString(), title: payload.klass + ' · ' + payload.time, subtitle: payload.trainer, note: payload.date.split('-').reverse().join('.') + ' · участников: ' + payload.count, status: payload.status, tone: payload.status === 'Проведена' ? 'ok' : payload.status === 'Отменена' ? 'bad' : 'wait' });
+      return reply({ ok: true, duplicate: false, notified: true }, 800);
+  }
+  return Promise.reject(new ApiError('Неизвестное действие', 'BAD_REQUEST'));
+}
+
+setupTelegram();
+start();
+</script>
+</body>
+</html>
