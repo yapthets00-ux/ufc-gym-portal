@@ -245,6 +245,74 @@ input[type=date].inp{min-height:52px;color-scheme:dark}
 .ny .ny-line+p{margin-top:8px}
 @media (prefers-reduced-motion:reduce){.garland .bulb,.baubles g{animation:none!important}}
 
+/* ---------- Сводка (v3) ---------- */
+.sm-bar{display:grid;grid-template-columns:48px 1fr 48px;gap:8px;margin-bottom:12px}
+.sm-arrow{height:50px;border:1px solid var(--line);background:var(--surface);border-radius:12px;display:grid;place-items:center;color:var(--text-2);padding:0}
+.sm-arrow:active{background:var(--surface-2)}
+.sm-arrow:disabled{opacity:.3}
+.sm-arrow svg{width:20px;height:20px}
+select.inp.sm-month{min-height:50px;padding:0 34px 0 14px;font:600 17px/1 var(--head);text-transform:uppercase;letter-spacing:.06em;text-align:center;text-align-last:center;background-position:right 14px center}
+.seg.sm-tabs{margin-bottom:14px}
+.seg.sm-tabs label{min-height:42px;font:600 14.5px/1 var(--head);text-transform:uppercase;letter-spacing:.07em}
+.sm-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px;color:var(--muted);font-size:13px}
+.sm-head .refresh .spin{width:14px;height:14px;border-width:2px;border-color:rgba(255,255,255,.25);border-top-color:#fff}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:24px}
+.kpi{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px 14px 14px;min-width:0;overflow:hidden}
+.kpi.wide,.kpi.odd{grid-column:1/-1}
+.kpi.wide{padding:16px 16px 17px;background:radial-gradient(120% 140% at 100% 0,rgba(210,10,10,.28),rgba(210,10,10,0) 60%),var(--surface);border-color:rgba(210,10,10,.4)}
+.kpi.wide::after{content:"";position:absolute;right:-30px;top:-30px;width:104px;height:104px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='29,2 71,2 98,29 98,71 71,98 29,98 2,71 2,29' fill='rgba(210,10,10,0.10)' stroke='%23d20a0a' stroke-opacity='.55' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat center/contain}
+.kpi span{display:block;font-size:12.5px;color:var(--muted);margin-bottom:7px;position:relative;z-index:1}
+.kpi b{display:block;font:600 30px/1 var(--head);letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;position:relative;z-index:1}
+.kpi.wide b{font-size:40px}
+.kpi.money b{font-size:24px}
+.kpi b small{font:500 14px/1 var(--body);color:var(--text-2);margin-left:6px;letter-spacing:0}
+.kpi em{display:block;font-style:normal;font-size:13px;color:var(--text-2);margin-top:8px;position:relative;z-index:1}
+.kpi.t-wait b{color:var(--wait)}
+.kpi.t-bad b{color:var(--bad)}
+.kpi.t-ok b{color:var(--ok)}
+.sm-block{margin-bottom:24px}
+.sm-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 0 10px;font:600 16px/1.1 var(--head);text-transform:uppercase;letter-spacing:.06em}
+.sm-h small{font:400 12.5px/1 var(--body);color:var(--muted);text-transform:none;letter-spacing:0;white-space:nowrap}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px}
+.bars{display:grid;gap:15px;grid-template-columns:minmax(0,1fr)}
+.brow{min-width:0}
+.brow .btop{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14.5px;margin-bottom:7px}
+.brow .bname{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.brow .bval{flex:none;font:600 16px/1.1 var(--head);letter-spacing:.02em}
+.btrack{height:8px;border-radius:99px;background:var(--surface-2);overflow:hidden}
+.btrack i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#7d0606,var(--red));min-width:4px;transform-origin:left;animation:grow .6s cubic-bezier(.2,.7,.2,1) both}
+.brow.alt .btrack i{background:linear-gradient(90deg,#3b4150,#6b7383)}
+@keyframes grow{from{transform:scaleX(0)}}
+.bmeta{font-size:12.5px;color:var(--muted);margin-top:6px}
+.stackbar{display:flex;gap:3px;height:14px;margin-bottom:14px}
+.stackbar i{display:block;height:100%;border-radius:4px;background:var(--c);min-width:6px}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+.legend div{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--text-2);min-width:0}
+.legend div::before{content:"";flex:none;width:9px;height:9px;border-radius:3px;background:var(--c)}
+.legend span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.legend b{margin-left:auto;font:600 16px/1 var(--head);color:var(--text)}
+.c-wait{--c:var(--wait)}.c-ok{--c:var(--ok)}.c-bad{--c:var(--bad)}.c-done{--c:var(--done)}.c-clar{--c:#b48cff}.c-muted{--c:var(--muted)}
+.pill.clar{color:#b48cff;background:rgba(180,140,255,.1)}
+.list.top{grid-template-columns:minmax(0,1fr)}
+.top .item{padding:12px 14px;min-width:0}
+.top .rank{flex:none;width:26px;height:26px;display:grid;place-items:center;font:600 13px/1 var(--head);background:var(--surface-2);clip-path:var(--oct);margin-right:10px;color:var(--text-2)}
+.top .item:first-child .rank{background:var(--red);color:#fff}
+.top .item-top>div{display:flex;flex:1;min-width:0}
+.top .item-top>div>div{flex:1;min-width:0}
+.top .meta>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top h4{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top .sub{font-size:13px;overflow-wrap:anywhere}
+.top .amt{color:var(--text)}
+.sm-skel .skel{height:auto}
+.sm-skel .s1{height:118px;grid-column:1/-1}
+.sm-skel .s2{height:86px}
+.sm-skel .s3{height:190px;margin-bottom:12px}
+.sm-empty{padding:34px 18px;text-align:center;color:var(--muted);background:var(--surface);border:1px dashed var(--line-2);border-radius:16px}
+.sm-empty .big-oct{width:72px;height:72px;margin-bottom:16px}
+.sm-empty .big-oct svg{width:30px;height:30px}
+.sm-empty b{display:block;color:var(--text);font:600 20px/1.2 var(--head);text-transform:uppercase;margin-bottom:6px}
+.sm-note{font-size:12.5px;color:var(--muted);text-align:center;margin-top:-6px}
+
 /* ---------- Центральные экраны: успех, нет доступа, ошибка ---------- */
 .center{text-align:center;padding-top:8vh}
 .big-oct{width:112px;height:112px;margin:0 auto 26px;display:grid;place-items:center;background:var(--red);clip-path:var(--oct)}
@@ -507,6 +575,25 @@ input[type=date].inp{min-height:52px;color-scheme:dark}
     <div class="pane" data-pane="history"></div>
   </section>
 
+  <!-- Сводка (v3) -->
+  <section class="screen" id="s-summary" data-section="summary">
+    <button class="back" data-back type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg>Меню</button>
+    <h2 class="sec-title">Сводка</h2>
+    <p class="sec-sub">Итоги месяца по таблицам · время Ташкента</p>
+    <div class="sm-bar">
+      <button class="sm-arrow" id="sm-prev" type="button" aria-label="Предыдущий месяц"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg></button>
+      <select class="inp sm-month" id="sm-month" aria-label="Месяц"></select>
+      <button class="sm-arrow" id="sm-next" type="button" aria-label="Следующий месяц"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></button>
+    </div>
+    <div class="seg sm-tabs" id="sm-tabs" role="radiogroup" aria-label="Раздел сводки">
+      <input type="radio" name="sm-tab" id="smt-discount" value="discount" checked><label for="smt-discount">Скидки</label>
+      <input type="radio" name="sm-tab" id="smt-op" value="op"><label for="smt-op">Отчёт ОП</label>
+      <input type="radio" name="sm-tab" id="smt-trenery" value="trenery"><label for="smt-trenery">Тренеры</label>
+    </div>
+    <div class="sm-head"><span id="sm-stamp"></span><button class="refresh" type="button" id="sm-refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg>Обновить</button></div>
+    <div id="sm-body" aria-live="polite"></div>
+  </section>
+
   <!-- Успех -->
   <section class="screen" id="s-success">
     <div class="center">
@@ -645,7 +732,7 @@ function show(id, push) {
   if (push !== false && state.screen && state.screen !== id && state.screen !== 's-loading') state.stack.push(state.screen);
   $$('.screen').forEach(s => s.classList.toggle('active', s.id === id));
   state.screen = id;
-  document.body.classList.toggle('in-form', ['s-discount', 's-op', 's-trenery'].includes(id));
+  document.body.classList.toggle('in-form', ['s-discount', 's-op', 's-trenery', 's-summary'].includes(id));
   window.scrollTo(0, 0);
   if (tg && tg.BackButton) {
     const showBack = !['s-menu', 's-loading', 's-fatal'].includes(id);
@@ -676,12 +763,14 @@ function toast(text) {
 const ICONS = {
   op: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>',
   discount: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><path d="m9 15 6-6"/><circle cx="9.5" cy="9.5" r=".6" fill="#fff"/><circle cx="14.5" cy="14.5" r=".6" fill="#fff"/></svg>',
-  trenery: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14" r="7"/><path d="M12 14V10.5M10 3h4M12 3v4M18.5 7.5l1.5-1.5"/></svg>'
+  trenery: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14" r="7"/><path d="M12 14V10.5M10 3h4M12 3v4M18.5 7.5l1.5-1.5"/></svg>',
+  summary: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M6.5 16v-4M11 16V7M15.5 16v-6M20 16V4"/></svg>'
 };
 const SECTIONS = [
   { id: 'op', title: 'Отчёт ОП', text: 'Продажа клиенту и фото чека' },
   { id: 'discount', title: 'Заявка на скидку', text: 'Согласование цены в Telegram' },
-  { id: 'trenery', title: 'Учёт тренеров', text: 'Групповые занятия и участники' }
+  { id: 'trenery', title: 'Учёт тренеров', text: 'Групповые занятия и участники' },
+  { id: 'summary', title: 'Сводка', text: 'Итоги месяца: скидки, продажи, тренеры' }
 ];
 
 function renderMenu() {
@@ -706,6 +795,7 @@ function openSection(id) {
   if (!state.init.access[id]) return showNoAccess(id);
   state.section = id;
   show('s-' + id);
+  if (id === 'summary') return openSummary();
   selectTab(id, 'form');
   if (id === 'trenery') loadTrenery();
 }
@@ -1305,6 +1395,208 @@ T.form.addEventListener('submit', e => {
 });
 
 // ---------------------------------------------------------------------
+// СВОДКА (v3): итоги месяца, считает сервер; здесь только отображение
+// ---------------------------------------------------------------------
+const MONTHS_RU = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
+const MONTHS_RU_GEN = ['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь'];
+const SM = { ready: false, months: [], month: '', tab: 'discount', data: {}, req: 0, busy: false };
+const num = v => money.format(Math.round(Number(v) || 0));
+const plural = (n, f) => { const a = Math.abs(n) % 100, b = a % 10; return f[a > 10 && a < 20 ? 2 : b === 1 ? 0 : b >= 2 && b <= 4 ? 1 : 2]; };
+const monthLabel = v => { const [y, m] = v.split('-').map(Number); return MONTHS_RU[m - 1] + ' ' + y; };
+const monthWord = v => MONTHS_RU_GEN[Number(v.split('-')[1]) - 1] + ' ' + v.split('-')[0];
+
+function smMonths() {
+  const now = new Date(Date.now() + 5 * 3600e3); // Ташкент, UTC+5
+  let y = now.getUTCFullYear(), m = now.getUTCMonth();
+  const out = [];
+  for (let i = 0; i <= 12; i++) {
+    out.push(y + '-' + String(m + 1).padStart(2, '0'));
+    if (--m < 0) { m = 11; y--; }
+  }
+  return out;
+}
+
+function initSummary() {
+  if (SM.ready) return;
+  SM.ready = true;
+  SM.months = smMonths();
+  SM.month = SM.months[0];
+  const saved = recall('summary_tab');
+  if (['discount', 'op', 'trenery'].includes(saved)) { SM.tab = saved; $('#smt-' + saved).checked = true; }
+  $('#sm-month').innerHTML = SM.months.map(v => '<option value="' + v + '">' + monthLabel(v) + '</option>').join('');
+  $('#sm-month').addEventListener('change', e => { haptic.pick(); setSummaryMonth(e.target.value); });
+  $('#sm-prev').addEventListener('click', () => { haptic.tap(); stepMonth(1); });
+  $('#sm-next').addEventListener('click', () => { haptic.tap(); stepMonth(-1); });
+  $('#sm-tabs').addEventListener('change', e => { haptic.pick(); SM.tab = e.target.value; remember('summary_tab', SM.tab); renderSummary(); });
+  $('#sm-refresh').addEventListener('click', () => { haptic.tap(); loadSummary(true); });
+}
+function stepMonth(delta) {
+  const i = SM.months.indexOf(SM.month) + delta;
+  if (i >= 0 && i < SM.months.length) setSummaryMonth(SM.months[i]);
+}
+function setSummaryMonth(v) {
+  SM.month = v;
+  loadSummary(false);
+}
+function openSummary() {
+  initSummary();
+  loadSummary(false);
+}
+function syncMonthBar() {
+  const i = SM.months.indexOf(SM.month);
+  $('#sm-month').value = SM.month;
+  $('#sm-next').disabled = i <= 0;
+  $('#sm-prev').disabled = i >= SM.months.length - 1;
+}
+function setRefreshBusy(busy) {
+  SM.busy = busy;
+  const b = $('#sm-refresh');
+  b.disabled = busy;
+  b.innerHTML = busy ? '<span class="spin"></span>Загрузка'
+    : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg>Обновить';
+}
+
+async function loadSummary(refresh) {
+  syncMonthBar();
+  const month = SM.month, id = ++SM.req;
+  if (!refresh && SM.data[month]) { setRefreshBusy(false); return renderSummary(); }
+  if (!SM.data[month]) {
+    $('#sm-stamp').textContent = '';
+    $('#sm-body').innerHTML = '<div class="sm-skel"><div class="kpis"><div class="skel s1"></div><div class="skel s2"></div><div class="skel s2"></div></div><div class="skel s3"></div><div class="skel s3"></div></div>';
+  }
+  setRefreshBusy(true);
+  try {
+    const data = await api('summary', { month, refresh: Boolean(refresh) }, 60000);
+    if (id !== SM.req) return;
+    SM.data[month] = data;
+    setRefreshBusy(false);
+    if (refresh) toast('Сводка обновлена');
+    renderSummary();
+  } catch (e) {
+    if (id !== SM.req) return;
+    setRefreshBusy(false);
+    if (e.code === 'NO_ACCESS') return showNoAccess('summary', e.telegramId);
+    if (e.code === 'AUTH_EXPIRED' || e.code === 'AUTH') return fatal('Сессия устарела', e.message);
+    if (SM.data[month]) { toast(e.message); return; }
+    $('#sm-body').innerHTML = smError(e.message);
+    $('[data-reload]', $('#sm-body')).addEventListener('click', () => { haptic.tap(); loadSummary(true); });
+  }
+}
+
+function smError(message) {
+  return '<div class="banner show" role="alert">' + esc(message) + '</div><button class="btn ghost" type="button" data-reload>Повторить</button>';
+}
+function smEmpty(title, text) {
+  return '<div class="sm-empty"><div class="big-oct dim"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M4 20h16M7 16v-3M12 16v-6M17 16v-9"/></svg></div><b>' + esc(title) + '</b>' + esc(text) + '</div>';
+}
+function kpi(label, value, opts) {
+  opts = opts || {};
+  return '<div class="kpi' + (opts.cls ? ' ' + opts.cls : '') + '"><span>' + esc(label) + '</span><b>' + value + (opts.unit ? '<small>' + esc(opts.unit) + '</small>' : '') + '</b>' +
+    (opts.em ? '<em>' + esc(opts.em) + '</em>' : '') + '</div>';
+}
+function kpiGrid(tiles) {
+  // Нечётная плитка в конце растягивается на всю ширину.
+  const half = tiles.filter(t => !/kpi wide/.test(t)).length;
+  if (half % 2) tiles[tiles.length - 1] = tiles[tiles.length - 1].replace('<div class="kpi', '<div class="kpi odd');
+  return '<div class="kpis">' + tiles.join('') + '</div>';
+}
+function block(title, note, inner, panel) {
+  return '<section class="sm-block"><h3 class="sm-h">' + esc(title) + (note ? '<small>' + esc(note) + '</small>' : '') + '</h3>' +
+    (panel === false ? inner : '<div class="panel">' + inner + '</div>') + '</section>';
+}
+// Горизонтальные полосы: ширина — доля от максимума в списке.
+function bars(rows, opts) {
+  const max = Math.max(...rows.map(r => r.v), 0) || 1;
+  return '<div class="bars">' + rows.map((r, i) =>
+    '<div class="brow' + (opts && opts.alt ? ' alt' : '') + '"><div class="btop"><span class="bname">' + esc(r.name) + '</span><span class="bval">' + esc(r.label) + '</span></div>' +
+    '<div class="btrack"><i style="width:' + Math.max(r.v / max * 100, 0).toFixed(1) + '%;animation-delay:' + (i * 40) + 'ms"></i></div>' +
+    (r.meta ? '<div class="bmeta">' + esc(r.meta) + '</div>' : '') + '</div>'
+  ).join('') + '</div>';
+}
+const pct = v => v == null ? '—' : fmtPct(v);
+
+function renderSummary() {
+  syncMonthBar();
+  const data = SM.data[SM.month];
+  if (!data) return;
+  const t = new Date(data.generatedAt);
+  $('#sm-stamp').textContent = isNaN(t) ? '' : 'Данные на ' + t.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Tashkent' }) + (data.cached ? ' · из кэша' : '');
+  const part = data[SM.tab] || {};
+  const body = $('#sm-body');
+  if (part.error) {
+    body.innerHTML = smError(part.error);
+    $('[data-reload]', body).addEventListener('click', () => { haptic.tap(); loadSummary(true); });
+    return;
+  }
+  body.innerHTML = ({ discount: smDiscount, op: smOp, trenery: smTrenery })[SM.tab](part, SM.month);
+}
+
+function smDiscount(d, month) {
+  if (!d.count) return smEmpty('Заявок нет', 'За ' + monthWord(month) + ' заявок на скидку не было.');
+  const st = Object.fromEntries((d.statuses || []).map(s => [s.key, s.count]));
+  const waiting = (st.pending || 0) + (st.clarify || 0);
+  let html = kpiGrid([
+    kpi('Сумма скидок · одобренные', num(d.discountSum), { cls: 'wide', unit: 'сум', em: d.approvedCount + ' ' + plural(d.approvedCount, ['заявка одобрена', 'заявки одобрены', 'заявок одобрено']) + ' из ' + d.count }),
+    kpi('Заявок', num(d.count)),
+    kpi('Средняя скидка', pct(d.avgPercent), { em: 'по одобренным' }),
+    kpi('Ждут решения', num(waiting), { cls: waiting ? 't-wait' : '' }),
+    kpi('Отклонено', num(st.rejected || 0), { cls: st.rejected ? 't-bad' : '' })
+  ]);
+  const statuses = (d.statuses || []).filter(s => s.count > 0);
+  html += block('По статусам', d.count + ' ' + plural(d.count, ['заявка', 'заявки', 'заявок']),
+    '<div class="stackbar" role="img" aria-label="Заявки по статусам">' + statuses.map(s => '<i class="c-' + esc(s.tone) + '" style="flex:' + s.count + '"></i>').join('') + '</div>' +
+    '<div class="legend">' + (d.statuses || []).map(s => '<div class="c-' + esc(s.tone) + '"><span>' + esc(s.label) + '</span><b>' + num(s.count) + '</b></div>').join('') + '</div>');
+  const bySum = (d.managers || []).some(m => m.sum > 0);
+  html += block('По менеджерам', bySum ? 'сумма одобренных скидок' : 'количество заявок', bars((d.managers || []).map(m => ({
+    name: m.name, v: bySum ? m.sum : m.count, label: bySum ? fmtMoney(m.sum) : String(m.count),
+    meta: m.count + ' ' + plural(m.count, ['заявка', 'заявки', 'заявок']) + ' · одобрено ' + m.approved + ' · ср. скидка ' + pct(m.avgPercent)
+  }))));
+  if ((d.top || []).length) {
+    html += block('Топ-' + d.top.length + ' по сумме скидки', 'без отклонённых', '<div class="list top">' + d.top.map((it, i) =>
+      '<article class="item"><div class="item-top"><div><span class="rank">' + (i + 1) + '</span><div style="min-width:0"><h4>' + esc(it.client || 'Клиент') + '</h4><div class="sub">' + esc(it.service) + '</div></div></div>' +
+      '<span class="pill ' + esc(it.tone || 'muted') + '">' + esc(it.status) + '</span></div>' +
+      '<div class="meta"><span title="' + esc(it.number) + '">' + esc(it.manager) + ' · ' + esc(pct(it.percent)) + '</span><span class="amt">−' + esc(fmtMoney(it.amount)) + '</span></div></article>'
+    ).join('') + '</div>', false);
+  }
+  return html;
+}
+
+function smOp(o, month) {
+  if (!o.count) return smEmpty('Продаж нет', 'За ' + monthWord(month) + ' в отчёте ОП нет продаж.');
+  let html = kpiGrid([
+    kpi('Сумма продаж', num(o.total), { cls: 'wide', unit: 'сум', em: o.count + ' ' + plural(o.count, ['продажа', 'продажи', 'продаж']) }),
+    kpi('Продаж', num(o.count)),
+    kpi('Средний чек', num(o.avgCheck), { cls: 'money', unit: 'сум' })
+  ]);
+  const share = g => { if (!o.total) return ''; const v = g.sum / o.total * 100; return (v > 0 && v < 1 ? '<1' : Math.round(v)) + '% суммы'; };
+  html += block('По менеджерам', 'сумма продаж', bars(o.managers.map(m => ({ name: m.name, v: m.sum, label: fmtMoney(m.sum), meta: m.count + ' ' + plural(m.count, ['продажа', 'продажи', 'продаж']) + ' · ' + share(m) }))));
+  html += block('По видам оплаты', '', bars(o.payments.map(p => ({ name: p.name, v: p.sum, label: fmtMoney(p.sum), meta: p.count + ' ' + plural(p.count, ['оплата', 'оплаты', 'оплат']) + ' · ' + share(p) })), { alt: true }));
+  html += block('Услуги', o.servicesTotal > o.services.length ? 'топ-' + o.services.length + ' из ' + o.servicesTotal : '', bars(o.services.map(s => ({ name: s.name, v: s.sum, label: fmtMoney(s.sum), meta: s.count + ' ' + plural(s.count, ['продажа', 'продажи', 'продаж']) }))));
+  return html;
+}
+
+function smTrenery(r, month) {
+  if (!r.total) return smEmpty('Занятий нет', 'За ' + monthWord(month) + ' в учёте тренеров нет записей.');
+  const tiles = [
+    kpi('Проведено занятий', num(r.held), { cls: 'wide', em: 'всего отмечено ' + r.total + ' ' + plural(r.total, ['занятие', 'занятия', 'занятий']) }),
+    kpi('Участников', num(r.participants)),
+    kpi('В среднем на занятие', r.avgParticipants == null ? '—' : r.avgParticipants.toLocaleString('ru-RU'))
+  ];
+  if (r.hasPay) tiles.push(kpi('Начислено тренерам', num(r.pay), { cls: 'money', unit: 'сум' }));
+  tiles.push(kpi('Не проведено', num(r.cancelled + r.absent), { cls: r.cancelled + r.absent ? 't-wait' : '', em: 'отменено ' + r.cancelled + ' · без тренера ' + r.absent }));
+  let html = kpiGrid(tiles);
+  const trainers = (r.trainers || []).filter(x => x.classes || x.cancelled);
+  html += block('По тренерам', 'проведённые занятия', bars(trainers.map(x => ({
+    name: x.name, v: x.classes, label: x.classes + ' ' + plural(x.classes, ['занятие', 'занятия', 'занятий']),
+    meta: 'участников ' + num(x.participants) + (r.hasPay ? ' · ' + fmtMoney(x.pay) : '') + (x.cancelled ? ' · не проведено ' + x.cancelled : '')
+  }))));
+  if ((r.classes || []).length) {
+    html += block('Направления', 'по участникам', bars(r.classes.map(c => ({ name: c.name, v: c.participants, label: num(c.participants) + ' чел.', meta: c.classes + ' ' + plural(c.classes, ['занятие', 'занятия', 'занятий']) })), { alt: true }));
+  }
+  return html;
+}
+
+// ---------------------------------------------------------------------
 // Запуск
 // ---------------------------------------------------------------------
 function fatal(title, text) {
@@ -1373,7 +1665,7 @@ function demoApi(action, payload) {
   switch (action) {
     case 'init': return reply({
       user: { id: '512345678', name: 'Руслан Галеев', firstName: 'Руслан', accessName: 'Руслан Галеев', displayName: 'Руслан Галеев' },
-      access: { discount: true, op: true, trenery: true },
+      access: { discount: true, op: true, trenery: true, summary: true },
       discount: { catalog: DEMO_CATALOG, managers: ['Руслан Галеев', 'Махтиева Сибель', 'Фатиханов Рустам'], paymentTypes: ['Наличные', 'Терминал', 'Клик', 'Пейми', 'Узум', 'Алиф', 'UZQR', 'Расчетный счет', 'Перечисление', 'Другое'], manager: 'Руслан Галеев' },
       op: { managers: ['Руслан', 'Сибель', 'Камила'], services: ['Разовое посещение клуба', 'Мужской стандарт 1 мес', 'Мужской стандарт 6 мес', 'Мужской стандарт 12 мес', 'Женский стандарт 12 мес', 'Женский дневной 3 мес', 'Массаж', 'Аренда шкафчика', 'Погашение долга'], payments: ['Наличные', 'Клик', 'Пейми', 'Терминал', 'Расчетный счет', 'Узум', 'Алиф', 'Погашение задолженности'], manager: 'Руслан' },
       today
@@ -1390,11 +1682,82 @@ function demoApi(action, payload) {
     case 'op.submit':
       DEMO_DB.op.unshift({ key: String(Date.now()), createdAt: new Date().toISOString(), title: payload.lastName + ' ' + payload.firstName, subtitle: payload.service, amount: Number(payload.amount.replace(/\s/g, '').replace(',', '.')), note: payload.payments, status: 'Не проведено в ПО', tone: 'wait' });
       return reply({ status: 'ok', receiptUrl: payload.receiptBase64 ? 'https://drive.google.com/' : '', warning: '' }, 1100);
+    case 'summary':
+      return reply(demoSummary(payload.month || smMonths()[0]), 800);
     case 'trenery.submit':
       DEMO_DB.trenery.unshift({ key: String(Date.now()), createdAt: new Date().toISOString(), title: payload.klass + ' · ' + payload.time, subtitle: payload.trainer, note: payload.date.split('-').reverse().join('.') + ' · участников: ' + payload.count, status: payload.status, tone: payload.status === 'Проведена' ? 'ok' : payload.status === 'Отменена' ? 'bad' : 'wait' });
       return reply({ ok: true, duplicate: false, notified: true }, 800);
   }
   return Promise.reject(new ApiError('Неизвестное действие', 'BAD_REQUEST'));
+}
+
+// Демо «Сводки»: детерминированные данные на месяц (самый старый месяц — пустой).
+function demoSummary(month) {
+  const months = smMonths();
+  const age = Math.max(months.indexOf(month), 0);
+  let seed = Number(month.replace('-', '')) % 2147483647;
+  const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const pick = a => a[Math.floor(rnd() * a.length)];
+  const empty = age === 12;
+  const scale = age === 0 ? 0.62 : 0.8 + rnd() * 0.45; // текущий месяц ещё идёт
+  const mgr = ['Руслан Галеев', 'Махтиева Сибель', 'Фатиханов Рустам'];
+  const clients = ['Каримова Дилноза', 'Алиев Тимур', 'Ким Александр', 'Юсупов Шахзод', 'Рахимова Мадина', 'Ташпулатов Бехзод', 'Сафарова Нигора', 'Иванов Сергей', 'Абдуллаев Жасур', 'Ли Анна'];
+  const svc = DEMO_CATALOG.filter(s => s.price >= 300000);
+  const st = [['pending', 'Ожидает', 'wait'], ['approved', 'Одобрено', 'ok'], ['entered', 'Внесено в 1С', 'done'], ['clarify', 'Нужно уточнение', 'clar'], ['rejected', 'Отклонено', 'bad']];
+  const weights = age === 0 ? [.22, .3, .3, .06, .12] : [.02, .2, .62, .02, .14];
+  const rows = [];
+  const n = empty ? 0 : Math.round(34 * scale);
+  for (let i = 0; i < n; i++) {
+    const s = pick(svc), p = [5, 10, 10, 15, 15, 20, 20, 25, 30, 12.5, 17.5][Math.floor(rnd() * 11)];
+    let x = rnd(), k = 0; while (x > weights[k] && k < 4) { x -= weights[k]; k++; }
+    rows.push({ number: 'SK-' + month.replace('-', '') + String(1 + Math.floor(rnd() * (age === 0 ? Math.max(Number(new Date(Date.now() + 5 * 3600e3).toISOString().slice(8, 10)), 1) : 28))).padStart(2, '0') + '-' + String(i + 1).padStart(4, '0'), client: pick(clients), service: s.name, manager: mgr[Math.floor(rnd() * 3 * (0.6 + rnd() * 0.4))] || mgr[0], amount: Math.round(s.price * p / 100), percent: p, finalPrice: s.price - Math.round(s.price * p / 100), status: st[k] });
+  }
+  const ok = r => r.status[0] === 'approved' || r.status[0] === 'entered';
+  const appr = rows.filter(ok);
+  const managers = mgr.map(name => {
+    const all = rows.filter(r => r.manager === name), a = all.filter(ok);
+    return { name, count: all.length, approved: a.length, sum: a.reduce((t, r) => t + r.amount, 0), avgPercent: a.length ? round2(a.reduce((t, r) => t + r.percent, 0) / a.length) : null };
+  }).filter(m => m.count).sort((a, b) => b.sum - a.sum);
+  const discount = {
+    count: rows.length, approvedCount: appr.length, discountSum: appr.reduce((t, r) => t + r.amount, 0),
+    avgPercent: appr.length ? round2(appr.reduce((t, r) => t + r.percent, 0) / appr.length) : null,
+    statuses: st.map(([key, label, tone]) => ({ key, label, tone, count: rows.filter(r => r.status[0] === key).length })),
+    top: rows.filter(r => r.status[0] !== 'rejected').sort((a, b) => b.amount - a.amount).slice(0, 5).map(r => Object.assign({}, r, { status: r.status[1], tone: r.status[2] })),
+    managers
+  };
+  const opSvc = [['Мужской стандарт 12 мес', 10000000], ['Женский стандарт 12 мес', 8500000], ['Мужской стандарт 6 мес', 6400000], ['Мужской стандарт 1 мес', 2000000], ['Женский дневной 3 мес', 2200000], ['Индивидуальные занятия 12 занятий', 2500000], ['Массаж', 400000], ['Разовое посещение клуба', 250000], ['Аренда шкафчика', 300000], ['Детский 6 мес М', 5000000]];
+  const pay = ['Терминал', 'Клик', 'Наличные', 'Пейми', 'Узум', 'Расчетный счет'];
+  const sales = [];
+  const ns = empty ? 0 : Math.round(118 * scale);
+  for (let i = 0; i < ns; i++) {
+    const s = opSvc[Math.min(Math.floor(rnd() * rnd() * 11), 9)];
+    sales.push({ m: ['Руслан', 'Сибель', 'Камила'][Math.floor(rnd() * rnd() * 3.2) % 3], p: pay[Math.floor(rnd() * rnd() * 6)], s: s[0], a: Math.round(s[1] * (0.85 + rnd() * 0.15) / 1000) * 1000 });
+  }
+  const group = (key, limit) => {
+    const map = {};
+    sales.forEach(x => { const g = map[x[key]] || (map[x[key]] = { name: x[key], count: 0, sum: 0 }); g.count++; g.sum += x.a; });
+    const out = Object.values(map).sort((a, b) => b.sum - a.sum);
+    return limit ? out.slice(0, limit) : out;
+  };
+  const total = sales.reduce((t, x) => t + x.a, 0);
+  const op = { count: sales.length, total, avgCheck: sales.length ? Math.round(total / sales.length) : null, managers: group('m'), payments: group('p'), services: group('s', 8), servicesTotal: group('s').length };
+  const tr = ['Амирхан Бафоев', 'Кабул Комилджанов', 'Бобур Тохтаев', 'Зарина', 'Камила (Cycling)', 'Настя (Yoga)'];
+  const kl = { 'Амирхан Бафоев': 'Boxing', 'Кабул Комилджанов': 'MMA', 'Бобур Тохтаев': 'BJJ', 'Зарина': 'Stretching', 'Камила (Cycling)': 'Cycling', 'Настя (Yoga)': 'Yoga' };
+  const fee = n => n <= 3 ? 50000 : n <= 7 ? 100000 : n <= 9 ? 150000 : 200000;
+  const trainers = empty ? [] : tr.map((name, i) => {
+    const classes = Math.round((22 - i * 2.4) * scale * (0.8 + rnd() * 0.4));
+    let participants = 0, payT = 0;
+    for (let c = 0; c < classes; c++) { const p = 3 + Math.floor(rnd() * 11); participants += p; payT += fee(p); }
+    return { name, classes, participants, pay: payT, cancelled: Math.floor(rnd() * 2.6) };
+  }).sort((a, b) => b.classes - a.classes);
+  const held = trainers.reduce((t, x) => t + x.classes, 0), people = trainers.reduce((t, x) => t + x.participants, 0);
+  const notHeld = trainers.reduce((t, x) => t + x.cancelled, 0), absent = Math.min(notHeld, 1);
+  const trenery = {
+    total: held + notHeld, held, cancelled: notHeld - absent, absent, participants: people, avgParticipants: held ? Math.round(people / held * 10) / 10 : null,
+    hasPay: true, pay: trainers.reduce((t, x) => t + x.pay, 0), trainers,
+    classes: trainers.map(x => ({ name: kl[x.name], classes: x.classes, participants: x.participants })).sort((a, b) => b.participants - a.participants)
+  };
+  return { month, generatedAt: new Date().toISOString(), discount, op, trenery };
 }
 
 // ---------------------------------------------------------------------
