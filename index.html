@@ -36,7 +36,8 @@ button{cursor:pointer}
 /* ---------- Верхняя строка ---------- */
 .topbar{display:flex;align-items:center;justify-content:space-between;height:32px;margin-bottom:20px}
 .wordmark{font:700 19px/1 var(--head);letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;gap:8px}
-.wordmark i{display:block;width:16px;height:16px;background:var(--red);clip-path:var(--oct)}
+.wordmark i{display:block;position:relative;width:16px;height:16px}
+.wordmark i::before{content:"";position:absolute;inset:0;background:var(--red);clip-path:var(--oct)}
 .wordmark span{color:var(--muted);font-weight:500;letter-spacing:.04em}
 .demo{font:600 12px/1 var(--body);color:var(--wait);border:1px solid rgba(240,178,50,.45);padding:6px 10px;border-radius:999px;display:none}
 .is-demo .demo{display:inline-block}
@@ -199,6 +200,51 @@ input[type=date].inp{min-height:52px;color-scheme:dark}
 .empty{text-align:center;padding:40px 10px;color:var(--muted)}
 .empty b{display:block;color:var(--text);font:600 20px/1.2 var(--head);text-transform:uppercase;margin-bottom:6px}
 
+/* ---------- Кто оформляет (v2: определяется по Telegram) ---------- */
+.who{display:flex;align-items:center;gap:11px;max-width:100%;min-height:52px;padding:8px 16px 8px 8px;margin:0 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:999px;width:fit-content}
+.who .av{flex:none;width:36px;height:36px;display:grid;place-items:center;background:var(--red);clip-path:var(--oct);font:600 15px/1 var(--head);letter-spacing:.02em;text-transform:uppercase}
+.who .tx{min-width:0;line-height:1.2}
+.who small{display:block;font-size:12px;color:var(--muted)}
+.who b{display:block;font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who svg{flex:none;width:16px;height:16px;color:var(--muted);margin-left:2px}
+
+/* ---------- Ввод скидки: три способа ---------- */
+.seg.modes label{font-size:13.5px}
+.seg.dis{opacity:.5;pointer-events:none}
+.calc.c4{grid-template-columns:1fr 1fr}
+.calc.c4 div:nth-child(3){border-left:0}
+.calc.c4 div:nth-child(n+3){border-top:1px solid var(--line)}
+.calc .fin{background:var(--surface-2)}
+.calc .fin strong{font-size:22px}
+.calc .pct strong{font-size:17px}
+
+/* ---------- Новогоднее оформление (NEW_YEAR_THEME) ---------- */
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;display:none}
+.ny #snow{display:block;transition:opacity .4s}
+.ny.in-form #snow{opacity:.4}
+#d-manual{margin-bottom:14px}
+.app{z-index:1}
+.garland{display:none;height:26px;margin:-12px -6px 6px;pointer-events:none}
+.garland svg{display:block;width:100%;height:26px;overflow:visible}
+.ny .garland{display:block}
+.garland .bulb{animation:tw 2.8s ease-in-out infinite}
+.garland .bulb:nth-child(3n+1){animation-delay:-.9s}
+.garland .bulb:nth-child(3n+2){animation-delay:-1.8s}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.45}}
+.ny .wordmark i::after{content:"";position:absolute;left:-3px;top:-5px;width:22px;height:10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 10'%3E%3Cpath d='M1 8C1 4.6 3.6 3 6.4 3.3 7.8 1.2 11.8.6 14 2.4 16.8 1.5 21 3.3 21 6.8c0 1.3-.9 1.9-1.8 1.4-.6 1.4-2.3 1.4-3 .3-.9 1.3-2.9 1.2-3.5 0-1 1.2-2.9 1.1-3.5-.1-1 1.3-2.9 1.2-3.4 0C3.7 9.6 1 9.6 1 8Z' fill='%23f4f6fa'/%3E%3C/svg%3E") no-repeat center/contain}
+.baubles{display:none;position:absolute;right:-4px;top:-16px;width:86px;height:128px;pointer-events:none}
+.ny .baubles{display:block}
+.baubles g{transform-origin:top center;transform-box:fill-box;animation:sway 5s ease-in-out infinite}
+.baubles g:nth-child(2){animation-delay:-1.6s;animation-duration:6s}
+.baubles g:nth-child(3){animation-delay:-3.1s;animation-duration:5.5s}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.ny .hero h1{max-width:calc(100% - 84px)}
+.ny-line{display:none;align-items:center;gap:8px;margin:14px 0 0;font:600 15px/1 var(--head);letter-spacing:.09em;text-transform:uppercase;color:#e9b949;position:relative}
+.ny-line svg{width:15px;height:15px;flex:none}
+.ny .ny-line{display:flex}
+.ny .ny-line+p{margin-top:8px}
+@media (prefers-reduced-motion:reduce){.garland .bulb,.baubles g{animation:none!important}}
+
 /* ---------- Центральные экраны: успех, нет доступа, ошибка ---------- */
 .center{text-align:center;padding-top:8vh}
 .big-oct{width:112px;height:112px;margin:0 auto 26px;display:grid;place-items:center;background:var(--red);clip-path:var(--oct)}
@@ -229,9 +275,16 @@ input[type=date].inp{min-height:52px;color-scheme:dark}
   <!-- Меню -->
   <section class="screen" id="s-menu">
     <div class="topbar"><div class="wordmark"><i></i>UFC GYM <span>Ташкент</span></div><div class="demo">Демо-режим</div></div>
+    <div class="garland" id="garland" aria-hidden="true"></div>
     <div class="hero">
+      <svg class="baubles" viewBox="0 0 86 128" aria-hidden="true">
+        <g><path d="M20 0v58" stroke="#3a3f4a" stroke-width="1"/><rect x="16.5" y="56" width="7" height="5" rx="1" fill="#b98a2c"/><circle cx="20" cy="72" r="12" fill="#d20a0a"/><path d="M11 70a10 10 0 0 1 18 0" fill="none" stroke="#e9b949" stroke-width="1.4" opacity=".9"/><circle cx="15.5" cy="67" r="2.6" fill="#fff" opacity=".35"/></g>
+        <g><path d="M48 0v86" stroke="#3a3f4a" stroke-width="1"/><rect x="44.5" y="84" width="7" height="5" rx="1" fill="#b98a2c"/><circle cx="48" cy="100" r="13" fill="#e9b949"/><path d="M36 102h24" stroke="#d20a0a" stroke-width="2.2"/><circle cx="43" cy="95" r="2.8" fill="#fff" opacity=".4"/></g>
+        <g><path d="M74 0v40" stroke="#3a3f4a" stroke-width="1"/><rect x="71" y="38" width="6" height="4.5" rx="1" fill="#9aa0ab"/><circle cx="74" cy="51" r="9.5" fill="#f4f6fa"/><circle cx="74" cy="51" r="4" fill="none" stroke="#d20a0a" stroke-width="1.6"/><circle cx="70.5" cy="47.5" r="2" fill="#fff"/></g>
+      </svg>
       <svg class="octo" viewBox="0 0 100 100" aria-hidden="true"><polygon points="29,2 71,2 98,29 98,71 71,98 29,98 2,71 2,29" fill="none" stroke="#d20a0a" stroke-width="1.2" opacity=".55"/><polygon points="33,12 67,12 88,33 88,67 67,88 33,88 12,67 12,33" fill="none" stroke="#2a2e37" stroke-width="1"/></svg>
       <h1 id="hello">Привет</h1>
+      <div class="ny-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5"/></svg>С Новым 2027 годом!</div>
       <p>Что оформляем?</p>
     </div>
     <nav class="menu" id="menu"></nav>
@@ -247,18 +300,9 @@ input[type=date].inp{min-height:52px;color-scheme:dark}
     <div class="pane active" data-pane="form">
       <form id="f-discount" novalidate autocomplete="off">
         <div class="banner" role="alert"></div>
+        <div class="who" id="d-who"></div>
         <div class="group">
-          <div class="group-head"><span class="step">1</span><h3>Менеджер</h3></div>
-          <div class="field">
-            <label class="lbl" for="d-manager">Кто оформляет<span class="req">*</span></label>
-            <select class="inp" id="d-manager" required></select>
-          </div>
-          <div class="field hidden" id="d-manager-other-f">
-            <input class="inp" id="d-manager-other" maxlength="120" placeholder="Введите имя менеджера">
-          </div>
-        </div>
-        <div class="group">
-          <div class="group-head"><span class="step">2</span><h3>Клиент</h3></div>
+          <div class="group-head"><span class="step">1</span><h3>Клиент</h3></div>
           <div class="field">
             <label class="lbl" for="d-client">ФИО клиента<span class="req">*</span></label>
             <input class="inp" id="d-client" maxlength="180" placeholder="Иванов Иван Иванович" autocomplete="off">
@@ -270,7 +314,7 @@ input[type=date].inp{min-height:52px;color-scheme:dark}
           </div>
         </div>
         <div class="group">
-          <div class="group-head"><span class="step">3</span><h3>Услуга и цена</h3></div>
+          <div class="group-head"><span class="step">2</span><h3>Услуга и цена</h3></div>
           <div class="field search">
             <label class="lbl" for="d-search">Быстрый поиск</label>
             <input class="inp" id="d-search" type="search" placeholder="Стандарт 12, массаж, VIP…" autocomplete="off">
@@ -294,26 +338,30 @@ input[type=date].inp{min-height:52px;color-scheme:dark}
               <div class="affix"><input class="inp" id="d-manual-price" inputmode="numeric" placeholder="0"><span>сум</span></div>
             </div>
           </div>
-          <div class="row2 field">
-            <div>
-              <label class="lbl" for="d-final">Итоговая цена<span class="req">*</span></label>
-              <input class="inp" id="d-final" inputmode="numeric" placeholder="0" disabled>
-            </div>
-            <div>
-              <label class="lbl" for="d-amount">Сумма скидки</label>
-              <input class="inp" id="d-amount" inputmode="numeric" placeholder="0" disabled>
+          <div class="field">
+            <span class="lbl">Как указать скидку</span>
+            <div class="seg modes" id="d-mode" role="radiogroup" aria-label="Как указать скидку">
+              <input type="radio" name="d-mode" id="dm-final" value="final" checked><label for="dm-final">Итоговая цена</label>
+              <input type="radio" name="d-mode" id="dm-amount" value="amount"><label for="dm-amount">Сумма скидки</label>
+              <input type="radio" name="d-mode" id="dm-percent" value="percent"><label for="dm-percent">Скидка %</label>
             </div>
           </div>
-          <div class="calc" aria-live="polite">
+          <div class="field">
+            <label class="lbl" for="d-value"><span id="d-value-l">Итоговая цена</span><span class="req">*</span></label>
+            <div class="affix"><input class="inp" id="d-value" inputmode="numeric" placeholder="0" disabled><span id="d-value-u">сум</span></div>
+            <div class="hint" id="d-value-h">Сколько заплатит клиент</div>
+          </div>
+          <div class="calc c4" aria-live="polite">
             <div><span>Полная цена</span><strong id="d-m-full">0</strong></div>
             <div><span>Скидка</span><strong id="d-m-disc">0</strong></div>
             <div class="pct"><span>Процент</span><strong id="d-m-pct">0%</strong></div>
+            <div class="fin"><span>Итоговая цена</span><strong id="d-m-final">—</strong></div>
           </div>
           <div class="note err" id="d-calc-err"></div>
           <div class="note warn" id="d-calc-warn"></div>
         </div>
         <div class="group">
-          <div class="group-head"><span class="step">4</span><h3>Условия</h3></div>
+          <div class="group-head"><span class="step">3</span><h3>Условия</h3></div>
           <div class="field">
             <span class="lbl">Тип оплаты<span class="req">*</span></span>
             <div class="chips" id="d-pay"></div>
@@ -346,6 +394,7 @@ input[type=date].inp{min-height:52px;color-scheme:dark}
     <div class="pane active" data-pane="form">
       <form id="f-op" novalidate autocomplete="off">
         <div class="banner" role="alert"></div>
+        <div class="who" id="o-who"></div>
         <div class="group">
           <div class="group-head"><span class="step">1</span><h3>Клиент</h3></div>
           <div class="field">
@@ -384,10 +433,6 @@ input[type=date].inp{min-height:52px;color-scheme:dark}
         <div class="group">
           <div class="group-head"><span class="step">3</span><h3>Дополнительно</h3></div>
           <div class="field">
-            <label class="lbl" for="o-manager">Менеджер<span class="req">*</span></label>
-            <select class="inp" id="o-manager"></select>
-          </div>
-          <div class="field">
             <label class="lbl" for="o-comment">Комментарий <span class="opt">— необязательно</span></label>
             <textarea class="inp" id="o-comment" maxlength="2000" placeholder="Примечание к продаже"></textarea>
           </div>
@@ -417,6 +462,7 @@ input[type=date].inp{min-height:52px;color-scheme:dark}
       <div id="t-loading"><div class="skel" style="height:220px;margin-bottom:12px"></div><div class="skel"></div></div>
       <form id="f-trenery" class="hidden" novalidate autocomplete="off">
         <div class="banner" role="alert"></div>
+        <div class="who" id="t-who"></div>
         <div class="group">
           <div class="group-head"><span class="step">1</span><h3>Занятие</h3></div>
           <div class="row2 field">
@@ -452,11 +498,6 @@ input[type=date].inp{min-height:52px;color-scheme:dark}
           <div class="field">
             <label class="lbl" for="t-comment">Комментарий <span class="opt">— необязательно</span></label>
             <textarea class="inp" id="t-comment" maxlength="500" placeholder="Причина отмены, замена…"></textarea>
-          </div>
-          <div class="field">
-            <span class="lbl">Кто заполнил</span>
-            <div class="static"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span id="t-admin">—</span></div>
-            <div class="hint">Определяется по вашему Telegram</div>
           </div>
           <div class="note warn" id="t-zero"></div>
         </div>
@@ -503,6 +544,7 @@ input[type=date].inp{min-height:52px;color-scheme:dark}
     </div>
   </section>
 </div>
+<canvas id="snow" aria-hidden="true"></canvas>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -512,6 +554,11 @@ input[type=date].inp{min-height:52px;color-scheme:dark}
 // Пусто → портал работает в демо-режиме на тестовых данных.
 // =====================================================================
 const API_URL = 'https://script.google.com/macros/s/AKfycby0i5kOdcis9I090yGlP1sivG3W6LLygUia7xo81pxdT1-CsQ4g_NgycvsmYna4FoBRCQ/exec';
+
+// Новогоднее оформление (снег, гирлянда, игрушки, «С Новым 2027 годом!»).
+// false — выключить. После 15.01.2027 выключается само.
+const NEW_YEAR_THEME = true;
+const NEW_YEAR_UNTIL = '2027-01-16T00:00:00+05:00';
 
 const tg = window.Telegram && window.Telegram.WebApp;
 const INIT_DATA = tg && tg.initData ? tg.initData : '';
@@ -598,6 +645,7 @@ function show(id, push) {
   if (push !== false && state.screen && state.screen !== id && state.screen !== 's-loading') state.stack.push(state.screen);
   $$('.screen').forEach(s => s.classList.toggle('active', s.id === id));
   state.screen = id;
+  document.body.classList.toggle('in-form', ['s-discount', 's-op', 's-trenery'].includes(id));
   window.scrollTo(0, 0);
   if (tg && tg.BackButton) {
     const showBack = !['s-menu', 's-loading', 's-fatal'].includes(id);
@@ -642,6 +690,7 @@ function renderMenu() {
   $('#hello').textContent = first ? 'Привет, ' + first : 'Привет';
   $('#foot-id').textContent = 'Telegram ID ' + d.user.id;
   $('#foot-name').textContent = d.user.accessName || '';
+  renderGarland();
   $('#menu').innerHTML = SECTIONS.map(s => {
     const locked = !d.access[s.id];
     return '<button class="card' + (locked ? ' locked' : '') + '" type="button" data-open="' + s.id + '">' +
@@ -784,6 +833,19 @@ function setBusy(form, busy, text) {
 
 function remember(key, value) { try { localStorage.setItem('ufc_portal_' + key, value); } catch (_) {} }
 function recall(key) { try { return localStorage.getItem('ufc_portal_' + key) || ''; } catch (_) { return ''; } }
+// v1 запоминала выбранного менеджера — теперь имя определяет сервер.
+try { ['discount_manager', 'discount_manager_other', 'op_manager'].forEach(k => localStorage.removeItem('ufc_portal_' + k)); } catch (_) {}
+
+// Плашка «Менеджер: …» — только для просмотра, имя назначает сервер по Telegram.
+function renderWho(box, label, name) {
+  const n = String(name || '').trim() || '—';
+  const initials = n === '—' ? '?' : n.split(/\s+/).slice(0, 2).map(w => w[0]).join('');
+  box.innerHTML = '<span class="av" aria-hidden="true">' + esc(initials) + '</span>' +
+    '<span class="tx"><small>' + esc(label) + ' · по вашему Telegram</small><b>' + esc(n) + '</b></span>' +
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+  box.title = 'Записывается автоматически по вашему Telegram';
+}
+const myName = () => { const u = state.init.user; return u.displayName || u.accessName || u.name || ''; };
 
 async function submitSection(section, form, payload, busyText, onSuccess) {
   if (form.dataset.busy) return;
@@ -818,27 +880,50 @@ $('#ok-menu').addEventListener('click', () => { haptic.tap(); state.stack = []; 
 // ---------------------------------------------------------------------
 // ЗАЯВКА НА СКИДКУ
 // ---------------------------------------------------------------------
-const D = { form: $('#f-discount'), catalog: [], service: null, calc: { full: 0, final: 0, discount: 0, pct: 0, valid: false }, submissionId: newId() };
+const D = { form: $('#f-discount'), catalog: [], service: null, mode: 'final', calc: { full: 0, final: 0, discount: 0, pct: 0, input: null, valid: false, empty: true }, submissionId: newId() };
 const parseMoney = v => { const d = String(v || '').replace(/[^\d]/g, ''); return d ? Number(d) : 0; };
 const setMoney = (input, v) => { input.value = money.format(Math.max(Math.round(v || 0), 0)); };
 const fmtPct = v => Number(v || 0).toLocaleString('ru-RU', { maximumFractionDigits: 2 }) + '%';
+const round2 = v => Math.round(v * 100) / 100;
+const parsePct = v => { const t = String(v || '').replace(/\s/g, '').replace(',', '.'); if (!t || t === '.') return null; const n = Number(t); return Number.isFinite(n) ? n : null; };
+// Три способа ввести скидку. Итоговая цена считается одинаково на странице и на сервере:
+//   amount:  итог = полная − сумма;  percent: итог = round(полная × (100 − %) / 100)
+const MODES = {
+  final: { label: 'Итоговая цена', unit: 'сум', hint: 'Сколько заплатит клиент', im: 'numeric' },
+  amount: { label: 'Сумма скидки', unit: 'сум', hint: 'На сколько сумов снизить цену', im: 'numeric' },
+  percent: { label: 'Скидка в процентах', unit: '%', hint: 'Больше 0 и меньше 100, можно дробную: 17,5', im: 'decimal' }
+};
 
 function initDiscount(cfg) {
   D.catalog = cfg.catalog;
-  const mgr = $('#d-manager');
-  fillSelect(mgr, cfg.managers.map(m => ({ value: m, label: m })).concat([{ value: '__other__', label: 'Другой менеджер' }]), 'Выберите менеджера');
-  const saved = recall('discount_manager');
-  const savedOther = recall('discount_manager_other');
-  if (saved && Array.from(mgr.options).some(o => o.value === saved)) { mgr.value = saved; $('#d-manager-other').value = savedOther; }
-  else if (cfg.defaultManager) mgr.value = cfg.defaultManager;
-  else if (cfg.defaultManagerOther) { mgr.value = '__other__'; $('#d-manager-other').value = cfg.defaultManagerOther; }
-  syncManagerOther();
+  renderWho($('#d-who'), 'Менеджер', cfg.manager || myName());
   fillSelect($('#d-category'), [...new Set(D.catalog.map(s => s.category))], 'Выберите категорию');
   fillChips($('#d-pay'), 'd-pay', cfg.paymentTypes);
+  const saved = recall('discount_mode');
+  setMode(MODES[saved] ? saved : 'final', false);
 }
-function syncManagerOther() { $('#d-manager-other-f').classList.toggle('hidden', $('#d-manager').value !== '__other__'); }
-$('#d-manager').addEventListener('change', syncManagerOther);
-const managerName = () => $('#d-manager').value === '__other__' ? $('#d-manager-other').value.trim() : $('#d-manager').value;
+
+function setMode(mode, convert) {
+  const prev = D.calc;
+  D.mode = mode;
+  $('#dm-' + mode).checked = true;
+  const m = MODES[mode], input = $('#d-value');
+  $('#d-value-l').textContent = m.label;
+  $('#d-value-u').textContent = m.unit;
+  $('#d-value-h').textContent = m.hint;
+  input.inputMode = m.im;
+  if (convert) {
+    // Переносим уже рассчитанную скидку в новый способ ввода.
+    if (prev.valid && prev.full > 0) {
+      if (mode === 'final') setMoney(input, prev.final);
+      else if (mode === 'amount') setMoney(input, prev.discount);
+      else input.value = String(round2(prev.pct)).replace('.', ',');
+    } else input.value = '';
+    remember('discount_mode', mode);
+  }
+  recalc();
+}
+$('#d-mode').addEventListener('change', e => { if (e.target.name === 'd-mode') { haptic.pick(); setMode(e.target.value, true); } });
 
 function populateServices(selectId) {
   const cat = $('#d-category').value;
@@ -857,77 +942,99 @@ function selectService() {
   const manual = id === '__manual__';
   $('#d-manual').classList.toggle('hidden', !manual);
   if (!manual) { $('#d-manual-name').value = ''; $('#d-manual-price').value = ''; }
-  if (manual) { D.service = { id, category: 'Прочие услуги', name: '', price: parseMoney($('#d-manual-price').value) }; return updateManual(); }
-  D.service = D.catalog.find(s => s.id === id) || null;
-  if (!D.service) return resetCalc();
-  const free = D.service.price === 0;
-  $('#d-final').disabled = free; $('#d-amount').disabled = free;
-  setMoney($('#d-final'), D.service.price); setMoney($('#d-amount'), 0);
-  calcFromFinal();
+  $('#d-value').value = '';
+  if (manual) D.service = { id, category: 'Прочие услуги', name: $('#d-manual-name').value.trim(), price: parseMoney($('#d-manual-price').value) };
+  else D.service = D.catalog.find(s => s.id === id) || null;
+  recalc();
 }
 function updateManual() {
   if (!D.service || D.service.id !== '__manual__') return;
-  const full = parseMoney($('#d-manual-price').value);
   D.service.name = $('#d-manual-name').value.trim();
-  D.service.price = full;
-  if (full <= 0) { resetCalc(true); return; }
-  $('#d-final').disabled = false; $('#d-amount').disabled = false;
-  if (!$('#d-final').value || parseMoney($('#d-final').value) > full) { setMoney($('#d-final'), full); setMoney($('#d-amount'), 0); }
-  calcFromFinal();
+  D.service.price = parseMoney($('#d-manual-price').value);
+  recalc();
 }
-function resetCalc(keepService) {
-  if (!keepService) D.service = null;
-  $('#d-final').disabled = true; $('#d-amount').disabled = true;
-  $('#d-final').value = ''; $('#d-amount').value = '';
-  D.calc = { full: 0, final: 0, discount: 0, pct: 0, valid: false };
-  renderCalc();
-}
-function calcFromFinal() {
-  if (!D.service) return resetCalc();
-  const full = D.service.price, final = parseMoney($('#d-final').value);
-  setMoney($('#d-amount'), Math.max(full - final, 0));
-  updateCalc(full, final, full - final);
-}
-function calcFromDiscount() {
-  if (!D.service) return resetCalc();
-  const full = D.service.price, disc = parseMoney($('#d-amount').value);
-  setMoney($('#d-final'), Math.max(full - disc, 0));
-  updateCalc(full, full - disc, disc);
-}
-function updateCalc(full, final, discount) {
-  const free = full === 0 && final === 0;
-  D.calc = { full, final, discount: Math.max(discount, 0), pct: full > 0 ? Math.max(discount / full * 100, 0) : 0, valid: final >= 0 && final <= full && (free || final < full) };
+
+// Пересчёт: из одного введённого значения — остальные три.
+function recalc() {
+  const input = $('#d-value');
+  const full = D.service ? D.service.price : 0;
+  const ready = Boolean(D.service) && full > 0;
+  const free = Boolean(D.service) && D.service.id !== '__manual__' && full === 0;
+  input.disabled = !ready;
+  $('#d-mode').classList.toggle('dis', !ready);
+  $$('#d-mode input').forEach(i => { i.disabled = !ready; });
+  if (free) input.value = '';
+  input.placeholder = free ? 'Бесплатная услуга' : '0';
+
+  let c = { full, final: full, discount: 0, pct: 0, input: null, valid: false, empty: true, err: '' };
+  if (free) c = { full: 0, final: 0, discount: 0, pct: 0, input: null, valid: true, empty: false, err: '' };
+  else if (ready && input.value.trim() !== '') {
+    c.empty = false;
+    if (D.mode === 'percent') {
+      const p = parsePct(input.value);
+      c.input = p;
+      if (p === null || !(p > 0 && p < 100)) c.err = 'Скидка в процентах должна быть больше 0 и меньше 100.';
+      else c.final = Math.round(full * (100 - p) / 100);
+    } else if (D.mode === 'amount') {
+      const a = parseMoney(input.value);
+      c.input = a;
+      if (!(a > 0 && a < full)) c.err = 'Сумма скидки должна быть больше 0 и меньше полной цены (' + fmtMoney(full) + ').';
+      else c.final = full - a;
+    } else {
+      const f = parseMoney(input.value);
+      c.input = f;
+      if (f > full) c.err = 'Итоговая цена не может быть выше полной цены (' + fmtMoney(full) + ').';
+      else if (f === full) c.err = 'Для заявки на скидку итоговая цена должна быть ниже полной цены.';
+      else c.final = f;
+    }
+    if (!c.err) {
+      c.discount = full - c.final;
+      c.pct = round2(c.discount / full * 100);
+      c.valid = c.final >= 0 && c.final < full;
+    }
+  }
+  D.calc = c;
   renderCalc();
 }
 function renderCalc() {
-  const c = D.calc;
+  const c = D.calc, show = c.valid || (!c.empty && !c.err);
   $('#d-m-full').textContent = money.format(c.full);
-  $('#d-m-disc').textContent = money.format(c.discount);
-  $('#d-m-pct').textContent = fmtPct(c.pct);
-  let err = '';
-  if (D.service && (c.final < 0 || c.final > c.full)) err = 'Итоговая цена должна быть от 0 до полной цены.';
-  else if (D.service && D.service.price > 0 && c.final === c.full) err = 'Для заявки на скидку итоговая цена должна быть ниже полной цены.';
-  $('#d-calc-err').textContent = err; $('#d-calc-err').classList.toggle('show', !!err);
-  const big = !err && c.valid && c.full > 0 && c.pct >= 50;
-  $('#d-calc-warn').textContent = big ? 'Скидка ' + fmtPct(c.pct) + ' — это много. Проверьте итоговую цену и укажите в причине, кто согласовал.' : '';
+  $('#d-m-disc').textContent = show ? money.format(c.discount) : '—';
+  $('#d-m-pct').textContent = show ? fmtPct(c.pct) : '—';
+  $('#d-m-final').textContent = c.valid ? money.format(c.final) : '—';
+  $('#d-calc-err').textContent = c.err || ''; $('#d-calc-err').classList.toggle('show', !!c.err);
+  const big = c.valid && c.full > 0 && c.pct >= 50;
+  $('#d-calc-warn').textContent = big ? 'Скидка ' + fmtPct(c.pct) + ' — это много. Проверьте сумму и укажите в причине, кто согласовал.' : '';
   $('#d-calc-warn').classList.toggle('show', big);
 }
-function moneyInput(input, after) {
-  input.addEventListener('input', () => {
-    const caret = input.selectionStart;
-    const digitsBefore = caret == null ? null : input.value.slice(0, caret).replace(/\D/g, '').length;
-    setMoney(input, parseMoney(input.value));
-    if (digitsBefore != null && document.activeElement === input) {
-      let pos = 0, seen = 0;
-      while (pos < input.value.length && seen < digitsBefore) { if (/\d/.test(input.value[pos])) seen++; pos++; }
-      try { input.setSelectionRange(pos, pos); } catch (_) {}
-    }
-    after();
-  });
+// Деньги — с пробелами по тысячам, курсор остаётся на месте.
+function formatMoneyInPlace(input) {
+  const caret = input.selectionStart;
+  const digitsBefore = caret == null ? null : input.value.slice(0, caret).replace(/\D/g, '').length;
+  if (!input.value.replace(/\D/g, '')) { input.value = ''; return; }
+  setMoney(input, parseMoney(input.value));
+  if (digitsBefore != null && document.activeElement === input) {
+    let pos = 0, seen = 0;
+    while (pos < input.value.length && seen < digitsBefore) { if (/\d/.test(input.value[pos])) seen++; pos++; }
+    try { input.setSelectionRange(pos, pos); } catch (_) {}
+  }
 }
-moneyInput($('#d-manual-price'), updateManual);
-moneyInput($('#d-final'), calcFromFinal);
-moneyInput($('#d-amount'), calcFromDiscount);
+// Процент — цифры и одна запятая, не больше 2 знаков после неё.
+function formatPctInPlace(input) {
+  const t = input.value.replace(/\./g, ',').replace(/[^\d,]/g, '');
+  const i = t.indexOf(',');
+  let whole = (i < 0 ? t : t.slice(0, i)).replace(/^0+(?=\d)/, '').slice(0, 3);
+  const frac = i < 0 ? null : t.slice(i + 1).replace(/,/g, '').slice(0, 2);
+  if (i === 0) whole = '0';
+  const v = whole + (frac === null ? '' : ',' + frac);
+  if (v !== input.value) input.value = v;
+}
+$('#d-manual-price').addEventListener('input', () => { formatMoneyInPlace($('#d-manual-price')); updateManual(); });
+$('#d-value').addEventListener('input', () => {
+  const input = $('#d-value');
+  if (D.mode === 'percent') formatPctInPlace(input); else formatMoneyInPlace(input);
+  recalc();
+});
 $('#d-manual-name').addEventListener('input', updateManual);
 
 // Быстрый поиск: собственный список (datalist в Telegram работает плохо).
@@ -952,7 +1059,7 @@ $('#d-results').addEventListener('click', e => {
   $('#d-search').value = '';
   $('#d-results').classList.remove('open');
   $('#d-category').classList.remove('invalid'); $('#d-service').classList.remove('invalid');
-  if (!$('#d-final').disabled) $('#d-final').focus();
+  if (!$('#d-value').disabled) $('#d-value').focus();
 });
 document.addEventListener('click', e => { if (!e.target.closest('.search')) $('#d-results').classList.remove('open'); });
 
@@ -963,35 +1070,34 @@ D.form.addEventListener('submit', e => {
   const phoneDigits = $('#d-phone').value.replace(/\D/g, '').length;
   const manual = $('#d-service').value === '__manual__';
   const fail = (m, f) => formError(D.form, m, f);
-  if (!managerName()) return fail('Укажите менеджера.', $('#d-manager').value === '__other__' ? $('#d-manager-other') : $('#d-manager'));
   if (!$('#d-client').value.trim()) return fail('Укажите ФИО клиента.', $('#d-client'));
   if (!$('#d-phone').value.trim()) return fail('Укажите телефон клиента.', $('#d-phone'));
   if (phoneDigits < 9 || phoneDigits > 15) return fail('Проверьте телефон клиента: нужно от 9 до 15 цифр.', $('#d-phone'));
   if (!D.service) return fail('Выберите услугу.', $('#d-category').value ? $('#d-service') : $('#d-category'));
   if (manual && !$('#d-manual-name').value.trim()) return fail('Введите название услуги.', $('#d-manual-name'));
   if (manual && parseMoney($('#d-manual-price').value) <= 0) return fail('Укажите полную цену услуги.', $('#d-manual-price'));
-  if (!D.calc.valid) return fail('Проверьте итоговую цену и размер скидки.', $('#d-final'));
+  if (!D.calc.valid) return fail(D.calc.err || (D.mode === 'percent' ? 'Укажите скидку в процентах.' : D.mode === 'amount' ? 'Укажите сумму скидки.' : 'Укажите итоговую цену для клиента.'), $('#d-value'));
   if (!chipValue('d-pay')) return fail('Выберите тип оплаты.', $('#d-pay'));
   if (!$('#d-approved').value.trim()) return fail('Укажите, с кем согласована скидка.', $('#d-approved'));
   if (!$('#d-reason').value.trim()) return fail('Укажите причину скидки.', $('#d-reason'));
 
   const payload = {
     submissionId: D.submissionId,
-    manager: managerName(),
     clientName: $('#d-client').value.trim(),
     phone: $('#d-phone').value.trim(),
     serviceId: D.service.id,
     manualServiceName: manual ? $('#d-manual-name').value.trim() : '',
     manualFullPrice: manual ? parseMoney($('#d-manual-price').value) : null,
     finalPrice: D.calc.final,
+    // Справочно: сервер сам пересчитает итог из них и сверит с finalPrice.
+    discountMode: D.calc.full > 0 ? D.mode : 'final',
+    discountInput: D.calc.full > 0 ? D.calc.input : null,
     paymentType: chipValue('d-pay'),
     reason: $('#d-reason').value.trim(),
     approvedBy: $('#d-approved').value.trim(),
     comment: $('#d-comment').value.trim()
   };
   submitSection('discount', D.form, payload, 'Отправляем…', r => {
-    remember('discount_manager', $('#d-manager').value);
-    remember('discount_manager_other', $('#d-manager-other').value.trim());
     resetDiscount();
     showSuccess({
       section: 'discount', title: 'Заявка отправлена', code: r.requestNumber,
@@ -1001,7 +1107,7 @@ D.form.addEventListener('submit', e => {
   });
 });
 function resetDiscount() {
-  ['#d-client', '#d-phone', '#d-approved', '#d-reason', '#d-comment', '#d-search'].forEach(s => { $(s).value = ''; });
+  ['#d-client', '#d-phone', '#d-approved', '#d-reason', '#d-comment', '#d-search', '#d-value'].forEach(s => { $(s).value = ''; });
   $$('input[name="d-pay"]').forEach(i => { i.checked = false; });
   $('#d-category').value = '';
   populateServices();
@@ -1011,20 +1117,14 @@ function resetDiscount() {
 // ---------------------------------------------------------------------
 // ОТЧЁТ ОП
 // ---------------------------------------------------------------------
-const O = { form: $('#f-op'), photo: null, submissionId: newId(), defaultManager: '' };
+const O = { form: $('#f-op'), photo: null, submissionId: newId() };
 function initOp(cfg) {
   if (!cfg) return;
   fillSelect($('#o-service'), cfg.services, 'Выберите услугу');
   fillChips($('#o-pay'), 'o-pay', cfg.payments);
-  O.defaultManager = cfg.defaultManager;
-  fillSelect($('#o-manager'), cfg.managers, 'Выберите менеджера');
-  restoreOpManager(cfg.managers);
+  renderWho($('#o-who'), 'Менеджер', cfg.manager || cfg.defaultManager || myName());
   const now = new Date();
   $('#o-birth').max = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
-}
-function restoreOpManager(managers) {
-  const saved = recall('op_manager');
-  $('#o-manager').value = saved && (managers || []).concat(Array.from($('#o-manager').options).map(o => o.value)).includes(saved) ? saved : O.defaultManager || '';
 }
 $('#o-amount').addEventListener('input', () => {
   const input = $('#o-amount');
@@ -1108,19 +1208,17 @@ O.form.addEventListener('submit', e => {
   if (!$('#o-amount').value.trim()) return fail('Укажите сумму продажи.', $('#o-amount'));
   if (!$('#o-service').value) return fail('Выберите услугу.', $('#o-service'));
   if (!chipValue('o-pay')) return fail('Выберите вид оплаты.', $('#o-pay'));
-  if (!$('#o-manager').value) return fail('Выберите менеджера из списка.', $('#o-manager'));
   if (O.photo && O.photo.base64.length * 0.75 > 15 * 1024 * 1024) return fail('Фото чека слишком большое (больше 15 МБ). Сделайте фото заново.');
 
   const payload = {
     submissionId: O.submissionId,
     lastName: $('#o-last').value.trim(), firstName: $('#o-first').value.trim(), sureName: $('#o-sure').value.trim(),
     birthDate: birth, phone: $('#o-phone').value.trim(), amount: $('#o-amount').value.trim(),
-    service: $('#o-service').value, payments: chipValue('o-pay'), managerName: $('#o-manager').value,
+    service: $('#o-service').value, payments: chipValue('o-pay'),
     comment: $('#o-comment').value.trim()
   };
   if (O.photo) { payload.receiptBase64 = O.photo.base64; payload.receiptType = O.photo.type; }
   submitSection('op', O.form, payload, O.photo ? 'Загружаем чек…' : 'Сохраняем…', r => {
-    remember('op_manager', payload.managerName);
     ['#o-last', '#o-first', '#o-sure', '#o-birth', '#o-phone', '#o-amount', '#o-comment'].forEach(s => { $(s).value = ''; });
     $('#o-service').value = '';
     $$('input[name="o-pay"]').forEach(i => { i.checked = false; });
@@ -1145,7 +1243,7 @@ async function loadTrenery() {
     fillSelect($('#t-klass'), o.classes, 'Выберите направление');
     fillSelect($('#t-trainer'), o.trainers, 'Выберите тренера');
     $('#t-date').value = o.today; $('#t-date').max = o.today;
-    $('#t-admin').textContent = o.admin;
+    renderWho($('#t-who'), 'Администратор', o.admin);
     $('#t-loading').classList.add('hidden');
     T.form.classList.remove('hidden');
     syncStatus();
@@ -1274,10 +1372,10 @@ function demoApi(action, payload) {
   const reply = async (data, ms) => { await wait(ms || 450); return JSON.parse(JSON.stringify(data)); };
   switch (action) {
     case 'init': return reply({
-      user: { id: '512345678', name: 'Руслан Галеев', firstName: 'Руслан', accessName: 'Руслан Галеев' },
+      user: { id: '512345678', name: 'Руслан Галеев', firstName: 'Руслан', accessName: 'Руслан Галеев', displayName: 'Руслан Галеев' },
       access: { discount: true, op: true, trenery: true },
-      discount: { catalog: DEMO_CATALOG, managers: ['Руслан Галеев', 'Махтиева Сибель', 'Фатиханов Рустам'], paymentTypes: ['Наличные', 'Терминал', 'Клик', 'Пейми', 'Узум', 'Алиф', 'UZQR', 'Расчетный счет', 'Перечисление', 'Другое'], defaultManager: 'Руслан Галеев', defaultManagerOther: '' },
-      op: { managers: ['Руслан', 'Сибель', 'Камила'], services: ['Разовое посещение клуба', 'Мужской стандарт 1 мес', 'Мужской стандарт 6 мес', 'Мужской стандарт 12 мес', 'Женский стандарт 12 мес', 'Женский дневной 3 мес', 'Массаж', 'Аренда шкафчика', 'Погашение долга'], payments: ['Наличные', 'Клик', 'Пейми', 'Терминал', 'Расчетный счет', 'Узум', 'Алиф', 'Погашение задолженности'], defaultManager: 'Руслан' },
+      discount: { catalog: DEMO_CATALOG, managers: ['Руслан Галеев', 'Махтиева Сибель', 'Фатиханов Рустам'], paymentTypes: ['Наличные', 'Терминал', 'Клик', 'Пейми', 'Узум', 'Алиф', 'UZQR', 'Расчетный счет', 'Перечисление', 'Другое'], manager: 'Руслан Галеев' },
+      op: { managers: ['Руслан', 'Сибель', 'Камила'], services: ['Разовое посещение клуба', 'Мужской стандарт 1 мес', 'Мужской стандарт 6 мес', 'Мужской стандарт 12 мес', 'Женский стандарт 12 мес', 'Женский дневной 3 мес', 'Массаж', 'Аренда шкафчика', 'Погашение долга'], payments: ['Наличные', 'Клик', 'Пейми', 'Терминал', 'Расчетный счет', 'Узум', 'Алиф', 'Погашение задолженности'], manager: 'Руслан' },
       today
     }, 600);
     case 'trenery.options': return reply({ trainers: ['Амирхан Бафоев', 'Кабул Комилджанов', 'Бобур Тохтаев', 'Зарина', 'Камила (Cycling)', 'Настя (Yoga)'], classes: ['Boxing', 'Boxing Ladies', 'BJJ', 'Cycling', 'Stretching', 'Yoga', 'MMA'], times: ['07:00', '08:00', '09:00', '18:00', '19:00', '20:00'], admin: 'Линара Шакирова', today, statuses: [] });
@@ -1299,7 +1397,88 @@ function demoApi(action, payload) {
   return Promise.reject(new ApiError('Неизвестное действие', 'BAD_REQUEST'));
 }
 
+// ---------------------------------------------------------------------
+// НОВОГОДНЕЕ ОФОРМЛЕНИЕ
+// ---------------------------------------------------------------------
+const NY_ON = NEW_YEAR_THEME && Date.now() < Date.parse(NEW_YEAR_UNTIL);
+document.body.classList.toggle('ny', NY_ON);
+
+function renderGarland() {
+  const box = $('#garland');
+  if (!NY_ON || box.dataset.done) return;
+  box.dataset.done = '1';
+  const colors = ['#d20a0a', '#e9b949', '#f4f6fa'];
+  const W = 360, n = 9, step = W / n;
+  let wire = 'M0 3', bulbs = '';
+  for (let i = 0; i < n; i++) {
+    const x0 = i * step, xm = x0 + step / 2;
+    wire += ' Q' + xm.toFixed(1) + ' 15 ' + (x0 + step).toFixed(1) + ' 3';
+    // Лампочки — в нижней точке каждого провиса и между ними.
+    [[xm, 9], [x0 + step * 0.92, 4.2]].forEach(([x, y], k) => {
+      if (k === 1 && i === n - 1) return;
+      const c = colors[(i * 2 + k) % 3];
+      bulbs += '<g class="bulb"><circle cx="' + x.toFixed(1) + '" cy="' + (y + 6).toFixed(1) + '" r="5.5" fill="' + c + '" opacity=".16"/>' +
+        '<rect x="' + (x - 1.6).toFixed(1) + '" y="' + (y - .6).toFixed(1) + '" width="3.2" height="3" rx=".6" fill="#3a3f4a"/>' +
+        '<ellipse cx="' + x.toFixed(1) + '" cy="' + (y + 5.6).toFixed(1) + '" rx="2.6" ry="3.6" fill="' + c + '"/></g>';
+    });
+  }
+  box.innerHTML = '<svg viewBox="0 0 ' + W + ' 26" preserveAspectRatio="none"><path d="' + wire + '" fill="none" stroke="#3a3f4a" stroke-width="1.1" vector-effect="non-scaling-stroke"/>' + bulbs + '</svg>';
+}
+
+// Снег: до 40 снежинок, ~30 кадров/с, за контентом (не перекрывает текст),
+// пауза в фоне, выключен при «Уменьшить движение».
+function startSnow() {
+  const canvas = $('#snow');
+  if (!NY_ON || !canvas.getContext) return;
+  const ctx = canvas.getContext('2d');
+  const reduce = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  let flakes = [], raf = 0, last = 0, w = 0, h = 0;
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = window.innerWidth; h = window.innerHeight;
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const count = Math.min(40, Math.max(14, Math.round(w * h / 9500)));
+    while (flakes.length < count) flakes.push(make(true));
+    flakes.length = count;
+  }
+  function make(anywhere) {
+    return { x: rnd(0, w), y: anywhere ? rnd(0, h) : rnd(-20, -4), r: rnd(.7, 2.3), vy: rnd(14, 38), a: rnd(.22, .6), ph: rnd(0, 6.28), sw: rnd(.4, 1.2) };
+  }
+  function frame(t) {
+    raf = requestAnimationFrame(frame);
+    const dt = Math.min((t - last) / 1000, .1);
+    if (t - last < 32) return;
+    last = t;
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = '#fff';
+    for (const f of flakes) {
+      f.y += f.vy * dt;
+      f.ph += f.sw * dt;
+      f.x += Math.sin(f.ph) * 10 * dt;
+      if (f.y > h + 6) Object.assign(f, make(false));
+      if (f.x < -6) f.x = w + 4; else if (f.x > w + 6) f.x = -4;
+      ctx.globalAlpha = f.a;
+      ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.2832); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+  function run() {
+    cancelAnimationFrame(raf); raf = 0;
+    if (document.hidden || reduce.matches) { ctx.clearRect(0, 0, w, h); return; }
+    last = performance.now();
+    raf = requestAnimationFrame(frame);
+  }
+  resize();
+  window.addEventListener('resize', () => { resize(); });
+  document.addEventListener('visibilitychange', run);
+  if (reduce.addEventListener) reduce.addEventListener('change', run);
+  run();
+}
+
 setupTelegram();
+startSnow();
 start();
 </script>
 </body>
