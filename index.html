@@ -314,6 +314,96 @@ select.inp.sm-month{min-height:50px;padding:0 34px 0 14px;font:600 17px/1 var(--
 .sm-empty b{display:block;color:var(--text);font:600 20px/1.2 var(--head);text-transform:uppercase;margin-bottom:6px}
 .sm-note{font-size:12.5px;color:var(--muted);text-align:center;margin-top:-6px}
 
+/* ---------- Доступ (v5) ---------- */
+.card .pend{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--wait);margin-top:6px;font-weight:600}
+.card .pend::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--wait);box-shadow:0 0 0 3px rgba(240,178,50,.2)}
+.card.admin .badge{background:linear-gradient(135deg,#e9b949 0%,#b98a2c 100%)}
+.ac-tools{display:grid;gap:10px;margin-bottom:12px}
+.ac-search{position:relative}
+.ac-search svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--muted);pointer-events:none}
+.ac-search .inp{padding-left:44px}
+.ac-search .inp::-webkit-search-cancel-button{filter:invert(.6)}
+.seg.two{grid-template-columns:1fr 1fr}
+.seg.two label{display:flex;align-items:center;justify-content:center;gap:2px;min-height:44px;font:600 14.5px/1 var(--head);text-transform:uppercase;letter-spacing:.07em}
+.seg.two label small{font:500 12px/1 var(--body);color:var(--muted);margin-left:6px;letter-spacing:0;text-transform:none}
+.ac-add{margin-bottom:22px}
+.ac-add svg{width:20px;height:20px}
+.ac-person{display:block;width:100%;text-align:left;cursor:pointer;transition:background .15s,transform .1s}
+.ac-person:active{background:var(--surface-2);transform:scale(.99)}
+.ac-person:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.ac-row{display:flex;align-items:center;gap:12px}
+.ac-row .av{flex:none;width:40px;height:40px;display:grid;place-items:center;background:var(--surface-2);clip-path:var(--oct);font:600 15px/1 var(--head);text-transform:uppercase;color:var(--text-2)}
+.ac-person.adm .av{background:var(--red);color:#fff}
+.ac-row .tx{flex:1;min-width:0}
+.ac-row h4{margin:0;font-size:16px;font-weight:600;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ac-row .sub{font-size:13px;color:var(--muted);margin-top:2px;font-variant-numeric:tabular-nums}
+.ac-row .chev{flex:none;width:20px;height:20px;color:var(--muted)}
+.ac-me{font:600 11px/1 var(--body);color:var(--text);background:var(--line-2);border-radius:999px;padding:3px 7px;margin-left:6px;vertical-align:2px;text-transform:none}
+.pcs{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px;padding-left:52px}
+.pc{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 9px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid var(--line);color:#5e6470;white-space:nowrap}
+.pc.on{border-color:rgba(210,10,10,.55);background:rgba(210,10,10,.16);color:#fff}
+.pc.on::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--red)}
+.pc.gold.on{border-color:rgba(233,185,73,.55);background:rgba(233,185,73,.13);color:#f4d58a}
+.pc.gold.on::before{background:#e9b949}
+.ac-person.off{background:transparent;border-style:dashed}
+.ac-person.off h4,.ac-person.off .pcs{opacity:.55}
+.ac-person.off .pc.on{background:none;color:var(--text-2)}
+.ac-dup{display:block;font-size:12px;color:var(--wait);margin-top:3px}
+.ac-reqs{margin-bottom:24px}
+.ac-reqs .list{gap:12px}
+.ac-req{border-color:rgba(240,178,50,.38);background:linear-gradient(180deg,rgba(240,178,50,.07),rgba(240,178,50,0) 55%),var(--surface);scroll-margin-top:80px}
+.ac-req.hl{border-color:var(--red);box-shadow:0 0 0 3px var(--red-glow);animation:hl 1.1s ease-in-out 3}
+@keyframes hl{50%{box-shadow:0 0 0 7px rgba(210,10,10,.12)}}
+.ac-want{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:9px;font-size:14px;color:var(--text-2)}
+.ac-sec{display:inline-flex;align-items:center;height:24px;padding:0 9px;margin-left:2px;border-radius:7px;background:rgba(210,10,10,.18);color:#fff;font:600 13px/1 var(--head);text-transform:uppercase;letter-spacing:.05em;vertical-align:1px}
+.ac-cmt{display:block;margin-top:10px;padding:9px 12px;border-left:3px solid var(--line-2);background:var(--surface-2);border-radius:0 10px 10px 0;font-size:14px;color:var(--text-2);overflow-wrap:anywhere}
+.ac-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.btn.sm{min-height:48px;font-size:16px;border-radius:12px}
+.btn.sm .spin{width:16px;height:16px}
+.btn.danger{background:#5c0f0f;border:1px solid rgba(255,77,77,.55);color:#fff}
+.btn.danger:active{background:#470b0b}
+.btn.danger-ghost{background:none;border:1px dashed rgba(255,77,77,.45);color:#ff8a8a;min-height:52px;font-size:16px}
+.btn.danger-ghost:active{background:rgba(255,77,77,.08)}
+.perms{display:grid;gap:10px}
+.perm{display:flex;align-items:center;gap:14px;min-height:74px;padding:12px 14px 12px 16px;background:var(--surface);border:1px solid var(--line);border-radius:14px;cursor:pointer;transition:border-color .15s,background .15s,opacity .15s;position:relative}
+.perm .pt{flex:1;min-width:0}
+.perm b{display:block;font:600 18px/1.1 var(--head);text-transform:uppercase;letter-spacing:.03em}
+.perm small{display:block;font-size:13px;color:var(--muted);margin-top:4px;line-height:1.3}
+.perm small.lk{color:var(--wait);font-weight:600}
+.perm input{appearance:none;-webkit-appearance:none;flex:none;width:62px;height:36px;border-radius:999px;background:var(--line-2);position:relative;margin:0;transition:background .2s;cursor:pointer}
+.perm input::after{content:"";position:absolute;top:4px;left:4px;width:28px;height:28px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.perm input:checked{background:var(--red)}
+.perm input:checked::after{transform:translateX(26px)}
+.perm input:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.perm input:disabled{opacity:.5;cursor:not-allowed}
+.perm.on{border-color:rgba(210,10,10,.5);background:linear-gradient(90deg,rgba(210,10,10,.12),rgba(210,10,10,0) 75%),var(--surface)}
+.perm.gold.on{border-color:rgba(233,185,73,.5);background:linear-gradient(90deg,rgba(233,185,73,.12),rgba(233,185,73,0) 75%),var(--surface)}
+.perm.gold input:checked{background:#c99a35}
+.perm.master{min-height:80px;margin-bottom:6px}
+.perm.master b{font-size:20px}
+.perm.master.on{border-color:rgba(56,201,131,.5);background:linear-gradient(90deg,rgba(56,201,131,.12),rgba(56,201,131,0) 75%),var(--surface)}
+.perm.master input:checked{background:var(--ok)}
+.perms.dim .perm:not(.master){opacity:.5}
+.pe-danger{margin:6px 0 4px}
+.pe-danger .hint{text-align:center;margin-top:8px}
+.ro{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:0 14px;border:1px dashed var(--line-2);border-radius:12px;font:600 20px/1 var(--head);letter-spacing:.06em;color:var(--text-2)}
+.ro small{font:500 12px/1 var(--body);color:var(--muted);letter-spacing:0}
+.dlg{position:fixed;inset:0;z-index:60;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.66);padding:18px 14px calc(var(--sb) + 18px);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.dlg.open{display:flex;animation:fade .18s}
+@keyframes fade{from{opacity:0}}
+.dlg-box{width:100%;max-width:430px;background:var(--surface);border:1px solid var(--line-2);border-radius:20px;padding:22px 18px 18px;animation:enter .25s cubic-bezier(.2,.7,.2,1);box-shadow:0 -10px 50px rgba(0,0,0,.5)}
+.dlg-box .big-oct{width:58px;height:58px;margin:0 0 16px}
+.dlg-box .big-oct svg{width:26px;height:26px}
+.dlg-box.danger .big-oct{background:#5c0f0f;box-shadow:inset 0 0 0 1px rgba(255,77,77,.5)}
+.dlg h3{font:700 25px/1.05 var(--head);text-transform:uppercase;margin:0 0 8px}
+.dlg p{color:var(--text-2);margin:0 0 20px;font-size:15px}
+.dlg-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.na-req{max-width:360px;margin:0 auto 10px;display:grid;gap:10px;text-align:left}
+.na-req textarea.inp{min-height:78px}
+.na-req .note{margin-top:0;text-align:left}
+#s-noaccess .idbox button{background:var(--surface-2);border:1px solid var(--line-2);color:var(--text)}
+.center .na-or{color:var(--muted);font-size:13px;margin:4px 0 10px}
+
 /* ---------- Центральные экраны: успех, нет доступа, ошибка ---------- */
 .center{text-align:center;padding-top:8vh}
 .big-oct{width:112px;height:112px;margin:0 auto 26px;display:grid;place-items:center;background:var(--red);clip-path:var(--oct)}
@@ -597,6 +687,56 @@ select.inp.sm-month{min-height:50px;padding:0 34px 0 14px;font:600 17px/1 var(--
     <div id="sm-body" aria-live="polite"></div>
   </section>
 
+  <!-- Доступ (v5, только администраторы) -->
+  <section class="screen" id="s-access">
+    <button class="back" data-back type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg>Меню</button>
+    <h2 class="sec-title">Доступ</h2>
+    <p class="sec-sub">Кто что видит в портале · изменения применяются сразу</p>
+    <div id="ac-requests"></div>
+    <div class="ac-tools">
+      <div class="ac-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="inp" id="ac-q" type="search" placeholder="Имя или Telegram ID" autocomplete="off" aria-label="Поиск сотрудника"></div>
+      <div class="seg two" role="radiogroup" aria-label="Кого показывать">
+        <input type="radio" name="ac-filter" id="acf-active" value="active" checked><label for="acf-active">Активные<small id="acf-n1"></small></label>
+        <input type="radio" name="ac-filter" id="acf-all" value="all"><label for="acf-all">Все<small id="acf-n2"></small></label>
+      </div>
+    </div>
+    <button class="btn ac-add" id="ac-add" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Добавить сотрудника</button>
+    <div class="hist-head"><span id="ac-count"></span><button class="refresh" type="button" id="ac-refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg>Обновить</button></div>
+    <div class="list" id="ac-list" aria-live="polite"></div>
+  </section>
+
+  <!-- Сотрудник: добавить / изменить (v5) -->
+  <section class="screen" id="s-person">
+    <button class="back" data-back type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg>Доступ</button>
+    <h2 class="sec-title" id="pe-title">Сотрудник</h2>
+    <p class="sec-sub" id="pe-sub"></p>
+    <form id="f-person" novalidate autocomplete="off">
+      <div class="banner" role="alert"></div>
+      <div class="field" id="pe-id-field">
+        <label class="lbl" for="pe-id">Telegram ID<span class="req">*</span></label>
+        <input class="inp" id="pe-id" inputmode="numeric" pattern="[0-9]*" maxlength="15" placeholder="Например, 512345678">
+        <div class="hint">Только цифры. Сотрудник видит свой ID внизу меню портала и на экране «Нужен доступ».</div>
+        <div class="note warn" id="pe-dup"></div>
+      </div>
+      <div class="field hidden" id="pe-id-ro"><span class="lbl">Telegram ID</span><div class="ro"><span id="pe-id-text"></span><small>не меняется</small></div></div>
+      <div class="field">
+        <label class="lbl" for="pe-name">Имя<span class="req">*</span></label>
+        <input class="inp" id="pe-name" maxlength="120" placeholder="Имя и фамилия" autocapitalize="words">
+        <div class="hint">Пишется менеджером в заявках, отчётах ОП и учёте тренеров.</div>
+      </div>
+      <div class="group">
+        <div class="group-head"><h3>Права</h3></div>
+        <div class="perms" id="pe-perms"></div>
+        <div class="note warn" id="pe-warn"></div>
+      </div>
+      <div class="pe-danger hidden" id="pe-danger">
+        <button class="btn danger-ghost" type="button" id="pe-delete">Удалить строку</button>
+        <div class="hint">Чтобы просто закрыть доступ, выключите «Активен» — строку можно вернуть одним нажатием.</div>
+      </div>
+      <div class="submitbar"><button class="btn" type="submit">Сохранить</button></div>
+    </form>
+  </section>
+
   <!-- Успех -->
   <section class="screen" id="s-success">
     <div class="center">
@@ -618,7 +758,13 @@ select.inp.sm-month{min-height:50px;padding:0 34px 0 14px;font:600 17px/1 var(--
     <div class="center">
       <div class="big-oct dim"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg></div>
       <h2>Нужен доступ</h2>
-      <p id="na-text">Этот раздел открыт только сотрудникам из списка. Отправьте администратору ваш Telegram ID — он добавит вас за минуту.</p>
+      <p id="na-text">Этот раздел открыт только сотрудникам из списка. Запросите доступ — администратор получит уведомление.</p>
+      <div class="na-req" id="na-req">
+        <textarea class="inp" id="na-comment" maxlength="300" rows="2" placeholder="Комментарий для администратора (необязательно): должность, смена…" aria-label="Комментарий"></textarea>
+        <button class="btn" type="button" id="na-request">Запросить доступ</button>
+        <div class="note" id="na-note" role="status"></div>
+      </div>
+      <p class="na-or" id="na-or">или отправьте администратору ваш Telegram ID</p>
       <div class="idbox"><b id="na-id">—</b><button type="button" id="na-copy">Скопировать</button></div>
       <div class="stack"><button class="btn ghost" id="na-menu" type="button">Вернуться в меню</button></div>
     </div>
@@ -636,6 +782,14 @@ select.inp.sm-month{min-height:50px;padding:0 34px 0 14px;font:600 17px/1 var(--
 </div>
 <canvas id="snow" aria-hidden="true"></canvas>
 <div class="toast" id="toast" role="status"></div>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-title">
+  <div class="dlg-box" id="dlg-box">
+    <div class="big-oct"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></div>
+    <h3 id="dlg-title"></h3>
+    <p id="dlg-text"></p>
+    <div class="dlg-btns"><button class="btn ghost" type="button" id="dlg-cancel">Отмена</button><button class="btn danger" type="button" id="dlg-ok">Удалить</button></div>
+  </div>
+</div>
 
 <script>
 'use strict';
@@ -661,7 +815,7 @@ const money = new Intl.NumberFormat('ru-RU');
 const fmtMoney = v => money.format(Math.round(Number(v) || 0)) + ' сум';
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-const state = { init: null, screen: 's-loading', stack: [], section: null, success: null, trOptions: null, history: {} };
+const state = { init: null, screen: 's-loading', stack: [], section: null, success: null, trOptions: null, history: {}, requested: {}, naSection: '' };
 
 // ---------------------------------------------------------------------
 // Telegram
@@ -735,7 +889,7 @@ function show(id, push) {
   if (push !== false && state.screen && state.screen !== id && state.screen !== 's-loading') state.stack.push(state.screen);
   $$('.screen').forEach(s => s.classList.toggle('active', s.id === id));
   state.screen = id;
-  document.body.classList.toggle('in-form', ['s-discount', 's-op', 's-trenery', 's-summary'].includes(id));
+  document.body.classList.toggle('in-form', ['s-discount', 's-op', 's-trenery', 's-summary', 's-access', 's-person'].includes(id));
   window.scrollTo(0, 0);
   if (tg && tg.BackButton) {
     const showBack = !['s-menu', 's-loading', 's-fatal'].includes(id);
@@ -744,6 +898,7 @@ function show(id, push) {
 }
 function goBack() {
   haptic.tap();
+  if (dialogOpen()) { closeDialog(false); return; }
   const results = $('#d-results');
   if (results.classList.contains('open')) { results.classList.remove('open'); return; }
   if (state.screen === 's-success') { show('s-menu', false); state.stack = []; return; }
@@ -767,7 +922,8 @@ const ICONS = {
   op: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>',
   discount: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><path d="m9 15 6-6"/><circle cx="9.5" cy="9.5" r=".6" fill="#fff"/><circle cx="14.5" cy="14.5" r=".6" fill="#fff"/></svg>',
   trenery: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14" r="7"/><path d="M12 14V10.5M10 3h4M12 3v4M18.5 7.5l1.5-1.5"/></svg>',
-  summary: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M6.5 16v-4M11 16V7M15.5 16v-6M20 16V4"/></svg>'
+  summary: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M6.5 16v-4M11 16V7M15.5 16v-6M20 16V4"/></svg>',
+  access: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4.5"/><path d="m11.2 11.8 8.3-8.3M16.5 6.5l2.5 2.5M14 9l2 2"/></svg>'
 };
 const SECTIONS = [
   { id: 'op', title: 'Отчёт ОП', text: 'Продажа клиенту и фото чека' },
@@ -790,8 +946,17 @@ function renderMenu() {
       '<span class="card-body"><span class="card-title">' + s.title + '</span><span class="card-text" style="display:block">' + s.text + '</span>' +
       (locked ? '<span class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Нужен доступ</span>' : '') +
       '</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></button>';
-  }).join('');
-  $$('[data-open]').forEach(b => b.addEventListener('click', () => { haptic.tap(); openSection(b.dataset.open); }));
+  }).join('') + (d.isAdmin ? adminCard(d.adminPending || 0) : '');
+  $$('[data-open]').forEach(b => b.addEventListener('click', () => { haptic.tap(); b.dataset.open === 'access' ? openAccess() : openSection(b.dataset.open); }));
+}
+
+// v5: карточка «Доступ» — только администраторам (сервер всё равно проверяет права).
+function adminCard(pending) {
+  return '<button class="card admin" type="button" data-open="access">' +
+    '<span class="badge">' + ICONS.access + '</span>' +
+    '<span class="card-body"><span class="card-title">Доступ</span><span class="card-text" style="display:block">Сотрудники и права в портале</span>' +
+    (pending ? '<span class="pend">' + pending + ' ' + plural(pending, ['запрос', 'запроса', 'запросов']) + ' ' + plural(pending, ['ждёт', 'ждут', 'ждут']) + ' решения</span>' : '') +
+    '</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></button>';
 }
 
 function openSection(id) {
@@ -805,8 +970,10 @@ function openSection(id) {
 
 function showNoAccess(section, telegramId) {
   const title = (SECTIONS.find(s => s.id === section) || {}).title || 'Этот раздел';
-  $('#na-text').textContent = 'Раздел «' + title + '» открыт только сотрудникам из списка доступа. Отправьте администратору ваш Telegram ID — после добавления раздел откроется в течение минуты.';
+  $('#na-text').textContent = 'Раздел «' + title + '» открыт только сотрудникам из списка доступа. Запросите доступ — администраторы получат уведомление в Telegram.';
   $('#na-id').textContent = telegramId || state.init.user.id;
+  state.naSection = section;
+  renderNaRequest(section);
   show('s-noaccess');
 }
 $('#na-menu').addEventListener('click', () => { state.stack = []; show('s-menu', false); });
@@ -1662,7 +1829,7 @@ $('#fatal-retry').addEventListener('click', () => {
 function parseStartLink() {
   const qs = new URLSearchParams(location.search);
   const sp = String((tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) || '');
-  const out = { section: '', prefill: null };
+  const out = { section: '', prefill: null, req: Number(qs.get('req')) || null };
   const prefill = {};
   const m = sp.match(/^trenery[_-](\d{4})(\d{2})(\d{2})(?:[_-](\d{2})(\d{2}))?$/);
   if (m) {
@@ -1693,13 +1860,365 @@ async function start() {
     // startapp=op или startapp=trenery_20261221_1800
     const link = parseStartLink();
     if (link.prefill && state.init.access.trenery) T.prefill = link.prefill;
-    if (link.section && SECTIONS.some(s => s.id === link.section)) openSection(link.section);
+    if (link.section === 'access') {
+      if (state.init.isAdmin) openAccess(link.req);
+      else toast('Раздел «Доступ» — только для администраторов');
+    } else if (link.section && SECTIONS.some(s => s.id === link.section)) openSection(link.section);
   } catch (e) {
     if (e.code === 'AUTH_EXPIRED') fatal('Сессия устарела', e.message);
     else if (e.code === 'AUTH') fatal('Откройте через Telegram', e.message);
     else fatal('Не удалось загрузить портал', e.message);
   }
 }
+
+// ---------------------------------------------------------------------
+// ДОСТУП (v5): управление листом «Доступ» — только администраторы.
+// Права проверяет сервер по листу при каждом действии; здесь — только интерфейс.
+// ---------------------------------------------------------------------
+const ACC_PERMS = [
+  { key: 'op', title: 'Отчёт ОП', text: 'Продажи клиентам и фото чеков', chip: 'ОП' },
+  { key: 'trenery', title: 'Учёт тренеров', text: 'Отметка групповых занятий', chip: 'Тренеры' },
+  { key: 'summary', title: 'Сводка', text: 'Итоги месяца для руководителей', chip: 'Сводка' },
+  { key: 'remind', title: 'Напоминания тренеры', text: 'Бот в середине занятия напомнит отметить посещаемость', chip: 'Напоминания' },
+  { key: 'admin', title: 'Админ', text: 'Управляет доступом и получает запросы', chip: 'Админ', gold: true }
+];
+const REQUESTABLE = ['op', 'trenery', 'summary'];
+const A = { data: null, q: '', filter: 'active', highlight: null, person: null, mode: 'edit', loading: false };
+const initials = n => String(n || '').trim().split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('') || '#';
+const accPeople = () => (A.data && A.data.people) || [];
+const accFind = id => accPeople().find(p => p.id === String(id));
+
+function openAccess(highlight) {
+  if (!state.init.isAdmin) { toast('Раздел «Доступ» — только для администраторов'); return; }
+  A.highlight = highlight || null;
+  show('s-access');
+  loadAccess();
+}
+
+async function loadAccess() {
+  if (A.loading) return;
+  A.loading = true;
+  if (!A.data) $('#ac-list').innerHTML = '<div class="skel"></div><div class="skel"></div><div class="skel"></div>';
+  $('#ac-refresh').disabled = true;
+  try {
+    A.data = await api('access.list', {});
+    renderAccess();
+  } catch (e) {
+    if (!accError(e)) {
+      $('#ac-list').innerHTML = '<div class="banner show">' + esc(e.message) + '</div><button class="btn ghost" type="button" id="ac-retry">Повторить</button>';
+      $('#ac-retry').addEventListener('click', loadAccess);
+    }
+  } finally {
+    A.loading = false;
+    $('#ac-refresh').disabled = false;
+  }
+}
+
+// Общие ошибки: права отозваны, сессия устарела. true — уже обработано.
+function accError(e) {
+  if (e.code === 'NO_ADMIN') {
+    state.init.isAdmin = false;
+    renderMenu();
+    state.stack = [];
+    show('s-menu', false);
+    toast(e.message);
+    haptic.err();
+    return true;
+  }
+  if (e.code === 'AUTH_EXPIRED' || e.code === 'AUTH') { fatal('Сессия устарела', e.message); return true; }
+  return false;
+}
+
+function renderAccess() {
+  const d = A.data;
+  state.init.adminPending = (d.requests || []).length;
+  renderMenu();
+  renderRequests();
+  renderPeople();
+  if (A.highlight) {
+    const el = $('#req-' + A.highlight);
+    if (el) {
+      el.classList.add('hl');
+      setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'center' }), 250);
+    } else {
+      toast('Этот запрос уже решён');
+    }
+    A.highlight = null;
+  }
+}
+
+function renderRequests() {
+  const box = $('#ac-requests');
+  const reqs = A.data.requests || [];
+  if (!reqs.length) { box.innerHTML = ''; return; }
+  box.innerHTML = '<section class="ac-reqs"><h3 class="sm-h">Запросы доступа<small>' + reqs.length + ' ' + plural(reqs.length, ['ждёт', 'ждут', 'ждут']) + ' решения</small></h3><div class="list">' +
+    reqs.map(r => '<article class="item ac-req" id="req-' + r.requestId + '">' +
+      '<div class="item-top"><div><h4>' + esc(r.name || r.telegramId) + '</h4>' +
+      '<div class="sub">ID ' + esc(r.telegramId) + '</div><div class="ac-want">Просит доступ <span class="ac-sec">' + esc(r.sectionTitle) + '</span></div></div>' +
+      '<span class="pill wait">Ожидает</span></div>' +
+      (r.comment ? '<span class="ac-cmt">' + esc(r.comment) + '</span>' : '') +
+      '<div class="meta"><span>' + esc(fmtDateTime(r.createdAt)) + ' · ' +
+      (r.hasAccess ? 'доступ уже открыт' : r.listed ? 'в списке: ' + esc(r.personName || r.telegramId) : 'нового сотрудника добавим в список') + '</span></div>' +
+      '<div class="ac-btns"><button class="btn sm" type="button" data-decide="approve" data-req="' + r.requestId + '">Одобрить</button>' +
+      '<button class="btn ghost sm" type="button" data-decide="reject" data-req="' + r.requestId + '">Отклонить</button></div></article>'
+    ).join('') + '</div></section>';
+  $$('[data-decide]', box).forEach(b => b.addEventListener('click', () => decideRequest(b)));
+}
+
+async function decideRequest(btn) {
+  const card = btn.closest('.ac-req');
+  if (card.dataset.busy) return;
+  const r = (A.data.requests || []).find(x => String(x.requestId) === btn.dataset.req);
+  if (!r) return;
+  const approve = btn.dataset.decide === 'approve';
+  haptic.tap();
+  card.dataset.busy = '1';
+  $$('button', card).forEach(b => { b.disabled = true; });
+  const label = btn.textContent;
+  btn.innerHTML = '<span class="spin"></span>' + (approve ? 'Открываем…' : 'Отклоняем…');
+  try {
+    const res = await api('access.decide', { requestId: r.requestId, telegramId: r.telegramId, section: r.section, decision: btn.dataset.decide });
+    A.data = res.list;
+    if (res.status === 'already') toast('Запрос уже решён: ' + res.decided + (res.by ? ' (' + res.by + ')' : ''));
+    else if (approve) toast(res.notified ? 'Доступ открыт — сотруднику пришло сообщение' : 'Доступ открыт. Сообщение не дошло — сотрудник не нажал «Start» в боте');
+    else toast('Запрос отклонён');
+    if (approve && r.telegramId === A.data.me) syncMyAccess();
+    haptic.ok();
+    renderAccess();
+  } catch (e) {
+    delete card.dataset.busy;
+    $$('button', card).forEach(b => { b.disabled = false; });
+    btn.textContent = label;
+    if (!accError(e)) { toast(e.message); haptic.err(); }
+  }
+}
+
+function renderPeople() {
+  const people = accPeople().slice().sort((a, b) => (b.active - a.active) || (a.name || '').localeCompare(b.name || '', 'ru'));
+  const active = people.filter(p => p.active);
+  $('#acf-n1').textContent = active.length;
+  $('#acf-n2').textContent = people.length;
+  const q = A.q.trim().toLowerCase();
+  const list = (A.filter === 'all' ? people : active).filter(p => !q || (p.name || '').toLowerCase().includes(q) || p.id.includes(q.replace(/\s/g, '')));
+  const cols = A.data.columns || {};
+  $('#ac-count').textContent = q ? 'Найдено: ' + list.length : (A.filter === 'all' ? 'Все строки листа «Доступ»' : 'Активные сотрудники');
+  if (!list.length) {
+    $('#ac-list').innerHTML = '<div class="empty"><b>' + (q ? 'Никого не нашли' : 'Список пуст') + '</b>' +
+      (q ? 'Проверьте имя или ID' + (A.filter === 'active' ? ' или откройте «Все»' : '') + '.' : 'Нажмите «Добавить сотрудника».') + '</div>';
+    return;
+  }
+  $('#ac-list').innerHTML = list.map(p => {
+    const chips = ACC_PERMS.filter(x => x.key === 'op' || x.key === 'trenery' || cols[x.key])
+      .map(x => '<span class="pc' + (x.gold ? ' gold' : '') + (p[x.key] ? ' on' : '') + '">' + x.chip + '</span>').join('');
+    return '<button class="item ac-person' + (p.active ? '' : ' off') + (p.active && p.admin ? ' adm' : '') + '" type="button" data-person="' + esc(p.id) + '">' +
+      '<div class="ac-row"><span class="av" aria-hidden="true">' + esc(initials(p.name)) + '</span><div class="tx">' +
+      '<h4>' + esc(p.name || 'Без имени') + (p.id === A.data.me ? '<span class="ac-me">вы</span>' : '') + '</h4>' +
+      '<div class="sub">ID ' + esc(p.id) + '</div>' +
+      (p.dupRows && p.dupRows.length ? '<span class="ac-dup">ID записан в листе ещё в строке ' + p.dupRows.join(', ') + '</span>' : '') +
+      '</div>' + (p.active ? '' : '<span class="pill muted">Неактивен</span>') +
+      '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></div>' +
+      '<div class="pcs">' + chips + '</div></button>';
+  }).join('');
+  $$('[data-person]', $('#ac-list')).forEach(b => b.addEventListener('click', () => { haptic.tap(); openPerson(b.dataset.person); }));
+}
+
+$('#ac-q').addEventListener('input', e => { A.q = e.target.value; renderPeople(); });
+$$('input[name="ac-filter"]').forEach(r => r.addEventListener('change', () => { haptic.pick(); A.filter = r.value; renderPeople(); }));
+$('#ac-refresh').addEventListener('click', () => { haptic.tap(); loadAccess(); });
+$('#ac-add').addEventListener('click', () => { haptic.tap(); openPerson(null); });
+
+// ---------- Карточка сотрудника ----------
+const PE = { form: $('#f-person') };
+
+function openPerson(id) {
+  const p = id ? accFind(id) : null;
+  A.mode = p ? 'edit' : 'add';
+  A.person = p;
+  const me = A.data.me;
+  const self = Boolean(p && p.id === me);
+  clearFormError(PE.form);
+  $('#pe-title').textContent = p ? (p.name || 'Сотрудник') : 'Новый сотрудник';
+  $('#pe-sub').textContent = p ? (self ? 'Это вы · строка ' + p.row + ' в листе «Доступ»' : 'Строка ' + p.row + ' в листе «Доступ»') : 'Добавится новой строкой в лист «Доступ»';
+  $('#pe-id-field').classList.toggle('hidden', Boolean(p));
+  $('#pe-id-ro').classList.toggle('hidden', !p);
+  $('#pe-id').value = '';
+  $('#pe-id-text').textContent = p ? p.id : '';
+  $('#pe-dup').classList.remove('show');
+  $('#pe-name').value = p ? p.name : '';
+  $('#pe-danger').classList.toggle('hidden', !p || self);
+  const cols = A.data.columns || {};
+  const values = p || { active: true, op: false, trenery: false, summary: false, remind: false, admin: false };
+  const rows = [{ key: 'active', title: 'Активен', text: 'Выключите, чтобы закрыть все разделы, не удаляя строку', master: true }]
+    .concat(ACC_PERMS.filter(x => x.key === 'op' || x.key === 'trenery' || cols[x.key]));
+  $('#pe-perms').innerHTML = rows.map(x => {
+    const locked = self && (x.key === 'active' || x.key === 'admin');
+    return '<label class="perm' + (x.master ? ' master' : '') + (x.gold ? ' gold' : '') + '" for="pe-' + x.key + '"><span class="pt"><b>' + esc(x.title) + '</b>' +
+      '<small' + (locked ? ' class="lk"' : '') + '>' + esc(locked ? 'Нельзя изменить для себя — попросите другого администратора' : x.text) + '</small></span>' +
+      '<input type="checkbox" id="pe-' + x.key + '" data-perm="' + x.key + '"' + (values[x.key] ? ' checked' : '') + (locked ? ' disabled' : '') + '></label>';
+  }).join('');
+  syncPerms();
+  show('s-person');
+  if (!p) setTimeout(() => $('#pe-id').focus({ preventScroll: true }), 300);
+}
+
+function syncPerms() {
+  $$('#pe-perms input').forEach(i => i.closest('.perm').classList.toggle('on', i.checked));
+  const active = $('#pe-active').checked;
+  $('#pe-perms').classList.toggle('dim', !active);
+  const warn = [];
+  if (!active) warn.push('Пока «Активен» выключен, сотруднику открыта только «Заявка на скидку».');
+  const remind = $('#pe-remind'), tren = $('#pe-trenery');
+  if (remind && remind.checked && !tren.checked) warn.push('Напоминания приходят только при доступе «Учёт тренеров».');
+  $('#pe-warn').textContent = warn.join(' ');
+  $('#pe-warn').classList.toggle('show', warn.length > 0);
+}
+$('#pe-perms').addEventListener('change', () => { haptic.pick(); syncPerms(); });
+
+$('#pe-id').addEventListener('input', e => {
+  $('.banner', PE.form).classList.remove('show');
+  const clean = e.target.value.replace(/\D/g, '').slice(0, 15);
+  if (clean !== e.target.value) e.target.value = clean;
+  const dup = clean.length >= 3 ? accFind(clean) : null;
+  const note = $('#pe-dup');
+  if (dup) {
+    note.innerHTML = 'Этот ID уже в списке: <b>' + esc(dup.name || dup.id) + '</b>' + (dup.active ? '' : ' (неактивен)') + '. Сохранение изменит его строку, новая не добавится. <a href="#" id="pe-open-dup" style="color:inherit;font-weight:600">Открыть карточку</a>';
+    note.classList.add('show');
+    $('#pe-open-dup').addEventListener('click', ev => { ev.preventDefault(); openPerson(dup.id); });
+  } else {
+    note.classList.remove('show');
+  }
+});
+
+PE.form.addEventListener('submit', async e => {
+  e.preventDefault();
+  if (PE.form.dataset.busy) return;
+  clearFormError(PE.form);
+  const adding = A.mode === 'add';
+  const id = adding ? $('#pe-id').value.trim() : A.person.id;
+  const name = $('#pe-name').value.replace(/\s+/g, ' ').trim();
+  if (adding && !/^[1-9]\d{4,14}$/.test(id)) return formError(PE.form, 'Telegram ID — от 5 до 15 цифр, без пробелов и других знаков.', $('#pe-id'));
+  if (!name && (adding || (A.person && !A.person.name))) return formError(PE.form, 'Укажите имя сотрудника.', $('#pe-name'));
+  const payload = { mode: adding ? 'add' : 'edit', telegramId: id, name };
+  $$('#pe-perms input').forEach(i => { payload[i.dataset.perm] = i.checked; });
+  setBusy(PE.form, true, 'Сохраняем…');
+  try {
+    const res = await api('access.save', payload);
+    setBusy(PE.form, false);
+    A.data = res.list;
+    haptic.ok();
+    toast(res.existed ? 'Этот ID уже был в списке — обновили его строку' : res.created ? 'Сотрудник добавлен' : res.changed.length ? 'Сохранено' : 'Изменений нет');
+    if (id === A.data.me) syncMyAccess();
+    renderAccess();
+    goBackTo('s-access');
+  } catch (err) {
+    setBusy(PE.form, false);
+    if (!accError(err)) formError(PE.form, err.message);
+  }
+});
+
+$('#pe-delete').addEventListener('click', async () => {
+  const p = A.person;
+  if (!p) return;
+  haptic.tap();
+  const ok = await confirmDialog({
+    title: 'Удалить строку?',
+    text: 'Строка «' + (p.name || p.id) + '» (ID ' + p.id + ') будет удалена из листа «Доступ». Чтобы только закрыть доступ, лучше выключить «Активен» — так её можно вернуть.',
+    ok: 'Удалить'
+  });
+  if (!ok) return;
+  const btn = $('#pe-delete');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spin"></span>Удаляем…';
+  try {
+    const res = await api('access.delete', { telegramId: p.id, row: p.row });
+    A.data = res.list;
+    haptic.ok();
+    toast('Строка удалена');
+    renderAccess();
+    goBackTo('s-access');
+  } catch (err) {
+    if (!accError(err)) formError(PE.form, err.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Удалить строку';
+  }
+});
+
+// Если администратор поменял себе разделы — меню обновляется сразу.
+function syncMyAccess() {
+  const me = accFind(A.data.me);
+  if (!me) return;
+  ['op', 'trenery', 'summary'].forEach(k => { state.init.access[k] = Boolean(me.active && me[k]); });
+  renderMenu();
+}
+
+function goBackTo(id) {
+  while (state.stack.length && state.stack[state.stack.length - 1] !== id) state.stack.pop();
+  state.stack.pop();
+  show(id, false);
+}
+
+// ---------- Диалог подтверждения (вместо window.confirm) ----------
+let dlgResolve = null;
+function confirmDialog(o) {
+  $('#dlg-title').textContent = o.title;
+  $('#dlg-text').textContent = o.text;
+  $('#dlg-ok').textContent = o.ok || 'OK';
+  $('#dlg-box').classList.add('danger');
+  $('#dlg').classList.add('open');
+  setTimeout(() => $('#dlg-cancel').focus({ preventScroll: true }), 50);
+  return new Promise(resolve => { dlgResolve = resolve; });
+}
+function closeDialog(result) {
+  if (!dlgResolve) return;
+  $('#dlg').classList.remove('open');
+  const r = dlgResolve; dlgResolve = null;
+  r(result);
+}
+const dialogOpen = () => Boolean(dlgResolve);
+$('#dlg-cancel').addEventListener('click', () => closeDialog(false));
+$('#dlg-ok').addEventListener('click', () => { haptic.tap(); closeDialog(true); });
+$('#dlg').addEventListener('click', e => { if (e.target.id === 'dlg') closeDialog(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && dialogOpen()) closeDialog(false); });
+
+// ---------- Запрос доступа (экран «Нужен доступ») ----------
+function renderNaRequest(section) {
+  const can = REQUESTABLE.includes(section);
+  $('#na-req').classList.toggle('hidden', !can);
+  $('#na-or').classList.toggle('hidden', !can);
+  const sent = state.requested[section];
+  $('#na-comment').classList.toggle('hidden', Boolean(sent));
+  $('#na-request').classList.toggle('hidden', Boolean(sent));
+  $('#na-note').className = 'note' + (sent ? ' ok show' : '');
+  $('#na-note').textContent = sent || '';
+}
+
+$('#na-request').addEventListener('click', async () => {
+  const section = state.naSection;
+  const btn = $('#na-request');
+  if (btn.disabled || !REQUESTABLE.includes(section)) return;
+  haptic.tap();
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spin"></span>Отправляем…';
+  const note = $('#na-note');
+  try {
+    const res = await api('access.request', { section, comment: $('#na-comment').value.trim().slice(0, 300) });
+    const text = res.status === 'has_access' ? 'Доступ уже открыт — закройте портал и откройте его заново.'
+      : res.status === 'pending' ? 'Запрос уже отправлен и ждёт решения администратора.'
+      : 'Запрос отправлен администраторам. Когда доступ откроют, бот пришлёт сообщение.';
+    state.requested[section] = text;
+    haptic.ok();
+    renderNaRequest(section);
+  } catch (e) {
+    if (e.code === 'AUTH_EXPIRED' || e.code === 'AUTH') return fatal('Сессия устарела', e.message);
+    note.className = 'note show ' + (e.code === 'RATE_LIMIT' ? 'warn' : 'err');
+    note.textContent = e.message;
+    haptic.err();
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Запросить доступ';
+  }
+});
 
 // ---------------------------------------------------------------------
 // ДЕМО-РЕЖИМ: тестовые данные, ничего не отправляется
@@ -1728,8 +2247,68 @@ const DEMO_CATALOG = [
   ['standard-f-12', 'Членства — Стандарт', 'UFC_UZ_Женский стандарт 12 мес', 8500000], ['standard-m-12', 'Членства — Стандарт', 'UFC_UZ_Мужской стандарт 12 мес', 10000000],
   ['standard-m-1', 'Членства — Стандарт', 'UFC_UZ_Мужской стандарт 1 мес', 2000000]
 ].map(([id, category, name, price]) => ({ id, category, name, price }));
+// Демо «Доступа» (v5): вы — администратор, два запроса ждут решения.
+const DEMO_ACCESS = {
+  me: '512345678',
+  columns: { summary: true, remind: true, admin: true },
+  people: [
+    { id: '512345678', name: 'Руслан Галеев', row: 2, active: true, op: true, trenery: true, summary: true, remind: false, admin: true },
+    { id: '498765432', name: 'Линара Шакирова', row: 3, active: true, op: false, trenery: true, summary: false, remind: true, admin: false },
+    { id: '611223344', name: 'Махтиева Сибель', row: 4, active: true, op: true, trenery: false, summary: false, remind: false, admin: false },
+    { id: '702030405', name: 'Фатиханов Рустам', row: 5, active: true, op: true, trenery: true, summary: true, remind: false, admin: true },
+    { id: '533111222', name: 'Собиржон Азаматов', row: 6, active: true, op: false, trenery: true, summary: false, remind: true, admin: false },
+    { id: '450009988', name: 'Камила Юсупова', row: 7, active: false, op: true, trenery: false, summary: false, remind: false, admin: false }
+  ],
+  requests: [
+    { requestId: 14, telegramId: '7012345678', name: 'Дилшод Каримов', section: 'trenery', sectionTitle: 'Учёт тренеров', comment: 'Новый администратор ресепшн, вечерние смены', createdAt: new Date(Date.now() - 25 * 60e3).toISOString(), listed: false, personName: '', hasAccess: false },
+    { requestId: 12, telegramId: '611223344', name: 'Сибель М.', section: 'summary', sectionTitle: 'Сводка', comment: '', createdAt: new Date(Date.now() - 3 * 3600e3).toISOString(), listed: true, personName: 'Махтиева Сибель', hasAccess: false }
+  ]
+};
+function demoAccess(action, p) {
+  const A0 = DEMO_ACCESS;
+  const err = m => Promise.reject(new ApiError(m, 'ERROR'));
+  const find = id => A0.people.find(x => x.id === String(id));
+  const admins = () => A0.people.filter(x => x.active && x.admin);
+  const list = () => JSON.parse(JSON.stringify(A0));
+  const reply = async (data, ms) => { await new Promise(r => setTimeout(r, ms || 500)); return JSON.parse(JSON.stringify(data)); };
+  if (action === 'access.list') return reply(list(), 600);
+  if (action === 'access.save') {
+    let t = find(p.telegramId);
+    if (!t && p.mode !== 'add') return err('Сотрудника нет в листе «Доступ» — обновите список.');
+    const after = { active: p.active, admin: p.admin };
+    if (t && t.id === A0.me && (!after.active || !after.admin)) return err('Нельзя отключить себя или снять права администратора с самого себя.');
+    if (t && t.active && t.admin && !(after.active && after.admin) && admins().length < 2) return err('Это последний активный администратор — сначала назначьте другого.');
+    const existed = Boolean(t && p.mode === 'add');
+    if (!t) { t = { id: String(p.telegramId), name: p.name, row: A0.people.length + 2 }; A0.people.push(t); }
+    if (p.name) t.name = p.name;
+    ['active', 'op', 'trenery', 'summary', 'remind', 'admin'].forEach(k => { t[k] = Boolean(p[k]); });
+    return reply({ saved: true, created: !existed && p.mode === 'add', existed, changed: ['demo'], person: t, list: list() }, 700);
+  }
+  if (action === 'access.delete') {
+    const t = find(p.telegramId);
+    if (!t) return err('Сотрудника нет в листе «Доступ».');
+    if (t.id === A0.me) return err('Нельзя удалить свою строку.');
+    A0.people.splice(A0.people.indexOf(t), 1);
+    return reply({ deleted: true, list: list() }, 700);
+  }
+  if (action === 'access.decide') {
+    const i = A0.requests.findIndex(r => r.requestId === p.requestId);
+    if (i < 0) return reply({ status: 'already', decided: 'Одобрено', by: 'Руслан Галеев', list: list() });
+    const r = A0.requests.splice(i, 1)[0];
+    if (p.decision === 'approve') {
+      let t = find(r.telegramId);
+      if (!t) { t = { id: r.telegramId, name: r.name, row: A0.people.length + 2, op: false, trenery: false, summary: false, remind: false, admin: false }; A0.people.push(t); }
+      t.active = true; t[r.section] = true;
+    }
+    return reply({ status: p.decision === 'approve' ? 'approved' : 'rejected', added: false, notified: true, list: list() }, 700);
+  }
+  if (action === 'access.request') return reply({ status: 'sent', requestId: 15, notified: 2 }, 800);
+  return err('Неизвестное действие');
+}
+
 let demoCounter = 8;
 function demoApi(action, payload) {
+  if (action.indexOf('access.') === 0) return demoAccess(action, payload);
   const wait = ms => new Promise(r => setTimeout(r, ms));
   const today = new Date().toISOString().slice(0, 10);
   const reply = async (data, ms) => { await wait(ms || 450); return JSON.parse(JSON.stringify(data)); };
@@ -1737,6 +2316,7 @@ function demoApi(action, payload) {
     case 'init': return reply({
       user: { id: '512345678', name: 'Руслан Галеев', firstName: 'Руслан', accessName: 'Руслан Галеев', displayName: 'Руслан Галеев' },
       access: { discount: true, op: true, trenery: true, summary: true },
+      isAdmin: true, adminPending: DEMO_ACCESS.requests.length,
       discount: { catalog: DEMO_CATALOG, managers: ['Руслан Галеев', 'Махтиева Сибель', 'Фатиханов Рустам'], paymentTypes: ['Наличные', 'Терминал', 'Клик', 'Пейми', 'Узум', 'Алиф', 'UZQR', 'Расчетный счет', 'Перечисление', 'Другое'], manager: 'Руслан Галеев' },
       op: { managers: ['Руслан', 'Сибель', 'Камила'], services: ['Разовое посещение клуба', 'Мужской стандарт 1 мес', 'Мужской стандарт 6 мес', 'Мужской стандарт 12 мес', 'Женский стандарт 12 мес', 'Женский дневной 3 мес', 'Массаж', 'Аренда шкафчика', 'Погашение долга'], payments: ['Наличные', 'Клик', 'Пейми', 'Терминал', 'Расчетный счет', 'Узум', 'Алиф', 'Погашение задолженности'], manager: 'Руслан' },
       today
