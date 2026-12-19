@@ -138,6 +138,7 @@ input[type=date].inp{min-height:52px;color-scheme:dark}
 .note.err{background:rgba(255,77,77,.1);color:#ff8a8a;border:1px solid rgba(255,77,77,.3)}
 .note.warn{background:rgba(240,178,50,.08);color:#f4c862;border:1px solid rgba(240,178,50,.3)}
 .note.ok{background:rgba(56,201,131,.08);color:#6fe0a8;border:1px solid rgba(56,201,131,.3)}
+#t-prefill,#t-prefill-miss{margin:0 0 14px;line-height:1.4}
 
 /* Счётчик */
 .counter{display:grid;grid-template-columns:56px 1fr 56px;gap:8px}
@@ -531,6 +532,8 @@ select.inp.sm-month{min-height:50px;padding:0 34px 0 14px;font:600 17px/1 var(--
       <form id="f-trenery" class="hidden" novalidate autocomplete="off">
         <div class="banner" role="alert"></div>
         <div class="who" id="t-who"></div>
+        <div class="note ok" id="t-prefill" role="status"></div>
+        <div class="note warn" id="t-prefill-miss" role="status"></div>
         <div class="group">
           <div class="group-head"><span class="step">1</span><h3>Занятие</h3></div>
           <div class="row2 field">
@@ -1337,12 +1340,58 @@ async function loadTrenery() {
     $('#t-loading').classList.add('hidden');
     T.form.classList.remove('hidden');
     syncStatus();
+    applyTrPrefill(o);
   } catch (e) {
     if (e.code === 'NO_ACCESS') return showNoAccess('trenery', e.telegramId);
     $('#t-loading').innerHTML = '<div class="banner show">' + esc(e.message) + '</div><button class="btn ghost" type="button" id="t-retry">Повторить</button>';
     $('#t-retry').addEventListener('click', () => { $('#t-loading').innerHTML = '<div class="skel" style="height:220px"></div>'; loadTrenery(); });
   }
 }
+// v4: форма открыта из напоминания бота (?s=trenery&d=&t=&c=&tr=) — заполняем то,
+// что есть в списках; чего нет — подсказываем выбрать вручную.
+const trNorm = v => String(v == null ? '' : v).trim().toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ');
+const trTimeNorm = v => { const m = String(v || '').trim().match(/^(\d{1,2})[:.](\d{2})/); return m ? m[1].padStart(2, '0') + ':' + m[2] : trNorm(v); };
+function trPick(options, value, byWord) {
+  const exact = options.filter(o => trNorm(o) === trNorm(value));
+  if (exact.length) return exact[0];
+  if (!byWord) return '';
+  const words = trNorm(value).split(' ').filter(w => w.length >= 3);
+  const hits = options.filter(o => { const ow = trNorm(o).split(/[\s()]+/); return words.some(w => ow.includes(w)); });
+  return hits.length === 1 ? hits[0] : '';
+}
+function applyTrPrefill(o) {
+  const p = T.prefill;
+  T.prefill = null;
+  if (!p) return;
+  const filled = [], miss = [];
+  let dateNote = '';
+  if (p.d) {
+    if (/^\d{4}-\d{2}-\d{2}$/.test(p.d) && p.d <= o.today) { $('#t-date').value = p.d; filled.push(p.d.split('-').reverse().join('.')); }
+    else dateNote = 'Дата из ссылки не подходит (занятие ещё не наступило) — стоит сегодняшняя, проверьте.';
+  }
+  if (p.t) {
+    const v = o.times.find(x => trTimeNorm(x) === trTimeNorm(p.t));
+    if (v) { $('#t-time').value = v; filled.push(v); } else miss.push('время «' + p.t + '»');
+  }
+  if (p.c) {
+    const v = trPick(o.classes, p.c, false);
+    if (v) { $('#t-klass').value = v; filled.push(v); } else miss.push('направление «' + p.c + '»');
+  }
+  if (p.tr) {
+    const v = trPick(o.trainers, p.tr, true);
+    if (v) { $('#t-trainer').value = v; filled.push(v); } else miss.push('тренера «' + p.tr + '»');
+  }
+  if (filled.length) {
+    $('#t-prefill').textContent = 'Заполнено по расписанию: ' + filled.join(' · ') + '. Укажите количество людей. Была замена — поменяйте тренера и включите «по замене».';
+    $('#t-prefill').classList.add('show');
+  }
+  if (miss.length || dateNote) {
+    $('#t-prefill-miss').textContent = [miss.length ? 'Не нашли в списках: ' + miss.join(', ') + ' — выберите вручную.' : '', dateNote].filter(Boolean).join(' ');
+    $('#t-prefill-miss').classList.add('show');
+  }
+}
+function clearTrPrefill() { $('#t-prefill').classList.remove('show'); $('#t-prefill-miss').classList.remove('show'); }
+
 const trStatus = () => chipValue('t-status');
 function syncStatus() {
   const cancelled = trStatus() !== 'Проведена';
@@ -1382,7 +1431,7 @@ T.form.addEventListener('submit', e => {
     trainer: $('#t-trainer').value, count, status, replacement: $('#t-repl').checked, comment: $('#t-comment').value
   };
   submitSection('trenery', T.form, payload, 'Сохраняем…', r => {
-    $('#t-count').value = 0; $('#t-comment').value = ''; $('#t-repl').checked = false;
+    $('#t-count').value = 0; $('#t-comment').value = ''; $('#t-repl').checked = false; clearTrPrefill();
     $('#ts1').checked = true; syncStatus();
     T.submissionId = newId();
     showSuccess({
@@ -1610,6 +1659,26 @@ $('#fatal-retry').addEventListener('click', () => {
   start();
 });
 
+function parseStartLink() {
+  const qs = new URLSearchParams(location.search);
+  const sp = String((tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) || '');
+  const out = { section: '', prefill: null };
+  const prefill = {};
+  const m = sp.match(/^trenery[_-](\d{4})(\d{2})(\d{2})(?:[_-](\d{2})(\d{2}))?$/);
+  if (m) {
+    out.section = 'trenery';
+    prefill.d = m[1] + '-' + m[2] + '-' + m[3];
+    if (m[4]) prefill.t = m[4] + ':' + m[5];
+  } else {
+    out.section = sp || qs.get('section') || qs.get('s') || '';
+  }
+  if (out.section === 'trenery' && (qs.get('s') === 'trenery' || qs.get('section') === 'trenery')) {
+    ['d', 't', 'c', 'tr'].forEach(k => { const v = qs.get(k); if (v && v.trim()) prefill[k] = v.trim().slice(0, 120); });
+  }
+  if (Object.keys(prefill).length) out.prefill = prefill;
+  return out;
+}
+
 async function start() {
   show('s-loading', false);
   try {
@@ -1620,9 +1689,11 @@ async function start() {
     renderMenu();
     state.stack = [];
     show('s-menu', false);
-    // Прямая ссылка на раздел: ?section=op или startapp=op
-    const startParam = (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) || new URLSearchParams(location.search).get('section');
-    if (startParam && SECTIONS.some(s => s.id === startParam)) openSection(startParam);
+    // Прямая ссылка на раздел: ?section=op, ?s=trenery&d=…&t=…&c=…&tr=… (кнопка напоминания),
+    // startapp=op или startapp=trenery_20261221_1800
+    const link = parseStartLink();
+    if (link.prefill && state.init.access.trenery) T.prefill = link.prefill;
+    if (link.section && SECTIONS.some(s => s.id === link.section)) openSection(link.section);
   } catch (e) {
     if (e.code === 'AUTH_EXPIRED') fatal('Сессия устарела', e.message);
     else if (e.code === 'AUTH') fatal('Откройте через Telegram', e.message);
