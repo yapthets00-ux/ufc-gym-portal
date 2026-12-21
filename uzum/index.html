@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UFC GYM × Uzum — корпоративные заявки</title>
+<meta name="claude:search" content="B2B-портал корпоративных заявок UFC GYM для HR партнёра Uzum. HR входит по коду и PIN, оставляет заявки на сотрудников по одной или списком из Excel и видит их статусы. Тёмная тема с красным UFC и фиолетовым Uzum.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/oswald@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/oswald@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
+<style>
+/* =========================================================
+   НАСТРОЙКА: вставьте URL веб-приложения Apps Script.
+   Пока пусто — страница работает в демо-режиме (код UZUM, PIN 1234).
+   ========================================================= */
+:root{
+  --bg:#0a0a0c; --panel:#141418; --panel2:#1b1b21; --line:#2a2a33;
+  --text:#f4f4f6; --muted:#9a9aa6; --red:#d20a0a; --red2:#ff2a2a;
+  --purple:#7000ff; --purple2:#9b52ff; --ok:#1fbf75; --warn:#f2a71b;
+  --radius:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.45}
+body{min-height:100vh;background:
+  radial-gradient(900px 500px at 85% -10%, rgba(112,0,255,.28), transparent 60%),
+  radial-gradient(800px 500px at -10% 10%, rgba(210,10,10,.22), transparent 60%), var(--bg)}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 18px 60px}
+.h{font-family:Oswald,Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em}
+
+/* header */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0 22px}
+.brand{display:flex;align-items:center;gap:14px}
+.ufc{font-family:Oswald,Impact,sans-serif;font-weight:700;font-size:26px;letter-spacing:.04em;line-height:1}
+.ufc b{background:var(--red);color:#fff;padding:2px 8px 3px;margin-right:6px;border-radius:3px}
+.x{color:var(--muted);font-size:20px}
+.partner-logo{background:#fff;border-radius:12px;padding:7px 12px;height:42px;display:flex;align-items:center}
+.partner-logo img{height:26px;display:block}
+.who{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px}
+.btn-ghost{background:transparent;border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer;color:var(--muted)}
+.btn-ghost:hover{border-color:#444;color:var(--text)}
+
+/* hero */
+.hero{border:1px solid var(--line);border-radius:22px;padding:28px;background:linear-gradient(135deg,rgba(210,10,10,.16),rgba(112,0,255,.18));position:relative;overflow:hidden;margin-bottom:22px}
+.hero:after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;border:38px solid rgba(255,255,255,.04)}
+.hero h1{font-size:34px;line-height:1.05;margin-bottom:10px}
+.hero h1 span{color:var(--purple2)}
+.hero p{color:#cfcfd8;max-width:620px}
+.perks{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.perk{background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.08);border-radius:999px;padding:6px 12px;font-size:13px}
+
+/* tabs */
+.tabs{display:flex;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:5px;margin-bottom:18px;overflow-x:auto}
+.tab{flex:1;min-width:max-content;background:none;border:0;border-radius:10px;padding:11px 16px;cursor:pointer;color:var(--muted);font-weight:600;white-space:nowrap}
+.tab.active{background:var(--red);color:#fff}
+.tab .cnt{background:rgba(255,255,255,.18);border-radius:999px;padding:1px 7px;font-size:12px;margin-left:6px}
+
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.full{grid-column:1/-1}
+label.f{display:block;font-size:13px;color:var(--muted);margin-bottom:6px;font-weight:500}
+label.f i{color:var(--red2);font-style:normal}
+input.in,select.in,textarea.in{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:12px 13px;outline:none;transition:border .15s}
+textarea.in{min-height:90px;resize:vertical}
+.in:focus{border-color:var(--purple2)}
+.in.err{border-color:var(--red2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--panel2);border-radius:999px;padding:8px 14px;cursor:pointer;font-size:14px;user-select:none}
+.chip.on{border-color:var(--purple2);background:rgba(112,0,255,.22)}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:#c8c8d2;cursor:pointer}
+.consent input{margin-top:3px;accent-color:var(--purple);width:16px;height:16px}
+.actions{display:flex;gap:10px;justify-content:flex-end;align-items:center;margin-top:6px;flex-wrap:wrap}
+.btn{border:0;border-radius:12px;padding:13px 22px;font-weight:600;cursor:pointer;background:var(--red);color:#fff;font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:.05em;font-size:15px}
+.btn:hover{background:var(--red2)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.purple{background:var(--purple)}
+.btn.purple:hover{background:var(--purple2)}
+.hint{font-size:12px;color:var(--muted)}
+
+/* stats & list */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.stat .n{font-family:Oswald,sans-serif;font-size:30px;line-height:1}
+.stat .l{color:var(--muted);font-size:12px;margin-top:4px}
+.stat.sold .n{color:var(--ok)}
+.toolbar{display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.toolbar .in{max-width:280px}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:12px;color:var(--muted);font-weight:500;padding:10px;border-bottom:1px solid var(--line)}
+td{padding:12px 10px;border-bottom:1px solid var(--line);font-size:14px;vertical-align:top}
+tr:last-child td{border-bottom:0}
+.st{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600;white-space:nowrap}
+.st-new{background:rgba(155,82,255,.18);color:#c9a6ff}
+.st-work{background:rgba(242,167,27,.16);color:var(--warn)}
+.st-sold{background:rgba(31,191,117,.16);color:var(--ok)}
+.st-rej{background:rgba(255,255,255,.08);color:var(--muted)}
+.empty{text-align:center;color:var(--muted);padding:40px 10px}
+.sub{color:var(--muted);font-size:12px}
+
+/* bulk */
+.preview{margin-top:14px;max-height:280px;overflow:auto;border:1px solid var(--line);border-radius:12px}
+.bad td{color:var(--red2)}
+
+/* login */
+.login{max-width:420px;margin:6vh auto 0}
+.login .card{padding:28px}
+.login h2{font-size:26px;margin-bottom:6px}
+.login .partner-logo{display:inline-flex;margin-bottom:18px}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);opacity:0;background:#fff;color:#111;border-radius:12px;padding:12px 18px;font-weight:600;transition:.25s;z-index:50;box-shadow:0 10px 30px rgba(0,0,0,.4);max-width:90vw}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.bad{background:var(--red2);color:#fff}
+.demo{background:rgba(242,167,27,.12);border:1px solid rgba(242,167,27,.35);color:var(--warn);border-radius:10px;padding:8px 12px;font-size:12px;margin-bottom:14px}
+.hidden{display:none!important}
+.success{text-align:center;padding:30px 10px}
+.success .ic{width:64px;height:64px;border-radius:50%;background:rgba(31,191,117,.15);color:var(--ok);display:grid;place-items:center;font-size:32px;margin:0 auto 12px}
+footer{color:var(--muted);font-size:12px;text-align:center;margin-top:30px}
+
+@media (max-width:720px){
+  .grid{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .hero h1{font-size:26px}
+  .ufc{font-size:21px}
+  .partner-logo{height:36px}.partner-logo img{height:21px}
+  .who span{display:none}
+  .tab{min-width:0;padding:10px 6px;font-size:13px;white-space:normal;line-height:1.2}
+  .tab .cnt{margin-left:3px;padding:1px 5px}
+  .hide-m{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ===== LOGIN ===== -->
+  <section id="loginView" class="login">
+    <div class="card">
+      <div class="partner-logo"><img src="uzum.png" alt="Uzum"></div>
+      <h2 class="h">Вход для HR-партнёра</h2>
+      <p class="sub" style="margin-bottom:18px">Корпоративная программа UFC GYM Tashkent для сотрудников Uzum</p>
+      <div id="demoLogin" class="demo hidden">Демо-режим: код <b>UZUM</b>, PIN <b>1234</b>. Данные никуда не отправляются.</div>
+      <div style="margin-bottom:12px">
+        <label class="f">Код партнёра</label>
+        <input id="lgCode" class="in" autocomplete="username" placeholder="например, UZUM">
+      </div>
+      <div style="margin-bottom:18px">
+        <label class="f">PIN-код</label>
+        <input id="lgPin" class="in" type="password" inputmode="numeric" autocomplete="current-password" placeholder="••••">
+      </div>
+      <button id="lgBtn" class="btn" style="width:100%">Войти</button>
+      <p class="hint" style="margin-top:12px;text-align:center">Нет доступа? Напишите вашему менеджеру UFC GYM.</p>
+    </div>
+  </section>
+
+  <!-- ===== APP ===== -->
+  <section id="appView" class="hidden">
+    <header class="top">
+      <div class="brand">
+        <div class="ufc"><b>UFC</b>GYM</div>
+        <div class="x">×</div>
+        <div class="partner-logo"><img src="uzum.png" alt="Uzum"></div>
+      </div>
+      <div class="who"><span id="whoName"></span><button class="btn-ghost" id="logoutBtn">Выйти</button></div>
+    </header>
+
+    <div id="demoBanner" class="demo hidden">Демо-режим: заявки хранятся только в этой вкладке. Подключите Apps Script (см. README), чтобы они попадали в таблицу и Telegram.</div>
+
+    <div class="hero">
+      <h1 class="h">Тренируйтесь в UFC GYM <span>со скидкой для сотрудников Uzum</span></h1>
+      <p>Оставьте заявку на сотрудника, и наш менеджер свяжется с ним в течение одного рабочего дня, подберёт абонемент и запишет на пробную тренировку.</p>
+      <div class="perks">
+        <div class="perk">🥊 Бокс, MMA, джиу-джитсу</div>
+        <div class="perk">🏋️ Тренажёрный зал и функционал</div>
+        <div class="perk">🤝 Корпоративные условия</div>
+        <div class="perk">⚡ Ответ за 1 рабочий день</div>
+      </div>
+    </div>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="one">Новая заявка</button>
+      <button class="tab" data-tab="bulk">Загрузить список</button>
+      <button class="tab" data-tab="list">Мои заявки <span class="cnt" id="tabCnt">0</span></button>
+    </nav>
+
+    <!-- one -->
+    <div id="tab-one" class="card">
+      <div id="oneForm">
+        <div class="grid">
+          <div>
+            <label class="f">ФИО сотрудника <i>*</i></label>
+            <input id="fName" class="in" placeholder="Иванов Алишер">
+          </div>
+          <div>
+            <label class="f">Телефон <i>*</i></label>
+            <input id="fPhone" class="in" inputmode="tel" placeholder="+998 90 123 45 67">
+          </div>
+          <div>
+            <label class="f">Отдел / должность</label>
+            <input id="fDept" class="in" placeholder="Uzum Market, логистика">
+          </div>
+          <div>
+            <label class="f">Удобное время для звонка</label>
+            <select id="fTime" class="in">
+              <option value="">Любое</option>
+              <option>Утро (9:00–12:00)</option>
+              <option>День (12:00–17:00)</option>
+              <option>Вечер (17:00–21:00)</option>
+            </select>
+          </div>
+          <div class="full">
+            <label class="f">Что интересует</label>
+            <div class="chips" id="fInterest">
+              <div class="chip">Абонемент 12 мес</div>
+              <div class="chip">Абонемент 6 мес</div>
+              <div class="chip">Абонемент 3 мес</div>
+              <div class="chip">Персональные тренировки</div>
+              <div class="chip">Единоборства</div>
+              <div class="chip">Нужна консультация</div>
+            </div>
+          </div>
+          <div class="full">
+            <label class="f">Комментарий</label>
+            <textarea id="fComment" class="in" placeholder="Например: хочет начать с января, интересует бокс"></textarea>
+          </div>
+          <div class="full">
+            <label class="consent"><input type="checkbox" id="fConsent"> Сотрудник согласен на передачу его имени и телефона в UFC GYM, чтобы с ним связались по корпоративной программе.</label>
+          </div>
+        </div>
+        <div class="actions">
+          <span class="hint"><i style="color:var(--red2);font-style:normal">*</i> обязательные поля</span>
+          <button class="btn" id="oneSend">Отправить заявку</button>
+        </div>
+      </div>
+      <div id="oneDone" class="success hidden">
+        <div class="ic">✓</div>
+        <h3 class="h" style="font-size:22px">Заявка отправлена</h3>
+        <p class="sub" id="oneDoneId" style="margin:6px 0 18px"></p>
+        <button class="btn purple" id="oneMore">Добавить ещё</button>
+      </div>
+    </div>
+
+    <!-- bulk -->
+    <div id="tab-bulk" class="card hidden">
+      <label class="f">Вставьте список из Excel: ФИО, телефон, отдел (каждый сотрудник с новой строки)</label>
+      <textarea id="bText" class="in" style="min-height:150px" placeholder="Иванов Алишер	+998901234567	Логистика&#10;Каримова Дилноза	90 765 43 21	HR"></textarea>
+      <p class="hint" style="margin-top:6px">Столбцы можно разделять табуляцией (копирование из Excel), «;» или запятой.</p>
+      <div id="bPreviewWrap" class="hidden">
+        <div class="preview"><table><thead><tr><th>#</th><th>ФИО</th><th>Телефон</th><th>Отдел</th><th></th></tr></thead><tbody id="bPreview"></tbody></table></div>
+      </div>
+      <div style="margin-top:14px">
+        <label class="consent"><input type="checkbox" id="bConsent"> Все сотрудники из списка согласны на передачу имени и телефона в UFC GYM.</label>
+      </div>
+      <div class="actions">
+        <span class="hint" id="bInfo"></span>
+        <button class="btn" id="bSend" disabled>Отправить список</button>
+      </div>
+    </div>
+
+    <!-- list -->
+    <div id="tab-list" class="hidden">
+      <div class="stats">
+        <div class="stat"><div class="n" id="sAll">0</div><div class="l">Всего заявок</div></div>
+        <div class="stat"><div class="n" id="sNew">0</div><div class="l">Новые</div></div>
+        <div class="stat"><div class="n" id="sWork">0</div><div class="l">В работе</div></div>
+        <div class="stat sold"><div class="n" id="sSold">0</div><div class="l">Оформили абонемент</div></div>
+      </div>
+      <div class="card" style="padding:16px">
+        <div class="toolbar">
+          <input id="lSearch" class="in" placeholder="Поиск по имени или телефону">
+          <select id="lStatus" class="in" style="max-width:200px">
+            <option value="">Все статусы</option>
+            <option>Новая</option><option>В работе</option><option>Продано</option><option>Отказ</option>
+          </select>
+          <button class="btn-ghost" id="lRefresh" style="margin-left:auto">↻ Обновить</button>
+        </div>
+        <div style="overflow-x:auto">
+          <table>
+            <thead><tr><th>Дата</th><th>Сотрудник</th><th class="hide-m">Интерес</th><th>Статус</th></tr></thead>
+            <tbody id="lBody"></tbody>
+          </table>
+        </div>
+        <div id="lEmpty" class="empty hidden">Заявок пока нет</div>
+      </div>
+    </div>
+
+    <footer>UFC GYM Tashkent · Корпоративная программа для партнёров</footer>
+  </section>
+</div>
+<div id="toast" class="toast"></div>
+
+<script>
+/* ======= НАСТРОЙКА ======= */
+const API_URL = ''; // ← URL веб-приложения Apps Script (…/exec). Пусто = демо-режим.
+
+const DEMO = !API_URL;
+const $ = id => document.getElementById(id);
+let session = null;   // {token, name}
+let apps = [];        // заявки партнёра
+
+/* ---------- storage (может быть недоступен) ---------- */
+const store = {
+  get(k){ try{ return JSON.parse(sessionStorage.getItem(k)); }catch(e){ return null; } },
+  set(k,v){ try{ sessionStorage.setItem(k, JSON.stringify(v)); }catch(e){} },
+  del(k){ try{ sessionStorage.removeItem(k); }catch(e){} }
+};
+
+/* ---------- API ---------- */
+async function api(action, payload = {}){
+  if (DEMO) return demoApi(action, payload);
+  const res = await fetch(API_URL, {
+    method:'POST',
+    headers:{'Content-Type':'text/plain;charset=utf-8'}, // без preflight
+    body: JSON.stringify({action, token: session && session.token, ...payload})
+  });
+  const data = await res.json();
+  if (!data.ok) throw new Error(data.error || 'Ошибка сервера');
+  return data;
+}
+
+/* ---------- демо-бэкенд ---------- */
+const demoDb = [];
+function demoApi(action, p){
+  return new Promise((resolve, reject) => setTimeout(() => {
+    if (action === 'login'){
+      if (String(p.code).toUpperCase() === 'UZUM' && String(p.pin) === '1234')
+        return resolve({ok:true, token:'demo', name:'Uzum'});
+      return reject(new Error('Неверный код или PIN'));
+    }
+    if (action === 'submit'){
+      const out = [], dup = [];
+      p.items.forEach(it => {
+        if (demoDb.some(a => a.phone === it.phone && a.status !== 'Отказ')) { dup.push(it.phone); return; }
+        const id = 'UZ-' + Math.random().toString(36).slice(2,7).toUpperCase();
+        const rec = {id, date:new Date().toISOString(), status:'Новая', ...it};
+        demoDb.unshift(rec); out.push(id);
+      });
+      return resolve({ok:true, ids:out, duplicates:dup});
+    }
+    if (action === 'list') return resolve({ok:true, items:demoDb.slice()});
+    reject(new Error('Неизвестное действие'));
+  }, 450));
+}
+
+/* ---------- helpers ---------- */
+function toast(msg, bad){
+  const t = $('toast'); t.textContent = msg; t.className = 'toast show' + (bad ? ' bad' : '');
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.className = 'toast', 3200);
+}
+function normPhone(raw){
+  let d = String(raw || '').replace(/\D/g,'');
+  if (d.length === 9) d = '998' + d;
+  if (d.length === 12 && d.startsWith('998')) return '+' + d;
+  return null;
+}
+function fmtPhone(p){
+  const d = String(p).replace(/\D/g,'');
+  if (d.length !== 12) return p;
+  return `+${d.slice(0,3)} ${d.slice(3,5)} ${d.slice(5,8)} ${d.slice(8,10)} ${d.slice(10)}`;
+}
+function fmtDate(iso){
+  const d = new Date(iso); if (isNaN(d)) return iso || '';
+  return d.toLocaleDateString('ru-RU',{day:'2-digit',month:'2-digit',year:'2-digit'}) + ' ' +
+         d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
+}
+function esc(s){ return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+const ST_CLASS = {'Новая':'st-new','В работе':'st-work','Продано':'st-sold','Отказ':'st-rej'};
+const ST_LABEL = {'Новая':'Новая','В работе':'Менеджер связывается','Продано':'Оформил абонемент','Отказ':'Отказ'};
+
+/* ---------- login ---------- */
+if (DEMO){ $('demoLogin').classList.remove('hidden'); $('demoBanner').classList.remove('hidden'); }
+async function doLogin(){
+  const code = $('lgCode').value.trim(), pin = $('lgPin').value.trim();
+  if (!code || !pin) return toast('Введите код и PIN', true);
+  $('lgBtn').disabled = true;
+  try{
+    const r = await api('login', {code, pin});
+    session = {token:r.token, name:r.name};
+    store.set('b2bSession', session);
+    openApp();
+  }catch(e){ toast(e.message, true); }
+  finally{ $('lgBtn').disabled = false; }
+}
+$('lgBtn').onclick = doLogin;
+$('lgPin').addEventListener('keydown', e => e.key === 'Enter' && doLogin());
+$('logoutBtn').onclick = () => { store.del('b2bSession'); session = null; location.reload(); };
+
+function openApp(){
+  $('loginView').classList.add('hidden');
+  $('appView').classList.remove('hidden');
+  $('whoName').textContent = 'HR · ' + session.name;
+  loadList();
+}
+
+/* ---------- tabs ---------- */
+document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x === b));
+  ['one','bulk','list'].forEach(t => $('tab-' + t).classList.toggle('hidden', t !== b.dataset.tab));
+  if (b.dataset.tab === 'list') loadList();
+});
+
+/* ---------- one ---------- */
+document.querySelectorAll('#fInterest .chip').forEach(c => c.onclick = () => c.classList.toggle('on'));
+$('fPhone').addEventListener('blur', () => { const n = normPhone($('fPhone').value); if (n) $('fPhone').value = fmtPhone(n); });
+
+$('oneSend').onclick = async () => {
+  const name = $('fName').value.trim(), phone = normPhone($('fPhone').value);
+  $('fName').classList.toggle('err', !name);
+  $('fPhone').classList.toggle('err', !phone);
+  if (!name || !phone) return toast(!name ? 'Укажите ФИО' : 'Проверьте номер телефона (+998 XX XXX XX XX)', true);
+  if (!$('fConsent').checked) return toast('Нужно согласие сотрудника', true);
+  const item = {
+    name, phone,
+    dept: $('fDept').value.trim(),
+    time: $('fTime').value,
+    interest: [...document.querySelectorAll('#fInterest .chip.on')].map(c => c.textContent).join(', '),
+    comment: $('fComment').value.trim(),
+    source: 'Форма'
+  };
+  $('oneSend').disabled = true;
+  try{
+    const r = await api('submit', {items:[item]});
+    if (r.duplicates && r.duplicates.length) return toast('Заявка с этим номером уже есть', true);
+    $('oneDoneId').textContent = 'Номер заявки: ' + r.ids[0];
+    $('oneForm').classList.add('hidden'); $('oneDone').classList.remove('hidden');
+    loadList(true);
+  }catch(e){ toast(e.message, true); }
+  finally{ $('oneSend').disabled = false; }
+};
+$('oneMore').onclick = () => {
+  ['fName','fPhone','fDept','fComment'].forEach(i => $(i).value = '');
+  $('fTime').value = ''; $('fConsent').checked = false;
+  document.querySelectorAll('#fInterest .chip').forEach(c => c.classList.remove('on'));
+  $('oneDone').classList.add('hidden'); $('oneForm').classList.remove('hidden');
+};
+
+/* ---------- bulk ---------- */
+let bulkRows = [];
+function parseBulk(){
+  const lines = $('bText').value.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  bulkRows = lines.map(l => {
+    const parts = l.split(/\t|;|,/).map(s => s.trim());
+    const phone = normPhone(parts[1]);
+    return {name:parts[0] || '', phone, rawPhone:parts[1] || '', dept:parts[2] || '', ok: !!(parts[0] && phone)};
+  });
+  const seen = new Set();
+  bulkRows.forEach(r => { if (r.ok && seen.has(r.phone)) { r.ok = false; r.dupInList = true; } if (r.phone) seen.add(r.phone); });
+  $('bPreview').innerHTML = bulkRows.map((r,i) => `<tr class="${r.ok?'':'bad'}"><td>${i+1}</td><td>${esc(r.name)||'—'}</td><td>${r.phone?fmtPhone(r.phone):esc(r.rawPhone)||'—'}</td><td>${esc(r.dept)}</td><td>${r.ok?'✓':(r.dupInList?'дубль':'ошибка')}</td></tr>`).join('');
+  $('bPreviewWrap').classList.toggle('hidden', !bulkRows.length);
+  const good = bulkRows.filter(r => r.ok).length, bad = bulkRows.length - good;
+  $('bInfo').textContent = bulkRows.length ? `Готово к отправке: ${good}` + (bad ? ` · с ошибками: ${bad} (будут пропущены)` : '') : '';
+  $('bSend').disabled = !good;
+}
+$('bText').addEventListener('input', parseBulk);
+$('bSend').onclick = async () => {
+  if (!$('bConsent').checked) return toast('Подтвердите согласие сотрудников', true);
+  const items = bulkRows.filter(r => r.ok).map(r => ({name:r.name, phone:r.phone, dept:r.dept, interest:'', time:'', comment:'', source:'Список'}));
+  $('bSend').disabled = true;
+  try{
+    const r = await api('submit', {items});
+    toast(`Отправлено: ${r.ids.length}` + (r.duplicates.length ? ` · уже были в базе: ${r.duplicates.length}` : ''));
+    $('bText').value = ''; $('bConsent').checked = false; parseBulk();
+    loadList(true);
+  }catch(e){ toast(e.message, true); $('bSend').disabled = false; }
+};
+
+/* ---------- list ---------- */
+async function loadList(silent){
+  try{
+    const r = await api('list');
+    apps = r.items || [];
+    renderList();
+  }catch(e){
+    if (/сесси|token/i.test(e.message)) { store.del('b2bSession'); location.reload(); }
+    if (!silent) toast(e.message, true);
+  }
+}
+function renderList(){
+  const q = $('lSearch').value.trim().toLowerCase(), st = $('lStatus').value;
+  const cnt = s => apps.filter(a => a.status === s).length;
+  $('sAll').textContent = apps.length; $('sNew').textContent = cnt('Новая');
+  $('sWork').textContent = cnt('В работе'); $('sSold').textContent = cnt('Продано');
+  $('tabCnt').textContent = apps.length;
+  const rows = apps.filter(a => (!st || a.status === st) &&
+    (!q || (a.name||'').toLowerCase().includes(q) || String(a.phone).replace(/\D/g,'').includes(q.replace(/\D/g,'') || '###')));
+  $('lBody').innerHTML = rows.map(a => `
+    <tr>
+      <td><div>${fmtDate(a.date)}</div><div class="sub">${esc(a.id)}</div></td>
+      <td><div>${esc(a.name)}</div><div class="sub">${fmtPhone(a.phone)}${a.dept ? ' · ' + esc(a.dept) : ''}</div></td>
+      <td class="hide-m">${esc(a.interest) || '<span class="sub">—</span>'}</td>
+      <td><span class="st ${ST_CLASS[a.status]||'st-new'}">${ST_LABEL[a.status]||esc(a.status)}</span></td>
+    </tr>`).join('');
+  $('lEmpty').classList.toggle('hidden', rows.length > 0);
+}
+$('lSearch').addEventListener('input', renderList);
+$('lStatus').addEventListener('change', renderList);
+$('lRefresh').onclick = () => loadList();
+
+/* ---------- старт ---------- */
+const saved = store.get('b2bSession');
+if (saved && saved.token && !(DEMO && saved.token !== 'demo')) { session = saved; openApp(); }
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
