@@ -1878,7 +1878,7 @@ function trRow(x, i, day, extra) {
       if (rec.trainer && x.trainer && trNorm(rec.trainer) !== trNorm(x.trainer)) lines.push('<p class="diff">Замена: по расписанию ' + esc(x.trainer) + '</p>');
     }
     if (rec.comment) lines.push('<p>' + esc(rec.comment) + '</p>');
-    x.records.slice(1).forEach(d => lines.push('<p class="diff">Ещё одна запись: ' + (d.status === 'Проведена' ? num(d.count) + ' чел.' : esc(d.status)) + ' · ' + esc(d.admin) + (d.sentAt ? ' · ' + esc(d.sentAt) : '') + ' — проверьте</p>'));
+    x.records.slice(1).forEach(d => lines.push('<p class="diff">' + (d.duplicate ? 'Дубль, не учтён: ' : 'Ещё одна запись: ') + (d.status === 'Проведена' ? num(d.count) + ' чел.' : esc(d.status)) + ' · ' + esc(d.admin) + (d.sentAt ? ' · ' + esc(d.sentAt) : '') + (d.duplicate ? '' : ' — проверьте') + '</p>'));
   }
   const canMark = !extra && (x.state === 'missed' || x.state === 'now') && state.init.access.trenery;
   return '<article class="tl ' + x.state + '"><div class="tl-top"><div><h4>' + esc(x.klass) + '</h4><div class="who2">' + esc((rec && rec.trainer) || x.trainer || 'Тренер не указан') + '</div></div>' + right + '</div>' +
@@ -2487,7 +2487,7 @@ function demoDay(day) {
   const slots = plan.map((p, i) => {
     const start = Number(p[0].slice(0, 2)) * 60, future = today && start + 40 > nowMin;
     const records = p[3] === null || future ? [] : [{ time: p[0], klass: p[5] || p[1], trainer: p[6] || p[2], count: p[3], status: p[4], admin: i < 5 ? 'Администратор утро' : 'Администратор вечер', comment: '', duplicate: false, sentAt: p[0].slice(0, 2) + ':4' + (i % 10) }];
-    if (records.length && p[1] === 'Boxing Ladies') records.push(Object.assign({}, records[0], { count: 8, duplicate: true, sentAt: '18:55' }));
+    if (records.length && p[1] === 'Boxing Ladies') records.push(Object.assign({}, records[0], { count: 8, duplicate: true, sentAt: '18:35' }));
     return { time: p[0], endTime: '', klass: p[1], trainer: p[2], records, state: records.length ? ({ 'Проведена': 'held', 'Отменена': 'cancelled' }[p[4]] || 'absent') : !today || start + 60 <= nowMin ? 'missed' : start <= nowMin ? 'now' : 'later' };
   });
   const n = k => slots.filter(x => x.state === k).length;
