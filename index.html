@@ -1910,7 +1910,7 @@ function smTrDay(d, day) {
   if (d.extra.length && !onlyMissed) {
     html += '<h3 class="sm-h" style="margin-top:24px">' + (t.planned ? 'Вне расписания' : 'Записи') + '<small>' + d.extra.length + ' ' + plural(d.extra.length, ['запись', 'записи', 'записей']) + '</small></h3>' + trHours(d.extra.map((x, i) => ({ time: x.time, html: trRow(x, i, day, true) })));
   }
-  if (t.planned) html += '<p class="sm-foot">Сверено с листом «Расписание», каким он заполнен сейчас.</p>';
+  if (t.planned) html += '<p class="sm-foot">Сверено с расписанием, действовавшим в этот день.</p>';
   return html;
 }
 function onSummaryClick(e) {
