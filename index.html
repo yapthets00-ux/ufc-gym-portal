@@ -314,6 +314,34 @@ select.inp.sm-month{min-height:50px;padding:0 34px 0 14px;font:600 17px/1 var(--
 .sm-empty b{display:block;color:var(--text);font:600 20px/1.2 var(--head);text-transform:uppercase;margin-bottom:6px}
 .sm-note{font-size:12.5px;color:var(--muted);text-align:center;margin-top:-6px}
 
+/* Сводка по дням (v6) */
+.seg.two.sm-period{margin-bottom:10px}
+.sm-day{position:relative;min-height:50px;border:1px solid var(--line);background:var(--surface);border-radius:12px;display:grid;place-items:center;font:600 17px/1 var(--head);text-transform:uppercase;letter-spacing:.05em;overflow:hidden;text-align:center;padding:0 8px}
+.sm-day input{position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;padding:0;margin:0;font-size:16px;cursor:pointer;color-scheme:dark}
+.sm-day:focus-within{border-color:var(--red)}
+.tl-filter{margin-bottom:16px}
+.tl-hour{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;margin-bottom:14px}
+.tl-hour>time{font:600 18px/1 var(--head);padding-top:15px;color:var(--text-2);letter-spacing:.02em}
+.tl-list{display:grid;gap:8px;grid-template-columns:minmax(0,1fr);border-left:2px solid var(--line);padding-left:12px}
+.tl{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 13px;min-width:0}
+.tl-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.tl-top>div:first-child{min-width:0}
+.tl h4{margin:0;font-size:15.5px;font-weight:600;line-height:1.25;overflow-wrap:anywhere}
+.tl .who2{font-size:13.5px;color:var(--text-2);margin-top:3px}
+.tl-n{flex:none;text-align:right;font:600 24px/1 var(--head)}
+.tl-n small{display:block;font:500 11.5px/1 var(--body);color:var(--muted);margin-top:4px}
+.tl-meta{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.4}
+.tl-meta p{margin:0}
+.tl-meta p+p{margin-top:3px}
+.tl-meta .diff{color:var(--wait)}
+.tl.missed{border-color:rgba(255,77,77,.5);background:linear-gradient(90deg,rgba(255,77,77,.1),rgba(255,77,77,0) 70%),var(--surface)}
+.tl.later{opacity:.62}
+.tl .mark{margin-top:11px;width:100%;min-height:44px;border:1px solid rgba(255,77,77,.5);background:transparent;border-radius:10px;font:600 14.5px/1 var(--head);text-transform:uppercase;letter-spacing:.06em;color:#fff}
+.tl .mark:active{background:rgba(255,77,77,.14)}
+.kpi .prog{height:8px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:12px;position:relative;z-index:1}
+.kpi .prog i{display:block;height:100%;border-radius:99px;background:var(--ok)}
+.sm-foot{font-size:12.5px;color:var(--muted);line-height:1.45;margin:4px 0 0}
+
 /* ---------- Доступ (v5) ---------- */
 .card .pend{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--wait);margin-top:6px;font-weight:600}
 .card .pend::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--wait);box-shadow:0 0 0 3px rgba(240,178,50,.2)}
@@ -672,16 +700,21 @@ select.inp.sm-month{min-height:50px;padding:0 34px 0 14px;font:600 17px/1 var(--
   <section class="screen" id="s-summary" data-section="summary">
     <button class="back" data-back type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg>Меню</button>
     <h2 class="sec-title">Сводка</h2>
-    <p class="sec-sub">Итоги месяца по таблицам · время Ташкента</p>
+    <p class="sec-sub">Скидки, продажи и тренировки · время Ташкента</p>
+    <div class="seg two sm-period" id="sm-period" role="radiogroup" aria-label="Период">
+      <input type="radio" name="sm-period" id="smp-day" value="day" checked><label for="smp-day">День</label>
+      <input type="radio" name="sm-period" id="smp-month" value="month"><label for="smp-month">Месяц</label>
+    </div>
     <div class="sm-bar">
-      <button class="sm-arrow" id="sm-prev" type="button" aria-label="Предыдущий месяц"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg></button>
-      <select class="inp sm-month" id="sm-month" aria-label="Месяц"></select>
-      <button class="sm-arrow" id="sm-next" type="button" aria-label="Следующий месяц"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></button>
+      <button class="sm-arrow" id="sm-prev" type="button" aria-label="Назад"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg></button>
+      <div class="sm-day" id="sm-day-box"><span id="sm-day-label"></span><input type="date" id="sm-day" aria-label="День"></div>
+      <select class="inp sm-month hidden" id="sm-month" aria-label="Месяц"></select>
+      <button class="sm-arrow" id="sm-next" type="button" aria-label="Вперёд"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></button>
     </div>
     <div class="seg sm-tabs" id="sm-tabs" role="radiogroup" aria-label="Раздел сводки">
-      <input type="radio" name="sm-tab" id="smt-discount" value="discount" checked><label for="smt-discount">Скидки</label>
+      <input type="radio" name="sm-tab" id="smt-discount" value="discount"><label for="smt-discount">Скидки</label>
       <input type="radio" name="sm-tab" id="smt-op" value="op"><label for="smt-op">Отчёт ОП</label>
-      <input type="radio" name="sm-tab" id="smt-trenery" value="trenery"><label for="smt-trenery">Тренеры</label>
+      <input type="radio" name="sm-tab" id="smt-trenery" value="trenery" checked><label for="smt-trenery">Тренеры</label>
     </div>
     <div class="sm-head"><span id="sm-stamp"></span><button class="refresh" type="button" id="sm-refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg>Обновить</button></div>
     <div id="sm-body" aria-live="polite"></div>
@@ -904,6 +937,7 @@ function goBack() {
   if (state.screen === 's-success') { show('s-menu', false); state.stack = []; return; }
   const prev = state.stack.pop() || 's-menu';
   show(prev === 's-success' ? 's-menu' : prev, false);
+  if (state.screen === 's-summary') loadSummary(false);
 }
 $$('[data-back]').forEach(b => b.addEventListener('click', goBack));
 
@@ -929,7 +963,7 @@ const SECTIONS = [
   { id: 'op', title: 'Отчёт ОП', text: 'Продажа клиенту и фото чека' },
   { id: 'discount', title: 'Заявка на скидку', text: 'Согласование цены в Telegram' },
   { id: 'trenery', title: 'Учёт тренеров', text: 'Групповые занятия и участники' },
-  { id: 'summary', title: 'Сводка', text: 'Итоги месяца: скидки, продажи, тренеры' }
+  { id: 'summary', title: 'Сводка', text: 'Тренировки, скидки и продажи по дням' }
 ];
 
 function renderMenu() {
@@ -1493,7 +1527,7 @@ O.form.addEventListener('submit', e => {
 // ---------------------------------------------------------------------
 const T = { form: $('#f-trenery'), submissionId: newId(), zeroConfirmed: false };
 async function loadTrenery() {
-  if (state.trOptions) return;
+  if (state.trOptions) return applyTrPrefill(state.trOptions);
   $('#t-loading').classList.remove('hidden');
   T.form.classList.add('hidden');
   try {
@@ -1530,6 +1564,8 @@ function applyTrPrefill(o) {
   const p = T.prefill;
   T.prefill = null;
   if (!p) return;
+  clearTrPrefill();
+  ['#t-time', '#t-klass', '#t-trainer'].forEach(q => { $(q).value = ''; });
   const filled = [], miss = [];
   let dateNote = '';
   if (p.d) {
@@ -1600,6 +1636,7 @@ T.form.addEventListener('submit', e => {
   submitSection('trenery', T.form, payload, 'Сохраняем…', r => {
     $('#t-count').value = 0; $('#t-comment').value = ''; $('#t-repl').checked = false; clearTrPrefill();
     $('#ts1').checked = true; syncStatus();
+    SM.data = {}; // «Сводка» перечитает день с новой записью
     T.submissionId = newId();
     showSuccess({
       section: 'trenery', title: r.duplicate ? 'Сохранено, проверьте дубль' : 'Запись сохранена',
@@ -1611,11 +1648,19 @@ T.form.addEventListener('submit', e => {
 });
 
 // ---------------------------------------------------------------------
-// СВОДКА (v3): итоги месяца, считает сервер; здесь только отображение
+// СВОДКА (v3, v6 — по дням): считает сервер; здесь только отображение
 // ---------------------------------------------------------------------
 const MONTHS_RU = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
 const MONTHS_RU_GEN = ['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь'];
-const SM = { ready: false, months: [], month: '', tab: 'discount', data: {}, req: 0, busy: false };
+const DAYS_RU = ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
+const MONTHS_RU_OF = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+const SM = { ready: false, mode: 'day', day: '', months: [], month: '', tab: 'trenery', only: 'all', data: {}, req: 0, busy: false };
+const smPeriod = () => SM.mode === 'day' ? SM.day : SM.month;
+const smToday = () => new Date(Date.now() + 5 * 3600e3).toISOString().slice(0, 10); // Ташкент, UTC+5
+const dayShift = (v, n) => new Date(Date.parse(v + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10);
+const dayWord = v => Number(v.slice(8)) + ' ' + MONTHS_RU_OF[Number(v.slice(5, 7)) - 1];
+const dayLabel = v => DAYS_RU[new Date(v + 'T12:00:00Z').getUTCDay()] + ', ' + dayWord(v) + (v.slice(0, 4) !== smToday().slice(0, 4) ? ' ' + v.slice(0, 4) : '');
+const periodWord = v => v.length === 10 ? dayWord(v) : monthWord(v);
 const num = v => money.format(Math.round(Number(v) || 0));
 const plural = (n, f) => { const a = Math.abs(n) % 100, b = a % 10; return f[a > 10 && a < 20 ? 2 : b === 1 ? 0 : b >= 2 && b <= 4 ? 1 : 2]; };
 const monthLabel = v => { const [y, m] = v.split('-').map(Number); return MONTHS_RU[m - 1] + ' ' + y; };
@@ -1637,16 +1682,27 @@ function initSummary() {
   SM.ready = true;
   SM.months = smMonths();
   SM.month = SM.months[0];
-  const saved = recall('summary_tab');
+  if (recall('summary_mode') === 'month') { SM.mode = 'month'; $('#smp-month').checked = true; }
+  $('#sm-period').addEventListener('change', e => { haptic.pick(); SM.mode = e.target.value; remember('summary_mode', SM.mode); loadSummary(false); });
+  const dayInput = $('#sm-day');
+  dayInput.addEventListener('click', () => { try { dayInput.showPicker(); } catch (_) {} });
+  dayInput.addEventListener('change', () => { const v = dayInput.value; if (v && v >= dayInput.min && v <= dayInput.max) { haptic.pick(); SM.day = v; loadSummary(false); } else syncMonthBar(); });
+  const saved = recall('summary_tab_v6');
   if (['discount', 'op', 'trenery'].includes(saved)) { SM.tab = saved; $('#smt-' + saved).checked = true; }
   $('#sm-month').innerHTML = SM.months.map(v => '<option value="' + v + '">' + monthLabel(v) + '</option>').join('');
   $('#sm-month').addEventListener('change', e => { haptic.pick(); setSummaryMonth(e.target.value); });
-  $('#sm-prev').addEventListener('click', () => { haptic.tap(); stepMonth(1); });
-  $('#sm-next').addEventListener('click', () => { haptic.tap(); stepMonth(-1); });
-  $('#sm-tabs').addEventListener('change', e => { haptic.pick(); SM.tab = e.target.value; remember('summary_tab', SM.tab); renderSummary(); });
+  $('#sm-prev').addEventListener('click', () => { haptic.tap(); stepPeriod(1); });
+  $('#sm-next').addEventListener('click', () => { haptic.tap(); stepPeriod(-1); });
+  $('#sm-body').addEventListener('click', onSummaryClick);
+  $('#sm-tabs').addEventListener('change', e => { haptic.pick(); SM.tab = e.target.value; remember('summary_tab_v6', SM.tab); renderSummary(); });
   $('#sm-refresh').addEventListener('click', () => { haptic.tap(); loadSummary(true); });
 }
-function stepMonth(delta) {
+function stepPeriod(delta) {
+  if (SM.mode === 'day') {
+    const v = dayShift(SM.day, -delta);
+    if (v <= smToday() && v >= SM.months[SM.months.length - 1] + '-01') { SM.day = v; loadSummary(false); }
+    return;
+  }
   const i = SM.months.indexOf(SM.month) + delta;
   if (i >= 0 && i < SM.months.length) setSummaryMonth(SM.months[i]);
 }
@@ -1656,9 +1712,23 @@ function setSummaryMonth(v) {
 }
 function openSummary() {
   initSummary();
+  SM.day = smToday();
+  SM.only = 'all';
+  SM.data = {};
   loadSummary(false);
 }
 function syncMonthBar() {
+  const byDay = SM.mode === 'day', first = SM.months[SM.months.length - 1] + '-01', today = smToday();
+  $('#sm-day-box').classList.toggle('hidden', !byDay);
+  $('#sm-month').classList.toggle('hidden', byDay);
+  if (byDay) {
+    const input = $('#sm-day');
+    input.min = first; input.max = today; input.value = SM.day;
+    $('#sm-day-label').textContent = (SM.day === today ? 'Сегодня, ' + dayWord(SM.day) : dayLabel(SM.day));
+    $('#sm-next').disabled = SM.day >= today;
+    $('#sm-prev').disabled = SM.day <= first;
+    return;
+  }
   const i = SM.months.indexOf(SM.month);
   $('#sm-month').value = SM.month;
   $('#sm-next').disabled = i <= 0;
@@ -1674,17 +1744,17 @@ function setRefreshBusy(busy) {
 
 async function loadSummary(refresh) {
   syncMonthBar();
-  const month = SM.month, id = ++SM.req;
-  if (!refresh && SM.data[month]) { setRefreshBusy(false); return renderSummary(); }
-  if (!SM.data[month]) {
+  const period = smPeriod(), id = ++SM.req;
+  if (!refresh && SM.data[period]) { setRefreshBusy(false); return renderSummary(); }
+  if (!SM.data[period]) {
     $('#sm-stamp').textContent = '';
     $('#sm-body').innerHTML = '<div class="sm-skel"><div class="kpis"><div class="skel s1"></div><div class="skel s2"></div><div class="skel s2"></div></div><div class="skel s3"></div><div class="skel s3"></div></div>';
   }
   setRefreshBusy(true);
   try {
-    const data = await api('summary', { month, refresh: Boolean(refresh) }, 60000);
+    const data = await api('summary', Object.assign(SM.mode === 'day' ? { day: period } : { month: period }, { refresh: Boolean(refresh) }), 60000);
     if (id !== SM.req) return;
-    SM.data[month] = data;
+    SM.data[period] = data;
     setRefreshBusy(false);
     if (refresh) toast('Сводка обновлена');
     renderSummary();
@@ -1693,7 +1763,7 @@ async function loadSummary(refresh) {
     setRefreshBusy(false);
     if (e.code === 'NO_ACCESS') return showNoAccess('summary', e.telegramId);
     if (e.code === 'AUTH_EXPIRED' || e.code === 'AUTH') return fatal('Сессия устарела', e.message);
-    if (SM.data[month]) { toast(e.message); return; }
+    if (SM.data[period]) { toast(e.message); return; }
     $('#sm-body').innerHTML = smError(e.message);
     $('[data-reload]', $('#sm-body')).addEventListener('click', () => { haptic.tap(); loadSummary(true); });
   }
@@ -1733,7 +1803,7 @@ const pct = v => v == null ? '—' : fmtPct(v);
 
 function renderSummary() {
   syncMonthBar();
-  const data = SM.data[SM.month];
+  const period = smPeriod(), data = SM.data[period];
   if (!data) return;
   const t = new Date(data.generatedAt);
   $('#sm-stamp').textContent = isNaN(t) ? '' : 'Данные на ' + t.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Tashkent' }) + (data.cached ? ' · из кэша' : '');
@@ -1744,11 +1814,11 @@ function renderSummary() {
     $('[data-reload]', body).addEventListener('click', () => { haptic.tap(); loadSummary(true); });
     return;
   }
-  body.innerHTML = ({ discount: smDiscount, op: smOp, trenery: smTrenery })[SM.tab](part, SM.month);
+  body.innerHTML = ({ discount: smDiscount, op: smOp, trenery: SM.mode === 'day' ? smTrDay : smTrenery })[SM.tab](part, period);
 }
 
 function smDiscount(d, month) {
-  if (!d.count) return smEmpty('Заявок нет', 'За ' + monthWord(month) + ' заявок на скидку не было.');
+  if (!d.count) return smEmpty('Заявок нет', 'За ' + periodWord(month) + ' заявок на скидку не было.');
   const st = Object.fromEntries((d.statuses || []).map(s => [s.key, s.count]));
   const waiting = (st.pending || 0) + (st.clarify || 0);
   let html = kpiGrid([
@@ -1778,7 +1848,7 @@ function smDiscount(d, month) {
 }
 
 function smOp(o, month) {
-  if (!o.count) return smEmpty('Продаж нет', 'За ' + monthWord(month) + ' в отчёте ОП нет продаж.');
+  if (!o.count) return smEmpty('Продаж нет', 'За ' + periodWord(month) + ' в отчёте ОП нет продаж.');
   let html = kpiGrid([
     kpi('Сумма продаж', num(o.total), { cls: 'wide', unit: 'сум', em: o.count + ' ' + plural(o.count, ['продажа', 'продажи', 'продаж']) }),
     kpi('Продаж', num(o.count)),
@@ -1789,6 +1859,69 @@ function smOp(o, month) {
   html += block('По видам оплаты', '', bars(o.payments.map(p => ({ name: p.name, v: p.sum, label: fmtMoney(p.sum), meta: p.count + ' ' + plural(p.count, ['оплата', 'оплаты', 'оплат']) + ' · ' + share(p) })), { alt: true }));
   html += block('Услуги', o.servicesTotal > o.services.length ? 'топ-' + o.services.length + ' из ' + o.servicesTotal : '', bars(o.services.map(s => ({ name: s.name, v: s.sum, label: fmtMoney(s.sum), meta: s.count + ' ' + plural(s.count, ['продажа', 'продажи', 'продаж']) }))));
   return html;
+}
+
+// v6: расписание дня — отмечено, сколько людей, кто отметил, что пропущено.
+const TR_STATE = { cancelled: ['bad', 'Отменена'], absent: ['wait', 'Не было тренера'], missed: ['bad', 'Не отмечено'], now: ['done', 'Идёт сейчас'], later: ['muted', 'Впереди'], none: ['muted', 'Нет записи'], other: ['muted', 'Отмечено'] };
+function trRow(x, i, day, extra) {
+  const rec = x.records[0], st = TR_STATE[x.state];
+  const right = x.state === 'held' ? '<div class="tl-n">' + num(rec.count) + '<small>' + plural(rec.count, ['человек', 'человека', 'человек']) + '</small></div>'
+    : '<span class="pill ' + st[0] + '">' + st[1] + '</span>';
+  const lines = [];
+  if (rec) {
+    lines.push('<p>' + (rec.sentAt ? esc(rec.sentAt) + ' · отметил(а) ' : 'Отметил(а) ') + esc(rec.admin) + '</p>');
+    const diff = [];
+    if (!extra) {
+      if (rec.time !== x.time) diff.push('время ' + rec.time);
+      if (trNorm(rec.klass) !== trNorm(x.klass)) diff.push('«' + rec.klass + '»');
+      if (diff.length) lines.push('<p>В записи: ' + esc(diff.join(', ')) + '</p>');
+      if (rec.trainer && x.trainer && trNorm(rec.trainer) !== trNorm(x.trainer)) lines.push('<p class="diff">Замена: по расписанию ' + esc(x.trainer) + '</p>');
+    }
+    if (rec.comment) lines.push('<p>' + esc(rec.comment) + '</p>');
+    x.records.slice(1).forEach(d => lines.push('<p class="diff">Ещё одна запись: ' + (d.status === 'Проведена' ? num(d.count) + ' чел.' : esc(d.status)) + ' · ' + esc(d.admin) + (d.sentAt ? ' · ' + esc(d.sentAt) : '') + ' — проверьте</p>'));
+  }
+  const canMark = !extra && (x.state === 'missed' || x.state === 'now') && state.init.access.trenery;
+  return '<article class="tl ' + x.state + '"><div class="tl-top"><div><h4>' + esc(x.klass) + '</h4><div class="who2">' + esc((rec && rec.trainer) || x.trainer || 'Тренер не указан') + '</div></div>' + right + '</div>' +
+    (lines.length ? '<div class="tl-meta">' + lines.join('') + '</div>' : '') +
+    (canMark ? '<button class="mark" type="button" data-mark="' + i + '">Отметить</button>' : '') + '</article>';
+}
+function trHours(rows) {
+  const hours = [];
+  rows.forEach(r => { const last = hours[hours.length - 1]; if (last && last.time === r.time) last.html += r.html; else hours.push({ time: r.time, html: r.html }); });
+  return hours.map(h => '<div class="tl-hour"><time>' + esc(h.time || '—') + '</time><div class="tl-list">' + h.html + '</div></div>').join('');
+}
+function smTrDay(d, day) {
+  const t = d.totals;
+  if (!t.planned && !d.extra.length) return smEmpty('Занятий нет', 'На ' + dayWord(day) + ' в расписании нет занятий, и записей тоже нет.');
+  if (!d.tracked && !d.extra.length) return smEmpty('Записей ещё не было', d.trackedFrom ? 'Учёт в таблице начался ' + dayWord(d.trackedFrom) + ' ' + d.trackedFrom.slice(0, 4) + '.' : 'В таблице «Записи» пока пусто.');
+  let html = '';
+  if (t.planned) {
+    const left = t.planned - t.marked - t.missed;
+    html += '<div class="kpis"><div class="kpi wide"><span>Отмечено занятий по расписанию</span><b>' + t.marked + '<small>из ' + t.planned + '</small></b><div class="prog"><i style="width:' + (t.marked / t.planned * 100).toFixed(1) + '%"></i></div>' +
+      '<em>' + (t.missed ? 'не отмечено ' + t.missed : left ? 'пропусков нет' : 'всё отмечено') + (left ? ' · ещё идут или впереди ' + left : '') + '</em></div>';
+  } else html += '<div class="kpis">';
+  html += kpi('Людей на занятиях', num(t.people)) + kpi('Не проведено', num(t.cancelled + t.absent), { cls: t.cancelled + t.absent ? 't-wait' : '', em: t.cancelled + t.absent ? 'отменено ' + t.cancelled + ' · без тренера ' + t.absent : '' }) + '</div>';
+  if (t.missed) {
+    html += '<div class="seg two tl-filter" role="radiogroup" aria-label="Какие занятия показать">' +
+      [['all', 'Все', t.planned], ['missed', 'Не отмечено', t.missed]].map(f => '<input type="radio" name="tl-only" id="tl-' + f[0] + '" value="' + f[0] + '"' + (SM.only === f[0] ? ' checked' : '') + '><label for="tl-' + f[0] + '" data-only="' + f[0] + '">' + f[1] + '<small>' + f[2] + '</small></label>').join('') + '</div>';
+  }
+  const onlyMissed = SM.only === 'missed' && t.missed > 0;
+  html += trHours(d.slots.map((x, i) => ({ x, time: x.time, i })).filter(r => !onlyMissed || r.x.state === 'missed').map(r => ({ time: r.time, html: trRow(r.x, r.i, day) })));
+  if (d.extra.length && !onlyMissed) {
+    html += '<h3 class="sm-h" style="margin-top:24px">' + (t.planned ? 'Вне расписания' : 'Записи') + '<small>' + d.extra.length + ' ' + plural(d.extra.length, ['запись', 'записи', 'записей']) + '</small></h3>' + trHours(d.extra.map((x, i) => ({ time: x.time, html: trRow(x, i, day, true) })));
+  }
+  if (t.planned) html += '<p class="sm-foot">Сверено с листом «Расписание», каким он заполнен сейчас.</p>';
+  return html;
+}
+function onSummaryClick(e) {
+  const only = e.target.closest('[data-only]');
+  if (only) { e.preventDefault(); if (SM.only === only.dataset.only) return; haptic.pick(); SM.only = only.dataset.only; const y = window.scrollY; renderSummary(); window.scrollTo(0, y); return; }
+  const mark = e.target.closest('[data-mark]');
+  if (!mark) return;
+  const x = SM.data[SM.day].trenery.slots[Number(mark.dataset.mark)];
+  haptic.tap();
+  T.prefill = { d: SM.day, t: x.time, c: x.klass, tr: x.trainer };
+  openSection('trenery');
 }
 
 function smTrenery(r, month) {
@@ -1878,7 +2011,7 @@ async function start() {
 const ACC_PERMS = [
   { key: 'op', title: 'Отчёт ОП', text: 'Продажи клиентам и фото чеков', chip: 'ОП' },
   { key: 'trenery', title: 'Учёт тренеров', text: 'Отметка групповых занятий', chip: 'Тренеры' },
-  { key: 'summary', title: 'Сводка', text: 'Итоги месяца для руководителей', chip: 'Сводка' },
+  { key: 'summary', title: 'Сводка', text: 'Итоги дня и месяца для руководителей', chip: 'Сводка' },
   { key: 'remind', title: 'Напоминания тренеры', text: 'Бот в середине занятия напомнит отметить посещаемость', chip: 'Напоминания' },
   { key: 'admin', title: 'Админ', text: 'Управляет доступом и получает запросы', chip: 'Админ', gold: true }
 ];
@@ -2334,12 +2467,32 @@ function demoApi(action, payload) {
       DEMO_DB.op.unshift({ key: String(Date.now()), createdAt: new Date().toISOString(), title: payload.lastName + ' ' + payload.firstName, subtitle: payload.service, amount: Number(payload.amount.replace(/\s/g, '').replace(',', '.')), note: payload.payments, status: 'Не проведено в ПО', tone: 'wait' });
       return reply({ status: 'ok', receiptUrl: payload.receiptBase64 ? 'https://drive.google.com/' : '', warning: '' }, 1100);
     case 'summary':
-      return reply(demoSummary(payload.month || smMonths()[0]), 800);
+      return reply(payload.day ? demoDay(payload.day) : demoSummary(payload.month || smMonths()[0]), 800);
     case 'trenery.submit':
       DEMO_DB.trenery.unshift({ key: String(Date.now()), createdAt: new Date().toISOString(), title: payload.klass + ' · ' + payload.time, subtitle: payload.trainer, note: payload.date.split('-').reverse().join('.') + ' · участников: ' + payload.count, status: payload.status, tone: payload.status === 'Проведена' ? 'ok' : payload.status === 'Отменена' ? 'bad' : 'wait' });
       return reply({ ok: true, duplicate: false, notified: true }, 800);
   }
   return Promise.reject(new ApiError('Неизвестное действие', 'BAD_REQUEST'));
+}
+
+// Демо дня: расписание с отметками, пропуском, отменой, заменой и повтором.
+function demoDay(day) {
+  const base = demoSummary(day.slice(0, 7)), wd = new Date(day + 'T12:00:00Z').getUTCDay(), today = day === smToday();
+  const nowMin = (() => { const n = new Date(Date.now() + 5 * 3600e3); return n.getUTCHours() * 60 + n.getUTCMinutes(); })();
+  const plan = wd === 0 ? [] : [
+    ['08:00', 'High-Rox', 'Тренер А', 0, 'Тренер отсутствовал'], ['08:00', 'BJJ', 'Тренер Б', 5, 'Проведена', 'Grappling'], ['09:00', 'Pilates mat', 'Тренер В', null], ['09:00', 'Cycling', 'Тренер Г', 4, 'Проведена'],
+    ['11:00', 'Boxing', 'Тренер Д', 2, 'Проведена', '', 'Тренер Е'], ['18:00', 'Boxing Ladies', 'Тренер Е', 9, 'Проведена'], ['18:00', 'Boxing (Kids, 5-7)', 'Тренер Ж', 7, 'Проведена', 'Boxing Kids'], ['18:00', 'Cycling', 'Тренер Г', 0, 'Отменена'],
+    ['19:00', 'MMA', 'Тренер З', 20, 'Проведена'], ['19:00', 'Yoga', 'Тренер И', 10, 'Проведена'], ['20:00', 'Judo', 'Тренер К', null]
+  ];
+  const slots = plan.map((p, i) => {
+    const start = Number(p[0].slice(0, 2)) * 60, future = today && start + 40 > nowMin;
+    const records = p[3] === null || future ? [] : [{ time: p[0], klass: p[5] || p[1], trainer: p[6] || p[2], count: p[3], status: p[4], admin: i < 5 ? 'Администратор утро' : 'Администратор вечер', comment: '', duplicate: false, sentAt: p[0].slice(0, 2) + ':4' + (i % 10) }];
+    if (records.length && p[1] === 'Boxing Ladies') records.push(Object.assign({}, records[0], { count: 8, duplicate: true, sentAt: '18:55' }));
+    return { time: p[0], endTime: '', klass: p[1], trainer: p[2], records, state: records.length ? ({ 'Проведена': 'held', 'Отменена': 'cancelled' }[p[4]] || 'absent') : !today || start + 60 <= nowMin ? 'missed' : start <= nowMin ? 'now' : 'later' };
+  });
+  const n = k => slots.filter(x => x.state === k).length;
+  const totals = { planned: slots.length, marked: slots.filter(x => x.records.length).length, missed: n('missed'), held: n('held'), cancelled: n('cancelled'), absent: n('absent'), people: slots.reduce((a, x) => a + (x.records[0] ? x.records[0].count : 0), 0), extra: 0 };
+  return Object.assign(base, { day, trenery: { day, tracked: true, trackedFrom: '2026-01-01', totals, slots, extra: [] } });
 }
 
 // Демо «Сводки»: детерминированные данные на месяц (самый старый месяц — пустой).
