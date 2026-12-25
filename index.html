@@ -359,6 +359,15 @@ select.inp.sm-month{min-height:50px;padding:0 34px 0 14px;font:600 17px/1 var(--
 .kpi .prog i{display:block;height:100%;border-radius:99px;background:var(--ok)}
 .sm-foot{font-size:12.5px;color:var(--muted);line-height:1.45;margin:4px 0 0}
 
+/* Telegram на компьютере: иконка «во весь экран» справа вверху на каждом экране */
+.pc-full{display:none;position:absolute;z-index:6;top:calc(var(--st) + 8px);right:18px;width:44px;height:44px;place-items:center;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:#fff}
+.is-pc .pc-full{display:grid}
+.pc-full svg{width:21px;height:21px}
+.pc-full .out{display:none}.is-full .pc-full .out{display:block}.is-full .pc-full .in{display:none}
+.pc-full:hover{background:var(--surface-2);border-color:var(--line-2)}
+.pc-full:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media (min-width:900px){.in-dash .pc-full{right:32px}}
+
 /* ---------- Дашборд продаж (v9) ---------- */
 .in-dash .app{max-width:1360px}
 .db-top{display:grid;gap:10px;margin-bottom:14px}
@@ -615,6 +624,7 @@ select.inp.sm-month{min-height:50px;padding:0 34px 0 14px;font:600 17px/1 var(--
 <div class="app" id="app">
 
   <!-- Загрузка -->
+  <button class="pc-full" id="pc-full" type="button" aria-label="Во весь экран"><svg class="in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg><svg class="out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h5V4M20 9h-5V4M4 15h5v5M20 15h-5v5"/></svg></button>
   <section class="screen active" id="s-loading">
     <div class="loader"><div class="big-oct"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></div></div>
   </section>
@@ -864,7 +874,7 @@ select.inp.sm-month{min-height:50px;padding:0 34px 0 14px;font:600 17px/1 var(--
         <button class="sm-arrow" id="db-next" type="button" aria-label="Следующий месяц"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></button>
       </div>
       <div class="db-who" id="db-who" role="group" aria-label="Чьи продажи"></div>
-      <div class="db-act"><span id="db-stamp"></span><button class="refresh hidden" id="db-full" type="button">На весь экран</button><button class="refresh" id="db-xlsx" type="button">Excel</button><button class="refresh" id="db-refresh" type="button">Обновить</button></div>
+      <div class="db-act"><span id="db-stamp"></span><button class="refresh" id="db-xlsx" type="button">Excel</button><button class="refresh" id="db-refresh" type="button">Обновить</button></div>
     </div>
     <div id="db-body"></div>
   </section>
@@ -1041,6 +1051,30 @@ function setupTelegram() {
     if (tg.BackButton) tg.BackButton.onClick(goBack);
   } catch (_) {}
 }
+// Окно Telegram на компьютере узкое. Иконка разворачивает его; выбор запоминаем и в следующий раз открываем так же.
+function setupFullscreen() {
+  if (!tg || !/desktop|macos|web|unigram/i.test(tg.platform || '')) return;
+  const btn = $('#pc-full'), can = Boolean(tg.requestFullscreen && tg.isVersionAtLeast && tg.isVersionAtLeast('8.0'));
+  let byHand = false;
+  const old = () => toast('Не получилось развернуть. Обновите Telegram на компьютере и попробуйте ещё раз.');
+  const sync = () => {
+    document.body.classList.toggle('is-full', Boolean(tg.isFullscreen));
+    const label = tg.isFullscreen ? 'Свернуть окно' : 'Во весь экран';
+    btn.title = label; btn.setAttribute('aria-label', label);
+  };
+  document.body.classList.add('is-pc');
+  btn.addEventListener('click', () => {
+    byHand = true;
+    if (!can) return old();
+    try { tg.isFullscreen ? tg.exitFullscreen() : tg.requestFullscreen(); } catch (_) { old(); }
+  });
+  if (can && tg.onEvent) {
+    tg.onEvent('fullscreenChanged', () => { sync(); remember('pc_full', tg.isFullscreen ? '1' : ''); });
+    tg.onEvent('fullscreenFailed', e => { if (byHand && !(e && e.error === 'ALREADY_FULLSCREEN')) old(); });
+    if (recall('pc_full') && !tg.isFullscreen) try { tg.requestFullscreen(); } catch (_) {}
+  }
+  sync();
+}
 const haptic = {
   tap() { try { tg && tg.HapticFeedback && tg.HapticFeedback.impactOccurred('light'); } catch (_) {} },
   pick() { try { tg && tg.HapticFeedback && tg.HapticFeedback.selectionChanged(); } catch (_) {} },
@@ -1151,7 +1185,6 @@ function renderMenu() {
   $('#hello').style.setProperty('--n', Math.max(7, first.length)); // длинное имя — мельче, без переноса внутри слова
   $('#foot-id').textContent = 'Telegram ID ' + d.user.id;
   $('#foot-name').textContent = d.user.accessName || '';
-  d.access.dash = Boolean(d.access.op || d.access.summary);
   renderTree();
   const card = s => {
     const locked = !d.access[s.id];
@@ -1163,7 +1196,7 @@ function renderMenu() {
   };
   // Ежедневные формы — крупными строками, «Сводка» и «Доступ» — плитками под ними.
   $('#menu').innerHTML = SECTIONS.filter(s => !['summary', 'dash'].includes(s.id)).map(card).join('') +
-    '<div class="tiles">' + (d.access.dash ? card(SECTIONS.find(s => s.id === 'dash')) : '') + card(SECTIONS.find(s => s.id === 'summary')) + '</div>' +
+    '<div class="tiles">' + card(SECTIONS.find(s => s.id === 'dash')) + card(SECTIONS.find(s => s.id === 'summary')) + '</div>' +
     (d.isAdmin ? adminCard(d.adminPending || 0) : '');
   $$('[data-open]').forEach(b => b.addEventListener('click', () => { haptic.tap(); b.dataset.open === 'access' ? openAccess() : openSection(b.dataset.open); }));
 }
@@ -2034,7 +2067,7 @@ function smDiscount(d, month) {
 }
 
 function smOp(o, month) {
-  const go = '<button class="btn ghost db-link" type="button" data-dash>Открыть дашборд продаж</button>';
+  const go = state.init.access.dash ? '<button class="btn ghost db-link" type="button" data-dash>Открыть дашборд продаж</button>' : '';
   if (!o.count) return go + smEmpty('Продаж нет', 'За ' + periodWord(month) + ' в отчёте ОП нет продаж.');
   let html = go + kpiGrid([
     kpi('Сумма продаж', num(o.total), { cls: 'wide', unit: 'сум', em: o.count + ' ' + plural(o.count, ['продажа', 'продажи', 'продаж']) }),
@@ -2200,10 +2233,11 @@ const ACC_PERMS = [
   { key: 'op', title: 'Отчёт ОП', text: 'Продажи клиентам и фото чеков', chip: 'ОП' },
   { key: 'trenery', title: 'Учёт тренеров', text: 'Отметка групповых занятий', chip: 'Тренеры' },
   { key: 'summary', title: 'Сводка', text: 'Итоги дня и месяца для руководителей', chip: 'Сводка' },
+  { key: 'dash', title: 'Дашборд', text: 'План, норма и продажи команды', chip: 'Дашборд' },
   { key: 'remind', title: 'Напоминания тренеры', text: 'Бот в середине занятия напомнит отметить посещаемость', chip: 'Напоминания' },
   { key: 'admin', title: 'Админ', text: 'Управляет доступом и получает запросы', chip: 'Админ', gold: true }
 ];
-const REQUESTABLE = ['op', 'trenery', 'summary'];
+const REQUESTABLE = ['op', 'trenery', 'summary', 'dash'];
 const A = { data: null, q: '', filter: 'active', highlight: null, person: null, mode: 'edit', loading: false };
 const initials = n => String(n || '').trim().split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('') || '#';
 const accPeople = () => (A.data && A.data.people) || [];
@@ -2368,7 +2402,7 @@ function openPerson(id) {
   $('#pe-name').value = p ? p.name : '';
   $('#pe-danger').classList.toggle('hidden', !p || self);
   const cols = A.data.columns || {};
-  const values = p || { active: true, op: false, trenery: false, summary: false, remind: false, admin: false };
+  const values = p || { active: true, op: false, trenery: false, summary: false, dash: false, remind: false, admin: false };
   const rows = [{ key: 'active', title: 'Активен', text: 'Выключите, чтобы закрыть все разделы, не удаляя строку', master: true }]
     .concat(ACC_PERMS.filter(x => x.key === 'op' || x.key === 'trenery' || cols[x.key]));
   $('#pe-perms').innerHTML = rows.map(x => {
@@ -2470,6 +2504,7 @@ function syncMyAccess() {
   const me = accFind(A.data.me);
   if (!me) return;
   ['op', 'trenery', 'summary'].forEach(k => { state.init.access[k] = Boolean(me.active && me[k]); });
+  state.init.access.dash = Boolean(me.active && (me.dash || me.admin));
   renderMenu();
 }
 
@@ -2571,11 +2606,11 @@ const DEMO_CATALOG = [
 // Демо «Доступа» (v5): вы — администратор, два запроса ждут решения.
 const DEMO_ACCESS = {
   me: '512345678',
-  columns: { summary: true, remind: true, admin: true },
+  columns: { summary: true, dash: true, remind: true, admin: true },
   people: [
     { id: '512345678', name: 'Руслан Галеев', row: 2, active: true, op: true, trenery: true, summary: true, remind: false, admin: true },
     { id: '498765432', name: 'Линара Шакирова', row: 3, active: true, op: false, trenery: true, summary: false, remind: true, admin: false },
-    { id: '611223344', name: 'Махтиева Сибель', row: 4, active: true, op: true, trenery: false, summary: false, remind: false, admin: false },
+    { id: '611223344', name: 'Махтиева Сибель', row: 4, active: true, op: true, trenery: false, summary: false, dash: true, remind: false, admin: false },
     { id: '702030405', name: 'Фатиханов Рустам', row: 5, active: true, op: true, trenery: true, summary: true, remind: false, admin: true },
     { id: '533111222', name: 'Собиржон Азаматов', row: 6, active: true, op: false, trenery: true, summary: false, remind: true, admin: false },
     { id: '450009988', name: 'Камила Юсупова', row: 7, active: false, op: true, trenery: false, summary: false, remind: false, admin: false }
@@ -2602,7 +2637,7 @@ function demoAccess(action, p) {
     const existed = Boolean(t && p.mode === 'add');
     if (!t) { t = { id: String(p.telegramId), name: p.name, row: A0.people.length + 2 }; A0.people.push(t); }
     if (p.name) t.name = p.name;
-    ['active', 'op', 'trenery', 'summary', 'remind', 'admin'].forEach(k => { t[k] = Boolean(p[k]); });
+    ['active', 'op', 'trenery', 'summary', 'dash', 'remind', 'admin'].forEach(k => { t[k] = Boolean(p[k]); });
     return reply({ saved: true, created: !existed && p.mode === 'add', existed, changed: ['demo'], person: t, list: list() }, 700);
   }
   if (action === 'access.delete') {
@@ -2636,7 +2671,7 @@ function demoApi(action, payload) {
   switch (action) {
     case 'init': return reply({
       user: { id: '512345678', name: 'Руслан Галеев', firstName: 'Руслан', accessName: 'Руслан Галеев', displayName: 'Руслан Галеев' },
-      access: { discount: true, op: true, trenery: true, summary: true },
+      access: { discount: true, op: true, trenery: true, summary: true, dash: true },
       isAdmin: true, adminPending: DEMO_ACCESS.requests.length,
       discount: { catalog: DEMO_CATALOG, managers: ['Руслан Галеев', 'Махтиева Сибель', 'Фатиханов Рустам'], paymentTypes: ['Наличные', 'Терминал', 'Клик', 'Пейми', 'Узум', 'Алиф', 'UZQR', 'Расчетный счет', 'Перечисление', 'Другое'], manager: 'Руслан Галеев' },
       op: { managers: ['Руслан', 'Сибель', 'Камила'], services: ['Разовое посещение клуба', 'Мужской стандарт 1 мес', 'Мужской стандарт 6 мес', 'Мужской стандарт 12 мес', 'Женский стандарт 12 мес', 'Женский дневной 3 мес', 'Массаж', 'Аренда шкафчика', 'Погашение долга'], payments: ['Наличные', 'Клик', 'Пейми', 'Терминал', 'Расчетный счет', 'Узум', 'Алиф', 'Погашение задолженности'], manager: 'Руслан' },
@@ -2804,15 +2839,6 @@ function initDash() {
   $('#db-body').addEventListener('pointermove', dashHover);
   $('#db-body').addEventListener('pointerleave', hideTip);
   $('#db-body').addEventListener('focusin', dashHover);
-  // Telegram на компьютере открывает узкое окно — предлагаем развернуть.
-  const full = $('#db-full');
-  if (tg && tg.requestFullscreen && tg.isVersionAtLeast && tg.isVersionAtLeast('8.0') && /desktop|macos|web|unigram/i.test(tg.platform || '')) {
-    full.classList.remove('hidden');
-    const label = () => { full.textContent = tg.isFullscreen ? 'Свернуть окно' : 'На весь экран'; };
-    full.addEventListener('click', () => { try { tg.isFullscreen ? tg.exitFullscreen() : tg.requestFullscreen(); } catch (_) {} });
-    if (tg.onEvent) { tg.onEvent('fullscreenChanged', label); tg.onEvent('fullscreenFailed', () => toast('Telegram не дал развернуть окно. Обновите приложение.')); }
-    label();
-  }
 }
 async function loadDash(refresh) {
   const month = DB.month, id = ++DB.req, have = DB.data[month], btn = $('#db-refresh');
@@ -2835,7 +2861,7 @@ async function loadDash(refresh) {
   } catch (e) {
     if (id !== DB.req) return;
     done();
-    if (e.code === 'NO_ACCESS') return showNoAccess('op', e.telegramId);
+    if (e.code === 'NO_ACCESS') return showNoAccess('dash', e.telegramId);
     if (e.code === 'AUTH_EXPIRED' || e.code === 'AUTH') return fatal('Сессия устарела', e.message);
     if (have) return toast(e.message);
     $('#db-body').innerHTML = smError(e.message);
@@ -3182,6 +3208,7 @@ function startSnow() {
 }
 
 setupTelegram();
+setupFullscreen();
 startSnow();
 start();
 </script>
