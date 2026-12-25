@@ -373,6 +373,23 @@ select.inp.sm-month{min-height:50px;padding:0 34px 0 14px;font:600 17px/1 var(--
 .db-top{display:grid;gap:10px;margin-bottom:14px}
 .db-nav{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:8px}
 .db-month{display:grid;place-items:center;border:1px solid var(--line);background:var(--surface);border-radius:12px;font:600 17px/1 var(--head);text-transform:uppercase;letter-spacing:.05em}
+button.db-month{grid-template-columns:auto auto;justify-content:center;align-content:center;gap:8px;min-width:0;padding:0 10px;color:#fff}
+button.db-month svg{width:16px;height:16px;transition:transform .15s}
+button.db-month[aria-expanded="true"]{border-color:#fff}
+button.db-month[aria-expanded="true"] svg{transform:rotate(180deg)}
+.db-month.long{font-size:15px;letter-spacing:.02em;text-transform:none}
+.db-per{display:none;gap:14px;padding:16px;border:1px solid var(--line-2);border-radius:16px;background:var(--surface);margin-bottom:14px}
+.db-per.open{display:grid}
+.db-pre{display:flex;flex-wrap:wrap;gap:8px}
+.db-pre button{min-height:42px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface-2);font-size:14.5px;font-weight:600;color:var(--text-2)}
+.db-pre button[aria-pressed="true"]{border-color:#fff;color:#fff}
+.db-dates{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.db-dates label{display:block;font-size:13px;color:var(--muted)}
+.db-dates .inp{margin-top:6px;min-width:0;width:100%}
+.db-dates .btn{grid-column:1/-1;min-height:50px}
+.db-per .banner{margin:0}
+@media (min-width:900px){.db-per.open{grid-template-columns:minmax(0,1fr) 560px;align-items:end;gap:24px}.db-dates{grid-template-columns:1fr 1fr 150px;align-items:end}.db-dates .btn{grid-column:auto}.db-per .banner{grid-column:1/-1}}
+.db-pre button:focus-visible,button.db-month:focus-visible{outline:2px solid #fff;outline-offset:1px}
 .db-who{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:2px 18px}
 .db-who::-webkit-scrollbar{display:none}
 .db-who button{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 15px;border:1px solid var(--line);background:var(--surface);border-radius:999px;font-size:15px;font-weight:600;color:var(--text-2)}
@@ -491,6 +508,7 @@ select.inp.sm-month{min-height:50px;padding:0 34px 0 14px;font:600 17px/1 var(--
 .db-sales .c-sum,.db-sales .c-st{text-align:right!important;white-space:nowrap!important}
 .db-sales .c-cl{order:1;font-weight:600}.db-sales .c-sum{order:2}.db-sales .c-sv{order:3;color:var(--text-2);font-size:13.5px}.db-sales .c-st{order:4;font-size:13px}.db-sales .c-at{order:5;color:var(--muted);font-size:13px;grid-column:1/-1}.db-sales .c-mg,.db-sales .c-pay{display:none}}
 @media (min-width:900px){
+.db-grid.noch .g-team{grid-column:1/-1}
 .in-dash .app{padding-left:32px;padding-right:32px}
 .db-top{grid-template-columns:320px minmax(0,1fr) auto;align-items:center;gap:16px}
 .db-nav{height:46px}.db-nav .sm-arrow{height:46px}
@@ -869,12 +887,21 @@ select.inp.sm-month{min-height:50px;padding:0 34px 0 14px;font:600 17px/1 var(--
     <p class="sec-sub">По продажам, внесённым через «Отчёт ОП»</p>
     <div class="db-top">
       <div class="db-nav">
-        <button class="sm-arrow" id="db-prev" type="button" aria-label="Предыдущий месяц"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg></button>
-        <div class="db-month" id="db-month" aria-live="polite"></div>
-        <button class="sm-arrow" id="db-next" type="button" aria-label="Следующий месяц"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></button>
+        <button class="sm-arrow" id="db-prev" type="button" aria-label="Раньше"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg></button>
+        <button class="db-month" id="db-month" type="button" aria-expanded="false" aria-controls="db-per"></button>
+        <button class="sm-arrow" id="db-next" type="button" aria-label="Позже"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></button>
       </div>
       <div class="db-who" id="db-who" role="group" aria-label="Чьи продажи"></div>
       <div class="db-act"><span id="db-stamp"></span><button class="refresh" id="db-xlsx" type="button">Excel</button><button class="refresh" id="db-refresh" type="button">Обновить</button></div>
+    </div>
+    <div class="db-per" id="db-per">
+      <div class="db-pre" id="db-pre" role="group" aria-label="Готовые периоды"></div>
+      <div class="db-dates">
+        <label>С какого дня<input class="inp" id="db-from" type="date"></label>
+        <label>По какой день<input class="inp" id="db-to" type="date"></label>
+        <button class="btn" id="db-apply" type="button">Показать</button>
+      </div>
+      <div class="banner" id="db-perr" role="alert"></div>
     </div>
     <div id="db-body"></div>
   </section>
@@ -2689,7 +2716,7 @@ function demoApi(action, payload) {
     case 'op.submit':
       DEMO_DB.op.unshift({ key: String(Date.now()), createdAt: new Date().toISOString(), title: payload.lastName + ' ' + payload.firstName, subtitle: payload.service, amount: Number(payload.amount.replace(/\s/g, '').replace(',', '.')), note: payload.payments, status: 'Не проведено в ПО', tone: 'wait' });
       return reply({ status: 'ok', receiptUrl: payload.receiptBase64 ? 'https://drive.google.com/' : '', warning: '' }, 1100);
-    case 'op.dashboard': return reply(demoDash(payload.month || smToday().slice(0, 7)), 700);
+    case 'op.dashboard': return reply(payload.from ? demoPeriod(payload.from, payload.to) : demoDash(payload.month || smToday().slice(0, 7)), 700);
     case 'summary':
       return reply(payload.day ? demoDay(payload.day) : demoSummary(payload.month || smMonths()[0]), 800);
     case 'trenery.submit':
@@ -2789,6 +2816,18 @@ function demoSummary(month) {
 }
 
 // Демо дашборда: выдуманные продажи, одинаковые при каждом открытии.
+function demoPeriod(from, to) {
+  const a = dayNo(from), days = dayNo(to) - a + 1, base = demoDash(to.slice(0, 7)), rows = [], prev = {}, plan = Object.assign({}, base.plan, { each: {} }), keys = ['total', 'member', 'personal', 'massage', 'locker'];
+  keys.forEach(k => { plan[k] = 0; });
+  for (let m = dayAt(a - days).slice(0, 7); m <= to.slice(0, 7); m = dayAt(dayNo(monthEnd(m)) + 1).slice(0, 7)) demoDash(m).rows.forEach(x => {
+    const n = dayNo(m + '-01') + x[0] - 1 - a;
+    if (n >= 0 && n < days) rows.push([n + 1].concat(x.slice(1)));
+    else if (n < 0 && n >= -days) { const i = n + days + 1, k = i + '|' + x[2], g = prev[k] || (prev[k] = [i, x[2], 0, 0]); g[2] += x[5]; g[3]++; }
+  });
+  for (let n = a; n < a + days; n++) keys.forEach(k => { plan[k] += base.plan[k] / +monthEnd(dayAt(n).slice(0, 7)).slice(8); });
+  plan.managers.forEach(n => { plan.each[n] = plan.total / plan.managers.length; });
+  return Object.assign(base, { month: '', from, to, days, rows, prev: Object.values(prev), plan });
+}
 function demoDash(month) {
   const today = smToday(), current = month === today.slice(0, 7), days = new Date(Date.UTC(+month.slice(0, 4), +month.slice(5), 0)).getUTCDate();
   const upto = current ? +today.slice(8) : days;
@@ -2802,7 +2841,7 @@ function demoDash(month) {
   const rows = [], prev = {};
   for (let d = 1; d <= upto; d++) for (let i = 0, n = 3 + Math.floor(rnd() * 8); i < n; i++) { const r = one(d, i); rows.push(r.concat([cat[r[3]][1], d < upto - 2 || rnd() > .6 ? 1 : 0, names[Math.floor(rnd() * 7)]])); }
   for (let d = 1; d <= 30; d++) for (let i = 0, n = 2 + Math.floor(rnd() * 8); i < n; i++) { const r = one(d, i), k = d + '|' + r[2], g = prev[k] || (prev[k] = [d, r[2], 0, 0]); g[2] += cat[r[3]][1]; g[3]++; }
-  return { month, today, first: smMonths()[5], generatedAt: new Date().toISOString(), managers, services: cat.map(c => c[0]), payments, rows, prev: Object.values(prev), me: 0, lead: true,
+  return { month, from: month + '-01', to: month + '-' + days, days, today, first: smMonths()[5], generatedAt: new Date().toISOString(), managers, services: cat.map(c => c[0]), payments, rows, prev: Object.values(prev), me: 0, lead: true,
     plan: { total: 720000000, member: 610000000, personal: 90000000, massage: 12000000, locker: 8000000, managers: ['Руслан', 'Сибель', 'Рустам'] } };
 }
 
@@ -2810,8 +2849,8 @@ function demoDash(month) {
 // ДАШБОРД ПРОДАЖ (v9)
 // ---------------------------------------------------------------------
 // Сервер отдаёт строки месяца, отбор по менеджеру и дню — мгновенно на странице.
-// Строка: [день, время, менеджер, услуга, оплата, сумма, проведено, клиент].
-const DB = { ready: false, data: {}, month: '', who: -1, day: 0, mode: 'day', shown: 10, req: 0 };
+// Период — месяц целиком или любые даты «с — по». Строка: [номер дня в периоде, время, менеджер, услуга, оплата, сумма, проведено, клиент].
+const DB = { ready: false, data: {}, from: '', to: '', first: '', who: -1, day: 0, mode: 'day', shown: 10, req: 0 };
 const DB_COLORS = { 'Руслан': '#e5383b', 'Сибель': '#3987e5', 'Камила': '#c98500', 'Рустам': '#199e70' }; // цвет закреплён за человеком
 const dbColor = name => DB_COLORS[name] || '#8b919d';
 const DB_CATS = [['member', 'Абонементы', /^(мужской|женский|детский)/i], ['personal', 'Индивидуальные', /^индивидуальн/i], ['once', 'Разовые посещения', /^разов/i], ['massage', 'Массаж', /^массаж/i], ['locker', 'Шкафчики', /шкафчик/i], ['other', 'Прочее', /./]];
@@ -2820,17 +2859,34 @@ const dec = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 1 });
 const short = v => Math.abs(v) >= 1e9 ? dec.format(v / 1e9) + ' млрд' : Math.abs(v) >= 1e6 ? dec.format(v / 1e6) + ' млн' : Math.abs(v) >= 1e3 ? dec.format(v / 1e3) + ' тыс.' : num(v);
 const dpct = (a, b) => b ? (a / b * 100 > 0 && a / b * 100 < 1 ? '<1' : Math.round(a / b * 100)) + '%' : '—';
 const sales = n => n + ' ' + plural(n, ['продажа', 'продажи', 'продаж']);
+const dayNo = v => Math.round(Date.parse(v + 'T00:00:00Z') / 864e5), dayAt = n => new Date(n * 864e5).toISOString().slice(0, 10);
+const monthEnd = m => dayAt(dayNo(dayAt(dayNo(m + '-01') + 31).slice(0, 7) + '-01') - 1);
+const isMonth = (a, b) => a.slice(8) === '01' && b === monthEnd(a.slice(0, 7));
+const dm = v => v.slice(8) + '.' + v.slice(5, 7);
+// «24 декабря», «20–26 декабря», «28 ноября – 4 декабря»
+const spanWord = (a, b) => a === b ? dayWord(a) : a.slice(0, 7) === b.slice(0, 7) ? Number(a.slice(8)) + '–' + dayWord(b) : dayWord(a) + ' – ' + dayWord(b);
+const rangeKey = () => DB.from + '_' + DB.to;
 const sumOf = rows => rows.reduce((a, x) => a + x[5], 0);
 
 function openDash(month) {
   if (!DB.ready) initDash();
   DB.data = {}; DB.day = 0; DB.shown = 10; DB.who = null;
-  DB.month = month || smToday().slice(0, 7);
+  setRange((month || smToday().slice(0, 7)) + '-01', monthEnd(month || smToday().slice(0, 7)));
+  togglePeriod(false);
   loadDash(false);
 }
 function initDash() {
   DB.ready = true;
-  const step = n => { const d = new Date(Date.UTC(+DB.month.slice(0, 4), +DB.month.slice(5) - 1 + n, 15)); DB.month = d.toISOString().slice(0, 7); DB.day = 0; DB.shown = 10; haptic.tap(); loadDash(false); };
+  // Стрелки: у месяца — на месяц, у периода — на его длину.
+  const step = n => {
+    haptic.tap();
+    if (isMonth(DB.from, DB.to)) { const m = n < 0 ? dayAt(dayNo(DB.from) - 1).slice(0, 7) : dayAt(dayNo(DB.to) + 1).slice(0, 7); setRange(m + '-01', monthEnd(m)); }
+    else { const len = dayNo(DB.to) - dayNo(DB.from) + 1, end = Math.min(dayNo(DB.to) + n * len, dayNo(smToday())); setRange(dayAt(end - len + 1), dayAt(end)); }
+    loadDash(false);
+  };
+  $('#db-month').addEventListener('click', () => { haptic.tap(); togglePeriod(); });
+  $('#db-pre').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (!b) return; haptic.pick(); const p = periods()[+b.dataset.p]; setRange(p[1], p[2]); togglePeriod(false); loadDash(false); });
+  $('#db-apply').addEventListener('click', applyPeriod);
   $('#db-prev').addEventListener('click', () => step(-1));
   $('#db-next').addEventListener('click', () => step(1));
   $('#db-refresh').addEventListener('click', () => { haptic.tap(); loadDash(true); });
@@ -2840,22 +2896,51 @@ function initDash() {
   $('#db-body').addEventListener('pointerleave', hideTip);
   $('#db-body').addEventListener('focusin', dashHover);
 }
+function setRange(a, b) { DB.from = a; DB.to = b; DB.day = 0; DB.shown = 10; }
+function periods() {
+  const t = smToday(), n = dayNo(t), m = t.slice(0, 7), last = dayAt(dayNo(m + '-01') - 1).slice(0, 7);
+  return [['Сегодня', t, t], ['Вчера', dayAt(n - 1), dayAt(n - 1)], ['7 дней', dayAt(n - 6), t], ['30 дней', dayAt(n - 29), t], ['Этот месяц', m + '-01', monthEnd(m)], ['Прошлый месяц', last + '-01', monthEnd(last)]];
+}
+function togglePeriod(open) {
+  const box = $('#db-per');
+  if (open === undefined) open = !box.classList.contains('open');
+  box.classList.toggle('open', open);
+  $('#db-month').setAttribute('aria-expanded', open);
+  $('#db-perr').classList.remove('show');
+  if (!open) return;
+  const t = smToday(), from = $('#db-from'), to = $('#db-to');
+  from.min = to.min = DB.first ? DB.first + '-01' : ''; from.max = to.max = t;
+  from.value = DB.from; to.value = DB.to > t ? t : DB.to;
+  $('#db-pre').innerHTML = periods().map((p, i) => '<button type="button" data-p="' + i + '" aria-pressed="' + (p[1] === DB.from && p[2] === DB.to) + '">' + p[0] + '</button>').join('');
+}
+function applyPeriod() {
+  let a = $('#db-from').value, b = $('#db-to').value;
+  const err = !a || !b ? 'Выберите обе даты.' : b > smToday() || a > smToday() ? 'Эти дни ещё не наступили.' : Math.abs(dayNo(b) - dayNo(a)) > 365 ? 'Период — не больше года.' : '';
+  $('#db-perr').textContent = err; $('#db-perr').classList.toggle('show', Boolean(err));
+  if (err) return haptic.err();
+  if (a > b) [a, b] = [b, a];
+  haptic.tap(); setRange(a, b); togglePeriod(false); loadDash(false);
+}
 async function loadDash(refresh) {
-  const month = DB.month, id = ++DB.req, have = DB.data[month], btn = $('#db-refresh');
-  $('#db-month').textContent = monthLabel(month);
-  $('#db-next').disabled = month >= smToday().slice(0, 7);
-  if (have) $('#db-prev').disabled = month <= have.first;
+  const key = rangeKey(), whole = isMonth(DB.from, DB.to), today = smToday(), id = ++DB.req, have = DB.data[key], btn = $('#db-refresh');
+  const other = DB.from.slice(0, 4) !== today.slice(0, 4) || DB.to.slice(0, 4) !== today.slice(0, 4), yy = v => other ? dm(v) + '.' + v.slice(2, 4) : dm(v);
+  $('#db-month').innerHTML = '<span>' + (whole ? monthLabel(DB.from.slice(0, 7)) : DB.from === DB.to ? dayWord(DB.from) : yy(DB.from) + ' – ' + yy(DB.to)) + '</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+  $('#db-month').classList.toggle('long', !whole);
+  $('#db-next').disabled = DB.to >= today;
+  const edge = () => { $('#db-prev').disabled = Boolean(DB.first) && DB.from <= DB.first + '-01'; };
+  edge();
   if (have && !refresh) { btn.disabled = false; btn.textContent = 'Обновить'; return renderDash(); }
   if (!have) { $('#db-stamp').textContent = ''; $('#db-body').innerHTML = '<div class="db-grid"><div class="skel g-hero" style="height:260px"></div><div class="skel g-kpis" style="height:260px"></div><div class="skel g-chart" style="height:300px"></div><div class="skel g-team" style="height:300px"></div></div>'; }
   btn.disabled = true; btn.innerHTML = '<span class="spin" style="width:14px;height:14px;border-width:2px"></span>Загрузка';
   const done = () => { btn.disabled = false; btn.textContent = 'Обновить'; };
   try {
-    const data = await api('op.dashboard', { month, refresh: Boolean(refresh) }, 60000);
+    const data = await api('op.dashboard', Object.assign(whole ? { month: DB.from.slice(0, 7) } : { from: DB.from, to: DB.to }, { refresh: Boolean(refresh) }), 60000);
     if (id !== DB.req) return;
-    DB.data[month] = data;
+    DB.data[key] = data;
+    if (!DB.first || data.first < DB.first) DB.first = data.first;
     if (DB.who === null) DB.who = !data.lead && data.me >= 0 ? data.managers[data.me] : '';
     done();
-    $('#db-prev').disabled = month <= data.first;
+    edge();
     if (refresh) toast('Дашборд обновлён');
     renderDash();
   } catch (e) {
@@ -2875,7 +2960,7 @@ async function exportDash() {
   if (DEMO) return toast('В портале бот пришлёт файл Excel вам в чат. В демо отправки нет.');
   b.disabled = true; b.textContent = 'Готовлю…';
   try {
-    const res = await api('op.export', { month: DB.month, who: DB.who || '' }, 60000);
+    const res = await api('op.export', Object.assign(isMonth(DB.from, DB.to) ? { month: DB.from.slice(0, 7) } : { from: DB.from, to: DB.to }, { who: DB.who || '' }), 60000);
     haptic.ok(); toast('Файл Excel отправлен вам в чат с ботом: ' + sales(res.count));
   } catch (e) { haptic.err(); toast(e.message); }
   b.disabled = false; b.textContent = 'Excel';
@@ -2893,21 +2978,23 @@ function onDashClick(e) {
 }
 
 function dashCalc(d) {
-  const [y, m] = d.month.split('-').map(Number), days = new Date(Date.UTC(y, m, 0)).getUTCDate();
-  const live = d.month === d.today.slice(0, 7), passed = live ? +d.today.slice(8) : days;
+  const days = d.days, whole = Boolean(d.month), live = whole && d.month === d.today.slice(0, 7), passed = live ? +d.today.slice(8) : days;
+  // Длинный период рисуем столбиками по 7 или 30 дней; DB.day — номер столбика.
+  const stepDays = days <= 45 ? 1 : days <= 190 ? 7 : 30, bucket = i => Math.floor((i - 1) / stepDays) + 1, date = i => dayAt(dayNo(d.from) + i - 1);
+  const label = b => spanWord(date((b - 1) * stepDays + 1), date(Math.min(days, b * stepDays))), at = x => !DB.day || bucket(x[0]) === DB.day;
   const who = DB.who ? d.managers.indexOf(DB.who) : -1, absent = DB.who && who < 0;
   const mine = d.rows.filter(x => !DB.who || x[2] === who), prev = d.prev.filter(x => !DB.who || x[1] === who);
   // План человека — равная доля общего, как в «Дашборд UFC GYM». Кого нет в плане — без плана.
   const p = d.plan, members = p ? p.managers.length : 0;
-  const part = !p ? 0 : !DB.who ? 1 : p.managers.includes(DB.who) ? 1 / members : 0;
+  const part = !p ? 0 : !DB.who ? 1 : p.each && p.total ? (p.each[DB.who] || 0) / p.total : p.managers.includes(DB.who) ? 1 / members : 0;
   const total = sumOf(mine), plan = p ? p.total * part : 0;
-  return { d, days, live, passed, who, absent, mine, prev, p, part, total, plan, forecast: live ? total / passed * days : total, view: DB.day ? mine.filter(x => x[0] === DB.day) : mine };
+  return { d, days, whole, live, passed, stepDays, bucket, date, label, at, buckets: bucket(days), who, absent, mine, prev, p, part, total, plan, forecast: live ? total / passed * days : total, view: mine.filter(at) };
 }
 
 function renderDash() {
-  const d = DB.data[DB.month];
+  const d = DB.data[rangeKey()];
   if (!d) return;
-  const c = dashCalc(d), dayText = DB.day ? dayWord(d.month + '-' + String(DB.day).padStart(2, '0')) : '';
+  const c = dashCalc(d), dayText = DB.day ? c.label(DB.day) : '';
   $('#db-stamp').textContent = 'Данные на ' + new Date(d.generatedAt).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Tashkent' });
   const names = d.managers.filter((n, i) => d.rows.some(x => x[2] === i) || (d.plan && d.plan.managers.includes(n)) || i === d.me || n === DB.who);
   if (DB.who && !names.includes(DB.who)) names.push(DB.who);
@@ -2915,8 +3002,8 @@ function renderDash() {
   $('#db-who').innerHTML = '<button type="button" data-who="" aria-pressed="' + !DB.who + '">Вся команда</button>' +
     names.map(n => '<button type="button" data-who="' + esc(n) + '" aria-pressed="' + (DB.who === n) + '"><i class="sw" style="--c:' + dbColor(n) + '"></i>' + (n === d.managers[d.me] ? 'Мои продажи' : esc(n)) + '</button>').join('');
   const y = window.scrollY;
-  $('#db-body').innerHTML = '<div class="db-grid">' + dashNorm(c) + dashHero(c) + dashKpis(c) + dashChart(c) + dashTeam(c) +
-    (DB.day ? '<div class="db-chip g-chip"><span>Ниже показано за <b>' + dayText + '</b>: ' + sales(c.view.length) + ' на ' + short(sumOf(c.view)) + '</span><button type="button" data-clear="1">Весь месяц</button></div>' : '') +
+  $('#db-body').innerHTML = '<div class="db-grid' + (c.days < 2 ? ' noch' : '') + '">' + dashNorm(c) + dashHero(c) + dashKpis(c) + dashChart(c) + dashTeam(c) +
+    (DB.day ? '<div class="db-chip g-chip"><span>Ниже показано за <b>' + dayText + '</b>: ' + sales(c.view.length) + ' на ' + short(sumOf(c.view)) + '</span><button type="button" data-clear="1">' + (c.whole ? 'Весь месяц' : 'Весь период') + '</button></div>' : '') +
     (c.view.length ? dashCats(c) + dashBars('g-serv', 'Услуги', c.view, 3, d.services, 8) + dashBars('g-pay', 'Виды оплаты', c.view, 4, d.payments, 8) + (DB.who ? '' : dashLeaders(c)) + dashSales(c)
       : '<div class="g-sales">' + smEmpty('Продаж нет', DB.who ? 'У менеджера ' + DB.who + ' нет внесённых продаж за этот период.' : 'За этот период в «Отчёт ОП» ничего не внесли.') + '</div>') +
     '</div><p class="db-note" style="margin-top:14px">Дашборд считает только то, что внесли через «Отчёт ОП». Звонков, лидов, встреч и деления на новых и продления в форме нет, поэтому их нет и здесь.</p>';
@@ -2945,40 +3032,41 @@ function dashNorm(c) {
 }
 
 function dashHero(c) {
-  const lab = (DB.who ? (c.who >= 0 && c.who === c.d.me ? 'Мои продажи' : DB.who) : 'Вся команда') + ', ' + (c.live ? 'с начала месяца' : 'за месяц');
+  const lab = (DB.who ? (c.who >= 0 && c.who === c.d.me ? 'Мои продажи' : DB.who) : 'Вся команда') + ', ' + (c.live ? 'с начала месяца' : c.whole ? 'за месяц' : 'за ' + spanWord(c.d.from, c.d.to));
   const exact = num(c.total) + '<small>сум</small>';
   const fact = (l, v, s) => '<div><span>' + l + '</span><b>' + v + '</b>' + (s ? '<small>' + s + '</small>' : '') + '</div>';
   const pace = c.total / c.passed;
   if (!c.plan) return '<section class="db-p db-hero g-hero"><div class="lab">' + esc(lab) + '</div><div class="big">' + exact + '</div><div class="db-facts">' +
-    (c.live ? fact('Прогноз на месяц', short(c.forecast), 'если темп сохранится') : fact('Дней в месяце', c.days)) + fact('В среднем за день', short(pace)) + '</div><p class="db-note" style="margin-top:16px">' +
-    (c.p ? 'В плане на этот месяц нет менеджера ' + esc(DB.who) + ', поэтому выполнение не считается.' : 'Плана на этот месяц нет. Добавьте строку на лист «План ОП» таблицы «Отчет ОП».') + '</p></section>';
+    (c.live ? fact('Прогноз на месяц', short(c.forecast), 'если темп сохранится') : fact(c.whole ? 'Дней в месяце' : 'Дней в периоде', c.days)) + fact('В среднем за день', short(pace)) + '</div><p class="db-note" style="margin-top:16px">' +
+    (c.p ? 'В плане на ' + (c.whole ? 'этот месяц' : 'эти дни') + ' нет менеджера ' + esc(DB.who) + ', поэтому выполнение не считается.' : (c.whole ? 'Плана на этот месяц нет.' : 'План есть не на все месяцы этого периода.') + ' Добавьте строку на лист «План ОП» таблицы «Отчет ОП».') + '</p></section>';
   const left = Math.max(0, c.plan - c.total), restDays = c.days - c.passed, due = c.plan * c.passed / c.days, scale = Math.max(c.plan, c.forecast, c.total);
   const w = v => (v / scale * 100).toFixed(2) + '%';
   return '<section class="db-p db-hero g-hero"><div class="lab">' + esc(lab) + '</div><div class="big">' + exact + '<em>' + dpct(c.total, c.plan) + ' плана</em></div>' +
     '<div class="db-bar" role="img" aria-label="Внесено ' + short(c.total) + ' из плана ' + short(c.plan) + '">' + (c.live ? '<i class="fc" style="width:' + w(c.forecast) + '"></i>' : '') + '<i class="ft" style="width:' + w(c.total) + '"></i><i class="mk" style="left:calc(' + w(c.live ? due : c.plan) + ' - 1px)"></i></div>' +
     '<div class="db-key"><span><u class="k1"></u>Факт</span>' + (c.live ? '<span><u class="k2"></u>Прогноз</span><span><u class="k3"></u>По плану на сегодня ' + short(due) + '</span>' : '<span><u class="k3"></u>План</span>') + '</div>' +
-    '<div class="db-facts">' + fact('План', short(c.plan), DB.who ? 'равная доля от ' + short(c.p.total) : '') +
+    '<div class="db-facts">' + fact(c.whole ? 'План' : 'План на эти дни', short(c.plan), !c.whole ? 'часть плана месяца' : DB.who ? 'равная доля от ' + short(c.p.total) : '') +
     (c.live ? fact('Прогноз', short(c.forecast), '<span class="' + (c.forecast >= c.plan ? 'up' : 'down') + '" style="display:inline;color:inherit">' + dpct(c.forecast, c.plan) + ' плана</span>') +
       fact('До плана', left ? short(left) : 'Выполнен', left ? restDays ? 'после сегодня ещё ' + restDays + ' ' + plural(restDays, ['день', 'дня', 'дней']) : 'сегодня последний день' : '') + fact('В среднем за день', short(pace), 'по плану ' + short(c.plan / c.days))
-      : fact(c.total >= c.plan ? 'Сверх плана' : 'Не хватило', short(Math.abs(c.plan - c.total))) + fact('В среднем за день', short(pace)) + fact('Продаж', num(c.mine.length))) + '</div></section>';
+      : fact(c.total >= c.plan ? 'Сверх плана' : c.d.to >= c.d.today ? 'До плана' : 'Не хватило', short(Math.abs(c.plan - c.total))) + (c.days > 1 ? fact('В среднем за день', short(pace)) : '') + fact('Продаж', num(c.mine.length))) + '</div></section>';
 }
 
 function dashKpis(c) {
-  const v = c.view, sum = sumOf(v), until = c.live ? c.passed : 31;
-  const same = c.prev.filter(x => DB.day ? x[0] === DB.day : x[0] <= until), ps = same.reduce((a, x) => a + x[2], 0), pn = same.reduce((a, x) => a + x[3], 0);
+  const v = c.view, sum = sumOf(v), until = c.live ? c.passed : Infinity;
+  const was = c.whole ? 'прошлому месяцу' : c.days === 1 ? 'дню раньше' : 'прошлым ' + c.days + ' дням', same = c.prev.filter(x => DB.day ? c.at(x) : x[0] <= until), ps = same.reduce((a, x) => a + x[2], 0), pn = same.reduce((a, x) => a + x[3], 0);
   const open = v.filter(x => !x[6]), avg = v.length ? sum / v.length : 0;
-  const diff = (a, b) => !b ? 'в прошлом месяце не было' : '<i class="' + (a >= b ? 'up' : 'down') + '" style="font-style:normal">' + (a >= b ? '+' : '−') + Math.abs(Math.round((a / b - 1) * 100)) + '%</i> к прошлому месяцу';
+  const part = DB.day && !c.whole; // часть периода: сравнивать не с чем, показываем её долю
+  const diff = (a, b) => part ? '' : !b ? (c.whole ? 'в прошлом месяце не было' : 'раньше не было') : '<i class="' + (a >= b ? 'up' : 'down') + '" style="font-style:normal">' + (a >= b ? '+' : '−') + Math.abs(Math.round((a / b - 1) * 100)) + '%</i> к ' + was;
   const tile = (l, b, e) => '<div class="db-p"><span>' + l + '</span><b>' + b + '</b><em>' + e + '</em></div>';
-  return '<div class="db-kpis g-kpis">' + tile(DB.day ? 'Сумма за день' : 'Прошлый месяц' + (c.live ? ' к этому дню' : ''), DB.day ? short(sum) : short(ps), DB.day ? diff(sum, ps) : ps ? 'сейчас <i class="' + (sum >= ps ? 'up' : 'down') + '" style="font-style:normal">' + (sum >= ps ? 'больше' : 'меньше') + ' на ' + short(Math.abs(sum - ps)) + '</i>' : 'нет данных') +
+  return '<div class="db-kpis g-kpis">' + tile(DB.day ? c.stepDays === 1 ? 'Сумма за день' : 'Сумма за эти дни' : c.whole ? 'Прошлый месяц' + (c.live ? ' к этому дню' : '') : c.days === 1 ? 'Днём раньше' : 'Прошлые ' + c.days + ' ' + plural(c.days, ['день', 'дня', 'дней']), DB.day ? short(sum) : short(ps), part ? dpct(sum, c.total) + ' суммы периода' : DB.day ? diff(sum, ps) : ps ? 'сейчас <i class="' + (sum >= ps ? 'up' : 'down') + '" style="font-style:normal">' + (sum >= ps ? 'больше' : 'меньше') + ' на ' + short(Math.abs(sum - ps)) + '</i>' : 'нет данных') +
     tile('Продаж', num(v.length), diff(v.length, pn)) + tile('Средний чек', short(avg), diff(avg, pn ? ps / pn : 0)) +
     tile('Не проведено в ПО', num(open.length), open.length ? 'на ' + short(sumOf(open)) : 'всё проведено') + '</div>';
 }
 
 function dashTeam(c) {
-  const src = DB.day ? c.d.rows.filter(x => x[0] === DB.day) : c.d.rows, all = sumOf(src), each = c.p && !DB.day ? c.p.total / c.p.managers.length : 0;
-  const list = c.d.managers.map((name, i) => { const r = src.filter(x => x[2] === i); return { name, n: r.length, sum: sumOf(r), plan: each && c.p.managers.includes(name) ? each : 0 }; })
+  const src = c.d.rows.filter(c.at), all = sumOf(src), planOf = n => !c.p || DB.day ? 0 : c.p.each ? c.p.each[n] || 0 : c.p.managers.includes(n) ? c.p.total / c.p.managers.length : 0;
+  const list = c.d.managers.map((name, i) => { const r = src.filter(x => x[2] === i); return { name, n: r.length, sum: sumOf(r), plan: planOf(name) }; })
     .filter(g => g.n || g.plan).sort((a, b) => b.sum - a.sum);
-  return '<section class="db-p g-team"><h3>Доли менеджеров<small>' + (DB.day ? 'за ' + dayWord(c.d.month + '-' + String(DB.day).padStart(2, '0')) : 'за месяц') + '</small></h3>' +
+  return '<section class="db-p g-team"><h3>Доли менеджеров<small>' + 'за ' + (DB.day ? c.label(DB.day) : c.whole ? 'месяц' : spanWord(c.d.from, c.d.to)) + '</small></h3>' +
     (all ? '<div class="db-share" aria-hidden="true">' + list.filter(g => g.sum).map(g => '<i style="--c:' + dbColor(g.name) + ';flex:' + (g.sum / all).toFixed(4) + ' 1 0"></i>').join('') + '</div>' : '') +
     list.map(g => '<button class="db-m" type="button" data-who="' + esc(g.name) + '" aria-pressed="' + (DB.who === g.name) + '"><div class="l1"><i class="sw" style="--c:' + dbColor(g.name) + '"></i><span>' + esc(g.name) + '</span><b>' + dpct(g.sum, all) + '</b></div>' +
       '<div class="l2"><span>' + short(g.sum) + ', ' + sales(g.n) + '</span>' + (g.plan ? '<span>' + dpct(g.sum, g.plan) + ' плана</span>' : '') + '</div>' + (g.plan ? '<div class="db-meter" style="--c:' + dbColor(g.name) + '"><i style="width:' + Math.min(100, g.sum / g.plan * 100) + '%"></i></div>' : '') + '</button>').join('') + '</section>';
@@ -2997,9 +3085,14 @@ function dashSeries(c) {
   return { day, fact: day.map((v, i) => i <= c.passed ? (a += v) : null), last: before.map(v => (b += v)) };
 }
 function dashChart(c) {
-  const s = dashSeries(c), cum = DB.mode === 'sum', max = niceMax(cum ? Math.max(c.plan, s.fact[c.passed], s.last[c.days]) : Math.max(...s.day));
+  if (c.days < 2) return '';
+  const s = dashSeries(c), cum = DB.mode === 'sum', cols = Array(c.buckets + 1).fill(0);
+  s.day.forEach((v, i) => { if (i) cols[c.bucket(i)] += v; });
+  const max = niceMax(cum ? Math.max(c.plan, s.fact[c.passed], s.last[c.days]) : Math.max(...cols));
   const grid = [0, .25, .5, .75, 1].map(k => '<div class="gl" style="bottom:' + k * 100 + '%"><s>' + (k === 1 ? dec.format(max / 1e6) + ' млн' : dec.format(max * k / 1e6)) + '</s></div>').join('');
-  const tick = i => i === 1 || (i % 5 === 0 && i !== c.days - 1) ? i : '';
+  // Подписи: у месяца — числа, у периода — даты через равные промежутки.
+  const total = cum ? c.days : c.buckets, gap = Math.max(1, Math.ceil(total / 6));
+  const tick = i => c.whole ? i === 1 || (i % 5 === 0 && i !== c.days - 1) ? i : '' : (i - 1) % gap === 0 ? dm(c.date(cum ? i : (i - 1) * c.stepDays + 1)) : '';
   let plot, legend = '';
   if (cum) {
     const X = i => (i - 1) / (c.days - 1) * 100, Y = v => 100 - v / max * 100;
@@ -3007,42 +3100,42 @@ function dashChart(c) {
     const col = DB.who ? dbColor(DB.who) : '#fff';
     plot = '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">' + (c.plan ? line(s.day.map((_, i) => c.plan * i / c.days), '#8b919d', ' stroke-dasharray="5 5"') : '') + line(s.last, '#646b78') + line(s.fact, col).replace('stroke-width="2"', 'stroke-width="3"') + '</svg><div class="db-cross"></div>' +
       Array.from({ length: c.days }, (_, k) => tick(k + 1) ? '<span class="db-x" style="left:' + X(k + 1) + '%">' + tick(k + 1) + '</span>' : '').join('');
-    legend = '<div class="db-leg"><span style="--c:' + col + '"><i class="ln"></i>Этот месяц</span><span style="--c:#646b78"><i class="ln"></i>Прошлый</span>' + (c.plan ? '<span style="--c:#8b919d"><i class="ln d"></i>Темп плана</span>' : '') + '</div>';
+    legend = '<div class="db-leg"><span style="--c:' + col + '"><i class="ln"></i>' + (c.whole ? 'Этот месяц' : 'Этот период') + '</span><span style="--c:#646b78"><i class="ln"></i>Прошлый</span>' + (c.plan ? '<span style="--c:#8b919d"><i class="ln d"></i>Темп плана</span>' : '') + '</div>';
   } else {
-    plot = '<div class="db-cols">' + Array.from({ length: c.days }, (_, k) => {
-      const i = k + 1, by = {}; c.mine.forEach(x => { if (x[0] === i) by[x[2]] = (by[x[2]] || 0) + x[5]; });
-      const label = dayWord(c.d.month + '-' + String(i).padStart(2, '0')) + ': ' + short(s.day[i]);
-      return '<button class="db-c' + (DB.day && DB.day !== i ? ' off' : '') + '" type="button" data-day="' + i + '" aria-pressed="' + (DB.day === i) + '" aria-label="' + label + '"' + (s.day[i] ? '' : ' disabled') + '>' +
+    plot = '<div class="db-cols">' + Array.from({ length: c.buckets }, (_, k) => {
+      const i = k + 1, by = {}; c.mine.forEach(x => { if (c.bucket(x[0]) === i) by[x[2]] = (by[x[2]] || 0) + x[5]; });
+      const label = c.label(i) + ': ' + short(cols[i]);
+      return '<button class="db-c' + (DB.day && DB.day !== i ? ' off' : '') + '" type="button" data-day="' + i + '" aria-pressed="' + (DB.day === i) + '" aria-label="' + label + '"' + (cols[i] ? '' : ' disabled') + '>' +
         c.d.managers.map((n, m) => by[m] ? '<i style="--c:' + dbColor(n) + ';height:' + (by[m] / max * 100).toFixed(2) + '%"></i>' : '').join('') + '<s>' + tick(i) + '</s></button>';
     }).join('') + '</div>';
     if (!DB.who) legend = '<div class="db-leg">' + c.d.managers.filter((n, m) => c.mine.some(x => x[2] === m)).map(n => '<span style="--c:' + dbColor(n) + '"><i class="sw"></i>' + esc(n) + '</span>').join('') + '</div>';
   }
-  return '<section class="db-p g-chart"><h3>Динамика<small>' + (cum ? 'сумма с начала месяца' : 'нажмите на день') + '</small></h3><div class="db-seg" role="group" aria-label="Вид графика"><button type="button" data-mode="day" aria-pressed="' + !cum + '">По дням</button><button type="button" data-mode="sum" aria-pressed="' + cum + '">Нарастающим</button></div>' +
+  return '<section class="db-p g-chart"><h3>Динамика<small>' + (cum ? c.whole ? 'сумма с начала месяца' : 'сумма с начала периода' : c.stepDays === 1 ? 'нажмите на день' : 'столбик — ' + c.stepDays + ' дней') + '</small></h3><div class="db-seg" role="group" aria-label="Вид графика"><button type="button" data-mode="day" aria-pressed="' + !cum + '">По дням</button><button type="button" data-mode="sum" aria-pressed="' + cum + '">Нарастающим</button></div>' +
     '<div class="db-plot" id="db-plot">' + grid + plot + '<div class="db-tip" id="db-tip"></div></div>' + legend + '</section>';
 }
 function hideTip() { const t = $('#db-tip'); if (t) { t.style.display = 'none'; const x = $('.db-cross'); if (x) x.style.display = 'none'; } }
 function dashHover(e) {
-  const plot = e.target.closest('#db-plot'), d = DB.data[DB.month];
+  const plot = e.target.closest('#db-plot'), d = DB.data[rangeKey()];
   if (!plot || !d || (e.pointerType === 'touch' && DB.mode === 'day')) return hideTip();
   const c = dashCalc(d), box = plot.getBoundingClientRect(), col = e.target.closest('.db-c');
   let i;
   if (DB.mode === 'day') { if (!col) return hideTip(); i = +col.dataset.day; }
   else { if (e.clientX === undefined) return; i = Math.max(1, Math.min(c.days, Math.round((e.clientX - box.left) / box.width * (c.days - 1)) + 1)); }
   const s = dashSeries(c), row = (color, l, v) => '<p><i class="sw" style="--c:' + color + '"></i>' + esc(l) + '<u>' + short(v) + '</u></p>';
-  let html = '<b>' + dayWord(d.month + '-' + String(i).padStart(2, '0')) + '</b>';
+  let html = '<b>' + (DB.mode === 'day' ? c.label(i) : dayWord(c.date(i))) + '</b>';
   if (DB.mode === 'day') {
-    if (!s.day[i]) return hideTip();
-    const r = c.mine.filter(x => x[0] === i);
+    const r = c.mine.filter(x => c.bucket(x[0]) === i);
+    if (!r.length) return hideTip();
     d.managers.forEach((n, m) => { const v = sumOf(r.filter(x => x[2] === m)); if (v) html += row(dbColor(n), n, v); });
-    html += '<p>' + sales(r.length) + '<u>' + short(s.day[i]) + '</u></p>';
+    html += '<p>' + sales(r.length) + '<u>' + short(sumOf(r)) + '</u></p>';
   } else {
-    if (s.fact[i] !== null) html += row(DB.who ? dbColor(DB.who) : '#fff', 'Этот месяц', s.fact[i]);
+    if (s.fact[i] !== null) html += row(DB.who ? dbColor(DB.who) : '#fff', c.whole ? 'Этот месяц' : 'Этот период', s.fact[i]);
     html += row('#646b78', 'Прошлый', s.last[i]);
     if (c.plan) html += row('#8b919d', 'Темп плана', c.plan * i / c.days);
     const x = $('.db-cross'); x.style.display = 'block'; x.style.left = (i - 1) / (c.days - 1) * 100 + '%';
   }
   const tip = $('#db-tip'); tip.innerHTML = html; tip.style.display = 'block';
-  const at = DB.mode === 'day' ? (i - .5) / c.days * box.width : (i - 1) / (c.days - 1) * box.width;
+  const at = DB.mode === 'day' ? (i - .5) / c.buckets * box.width : (i - 1) / (c.days - 1) * box.width;
   tip.style.top = '4px'; tip.style.left = Math.max(-40, at > box.width / 2 ? at - tip.offsetWidth - 14 : at + 14) + 'px';
 }
 
@@ -3066,7 +3159,7 @@ function dashLeaders(c) {
 function dashSales(c) {
   const d = c.d, list = c.view.slice().sort((a, b) => b[0] - a[0] || (a[1] < b[1] ? 1 : -1)), hidden = !d.lead && list.some(x => x[2] !== d.me);
   return '<section class="db-p g-sales db-sales"><h3>Продажи<small>' + sales(list.length) + '</small></h3><table class="db-t"><thead><tr><th scope="col">Когда</th><th scope="col" style="text-align:left">Клиент</th><th scope="col" style="text-align:left">Услуга</th><th scope="col" style="text-align:left">Оплата</th><th scope="col" style="text-align:left">Менеджер</th><th scope="col">Сумма</th><th scope="col">В ПО</th></tr></thead><tbody>' +
-    list.slice(0, DB.shown).map(x => { const when = String(x[0]).padStart(2, '0') + '.' + d.month.slice(5) + ', ' + x[1], m = d.managers[x[2]];
+    list.slice(0, DB.shown).map(x => { const when = dm(c.date(x[0])) + ', ' + x[1], m = d.managers[x[2]];
       return '<tr><td class="c-at">' + when + '<span class="db-m-only"> · ' + esc(m) + ' · ' + esc(d.payments[x[4]]) + '</span></td><td class="c-cl" style="text-align:left">' + (esc(x[7]) || 'Клиент скрыт') + '</td><td class="c-sv" style="text-align:left">' + esc(d.services[x[3]]) + '</td><td class="c-pay" style="text-align:left">' + esc(d.payments[x[4]]) + '</td><td class="c-mg" style="text-align:left"><i class="sw" style="--c:' + dbColor(m) + ';display:inline-block;margin-right:7px"></i>' + esc(m) + '</td><td class="c-sum"><b>' + num(x[5]) + '</b></td><td class="c-st st ' + (x[6] ? 'ok">Проведено' : 'no">Не проведено') + '</td></tr>'; }).join('') + '</tbody></table>' +
     (list.length > DB.shown ? '<button class="btn ghost db-more" type="button" data-more="1">Показать ещё</button>' : '') + (hidden ? '<p class="db-note">Имена клиентов видны только в ваших продажах.</p>' : '') + '</section>';
 }
