@@ -394,6 +394,21 @@ select.inp.sm-month{min-height:50px;padding:0 34px 0 14px;font:600 17px/1 var(--
 .db-facts b{font:600 21px/1 var(--head)}
 .db-facts small{display:block;font-size:12.5px;color:var(--text-2);margin-top:5px}
 .up,.down{white-space:nowrap}.up::before{content:"▲ ";color:var(--ok);font-size:.75em}.down::before{content:"▼ ";color:var(--bad);font-size:.75em}
+/* Норма на сегодня */
+.g-norm{display:grid;gap:16px}
+.db-norm .lab{display:flex;justify-content:space-between;gap:10px;color:var(--text-2);font-size:14px}
+.db-norm .big{margin:8px 0 12px;font:700 38px/1 var(--head)}
+.db-norm .big small{font:600 21px/1 var(--head);color:var(--text-2);margin-left:8px}
+.db-norm .big.ok{color:var(--ok)}
+.db-norm .db-bar{height:12px}
+.db-norm .db-bar .ft{box-shadow:none}
+.db-norm .why{margin:12px 0 0;font-size:13.5px;line-height:1.45;color:var(--text-2)}
+.db-each{display:grid;gap:12px;border-top:1px solid var(--line);padding-top:14px}
+.db-each div.e{font-size:14px}
+.db-each .e p{display:flex;align-items:center;gap:8px;margin:0}
+.db-each .e p span{flex:1}
+.db-each .e p b{font:600 16px/1 var(--head)}
+.db-each .e p small{color:var(--muted);font-size:13px}
 .db-kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .db-kpis .db-p{padding:14px;border-radius:14px}
 .db-kpis span{display:block;font-size:13px;color:var(--muted);margin-bottom:8px}
@@ -474,6 +489,8 @@ select.inp.sm-month{min-height:50px;padding:0 34px 0 14px;font:600 17px/1 var(--
 .db-act{flex-direction:row}.db-act span:first-child{flex:none}
 .db-grid{grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
 .db-p{padding:20px}
+.g-norm{grid-column:1/-1;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:center}.g-norm.one{grid-template-columns:minmax(0,1fr)}
+.db-each{border-top:0;padding-top:0;border-left:1px solid var(--line);padding-left:32px}.db-norm .big{font-size:46px}
 .g-hero{grid-column:span 8}.g-kpis{grid-column:span 4}.g-chart{grid-column:span 8}.g-team{grid-column:span 4}
 .g-cat,.g-lead{grid-column:span 5}.g-serv{grid-column:span 4;grid-row:span 2}.g-pay{grid-column:span 3;grid-row:span 2}.g-sales,.g-chip{grid-column:1/-1}
 .db-hero .big{font-size:60px}.db-hero .big em{flex-basis:auto;margin-left:auto;font-size:46px;line-height:1}
@@ -847,7 +864,7 @@ select.inp.sm-month{min-height:50px;padding:0 34px 0 14px;font:600 17px/1 var(--
         <button class="sm-arrow" id="db-next" type="button" aria-label="Следующий месяц"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></button>
       </div>
       <div class="db-who" id="db-who" role="group" aria-label="Чьи продажи"></div>
-      <div class="db-act"><span id="db-stamp"></span><button class="refresh hidden" id="db-full" type="button">На весь экран</button><button class="refresh" id="db-refresh" type="button">Обновить</button></div>
+      <div class="db-act"><span id="db-stamp"></span><button class="refresh hidden" id="db-full" type="button">На весь экран</button><button class="refresh" id="db-xlsx" type="button">Excel</button><button class="refresh" id="db-refresh" type="button">Обновить</button></div>
     </div>
     <div id="db-body"></div>
   </section>
@@ -2751,7 +2768,7 @@ function demoDash(month) {
   for (let d = 1; d <= upto; d++) for (let i = 0, n = 3 + Math.floor(rnd() * 8); i < n; i++) { const r = one(d, i); rows.push(r.concat([cat[r[3]][1], d < upto - 2 || rnd() > .6 ? 1 : 0, names[Math.floor(rnd() * 7)]])); }
   for (let d = 1; d <= 30; d++) for (let i = 0, n = 2 + Math.floor(rnd() * 8); i < n; i++) { const r = one(d, i), k = d + '|' + r[2], g = prev[k] || (prev[k] = [d, r[2], 0, 0]); g[2] += cat[r[3]][1]; g[3]++; }
   return { month, today, first: smMonths()[5], generatedAt: new Date().toISOString(), managers, services: cat.map(c => c[0]), payments, rows, prev: Object.values(prev), me: 0, lead: true,
-    plan: { total: 720000000, member: 610000000, personal: 90000000, massage: 12000000, locker: 8000000, managers: ['Руслан', 'Сибель', 'Камила', 'Рустам'] } };
+    plan: { total: 720000000, member: 610000000, personal: 90000000, massage: 12000000, locker: 8000000, managers: ['Руслан', 'Сибель', 'Рустам'] } };
 }
 
 // ---------------------------------------------------------------------
@@ -2782,6 +2799,7 @@ function initDash() {
   $('#db-prev').addEventListener('click', () => step(-1));
   $('#db-next').addEventListener('click', () => step(1));
   $('#db-refresh').addEventListener('click', () => { haptic.tap(); loadDash(true); });
+  $('#db-xlsx').addEventListener('click', exportDash);
   $('#s-dash').addEventListener('click', onDashClick);
   $('#db-body').addEventListener('pointermove', dashHover);
   $('#db-body').addEventListener('pointerleave', hideTip);
@@ -2824,6 +2842,18 @@ async function loadDash(refresh) {
     $('[data-reload]', $('#db-body')).addEventListener('click', () => { haptic.tap(); loadDash(true); });
   }
 }
+// Excel присылает бот: скачать файл изнутри Telegram на iPhone нельзя.
+async function exportDash() {
+  const b = $('#db-xlsx');
+  haptic.tap();
+  if (DEMO) return toast('В портале бот пришлёт файл Excel вам в чат. В демо отправки нет.');
+  b.disabled = true; b.textContent = 'Готовлю…';
+  try {
+    const res = await api('op.export', { month: DB.month, who: DB.who || '' }, 60000);
+    haptic.ok(); toast('Файл Excel отправлен вам в чат с ботом: ' + sales(res.count));
+  } catch (e) { haptic.err(); toast(e.message); }
+  b.disabled = false; b.textContent = 'Excel';
+}
 function onDashClick(e) {
   const b = e.target.closest('[data-who],[data-day],[data-mode],[data-clear],[data-more]');
   if (!b || b.disabled) return;
@@ -2859,12 +2889,33 @@ function renderDash() {
   $('#db-who').innerHTML = '<button type="button" data-who="" aria-pressed="' + !DB.who + '">Вся команда</button>' +
     names.map(n => '<button type="button" data-who="' + esc(n) + '" aria-pressed="' + (DB.who === n) + '"><i class="sw" style="--c:' + dbColor(n) + '"></i>' + (n === d.managers[d.me] ? 'Мои продажи' : esc(n)) + '</button>').join('');
   const y = window.scrollY;
-  $('#db-body').innerHTML = '<div class="db-grid">' + dashHero(c) + dashKpis(c) + dashChart(c) + dashTeam(c) +
+  $('#db-body').innerHTML = '<div class="db-grid">' + dashNorm(c) + dashHero(c) + dashKpis(c) + dashChart(c) + dashTeam(c) +
     (DB.day ? '<div class="db-chip g-chip"><span>Ниже показано за <b>' + dayText + '</b>: ' + sales(c.view.length) + ' на ' + short(sumOf(c.view)) + '</span><button type="button" data-clear="1">Весь месяц</button></div>' : '') +
     (c.view.length ? dashCats(c) + dashBars('g-serv', 'Услуги', c.view, 3, d.services, 8) + dashBars('g-pay', 'Виды оплаты', c.view, 4, d.payments, 8) + (DB.who ? '' : dashLeaders(c)) + dashSales(c)
       : '<div class="g-sales">' + smEmpty('Продаж нет', DB.who ? 'У менеджера ' + DB.who + ' нет внесённых продаж за этот период.' : 'За этот период в «Отчёт ОП» ничего не внесли.') + '</div>') +
     '</div><p class="db-note" style="margin-top:14px">Дашборд считает только то, что внесли через «Отчёт ОП». Звонков, лидов, встреч и деления на новых и продления в форме нет, поэтому их нет и здесь.</p>';
   window.scrollTo(0, y);
+}
+
+// Норма на сегодня: (план − продано до сегодня) ÷ дни до конца месяца, считая сегодня.
+// В течение дня норма не меняется, растёт только «продано».
+function normOf(c, plan, rows) {
+  const today = sumOf(rows.filter(x => x[0] === c.passed)), left = plan - (sumOf(rows) - today);
+  return { today, norm: Math.max(0, left) / (c.days - c.passed + 1), left: Math.max(0, left) };
+}
+function dashNorm(c) {
+  if (!c.live || !c.plan) return '';
+  const n = normOf(c, c.plan, c.mine), rest = c.days - c.passed + 1, more = n.norm - n.today, tomorrow = rest > 1 ? Math.max(0, n.left - n.today) / (rest - 1) : 0;
+  const bar = (v, max, col) => '<div class="db-bar" aria-hidden="true"><i class="ft" style="width:' + (max ? Math.min(100, v / max * 100) : 100).toFixed(1) + '%' + (col ? ';background:' + col : '') + '"></i></div>';
+  const done = more <= 0;
+  const each = DB.who ? '' : '<div class="db-each">' + c.p.managers.map(name => {
+    const i = c.d.managers.indexOf(name), g = normOf(c, c.p.total / c.p.managers.length, c.d.rows.filter(x => x[2] === i));
+    return '<div class="e"><p><i class="sw" style="--c:' + dbColor(name) + '"></i><span>' + esc(name) + '</span><b>' + short(g.today) + '</b><small>из ' + short(g.norm) + '</small></p><div class="db-meter" style="--c:' + dbColor(name) + '"><i style="width:' + (g.norm ? Math.min(100, g.today / g.norm * 100) : 100).toFixed(1) + '%"></i></div></div>';
+  }).join('') + '</div>';
+  return '<section class="db-p db-norm g-norm' + (DB.who ? ' one' : '') + '"><div><div class="lab"><span>Норма на сегодня, ' + dayWord(c.d.today) + '</span><span>' + (done ? 'выполнена' : dpct(n.today, n.norm)) + '</span></div>' +
+    '<div class="big' + (done ? ' ok' : '') + '">' + short(n.today) + '<small>из ' + short(n.norm) + '</small></div>' + bar(n.today, n.norm, done ? 'var(--ok)' : '') +
+    '<p class="why">' + (!n.left ? 'План месяца уже выполнен.' : (done ? 'Сегодня сверх нормы ' + short(-more) + '. ' : 'Осталось продать сегодня ' + short(more) + '. ') +
+      'До плана было ' + short(n.left) + ' на ' + rest + ' ' + plural(rest, ['день', 'дня', 'дней']) + ', считая сегодня.' + (rest > 1 ? ' Если больше ничего не продать, завтра норма станет ' + short(tomorrow) + '.' : '')) + '</p></div>' + each + '</section>';
 }
 
 function dashHero(c) {
@@ -2882,7 +2933,7 @@ function dashHero(c) {
     '<div class="db-key"><span><u class="k1"></u>Факт</span>' + (c.live ? '<span><u class="k2"></u>Прогноз</span><span><u class="k3"></u>По плану на сегодня ' + short(due) + '</span>' : '<span><u class="k3"></u>План</span>') + '</div>' +
     '<div class="db-facts">' + fact('План', short(c.plan), DB.who ? 'равная доля от ' + short(c.p.total) : '') +
     (c.live ? fact('Прогноз', short(c.forecast), '<span class="' + (c.forecast >= c.plan ? 'up' : 'down') + '" style="display:inline;color:inherit">' + dpct(c.forecast, c.plan) + ' плана</span>') +
-      fact('До плана', left ? short(left) : 'Выполнен', restDays && left ? 'осталось ' + restDays + ' ' + plural(restDays, ['день', 'дня', 'дней']) : '') + fact('Нужно в день', left ? short(left / Math.max(1, restDays)) : '0', 'сейчас ' + short(pace))
+      fact('До плана', left ? short(left) : 'Выполнен', left ? restDays ? 'после сегодня ещё ' + restDays + ' ' + plural(restDays, ['день', 'дня', 'дней']) : 'сегодня последний день' : '') + fact('В среднем за день', short(pace), 'по плану ' + short(c.plan / c.days))
       : fact(c.total >= c.plan ? 'Сверх плана' : 'Не хватило', short(Math.abs(c.plan - c.total))) + fact('В среднем за день', short(pace)) + fact('Продаж', num(c.mine.length))) + '</div></section>';
 }
 
