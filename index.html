@@ -359,6 +359,132 @@ select.inp.sm-month{min-height:50px;padding:0 34px 0 14px;font:600 17px/1 var(--
 .kpi .prog i{display:block;height:100%;border-radius:99px;background:var(--ok)}
 .sm-foot{font-size:12.5px;color:var(--muted);line-height:1.45;margin:4px 0 0}
 
+/* ---------- Дашборд продаж (v9) ---------- */
+.in-dash .app{max-width:1360px}
+.db-top{display:grid;gap:10px;margin-bottom:14px}
+.db-nav{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:8px}
+.db-month{display:grid;place-items:center;border:1px solid var(--line);background:var(--surface);border-radius:12px;font:600 17px/1 var(--head);text-transform:uppercase;letter-spacing:.05em}
+.db-who{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:2px 18px}
+.db-who::-webkit-scrollbar{display:none}
+.db-who button{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 15px;border:1px solid var(--line);background:var(--surface);border-radius:999px;font-size:15px;font-weight:600;color:var(--text-2)}
+.db-who button[aria-pressed="true"]{border-color:#fff;color:#fff;background:var(--surface-2)}
+.db-act{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px}
+.db-act span:first-child{flex:1;min-width:0}
+.sw{flex:none;width:10px;height:10px;border-radius:3px;background:var(--c)}
+.db-grid{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.db-p{position:relative;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px}
+.db-p>h3{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 0 14px;font:600 17px/1.15 var(--head);letter-spacing:.02em}
+.db-p>h3 small{font:400 13px/1.2 var(--body);color:var(--muted);letter-spacing:0;text-align:right}
+.db-hero{background:radial-gradient(90% 130% at 100% 0,rgba(210,10,10,.3),rgba(210,10,10,0) 62%),var(--surface);border-color:rgba(210,10,10,.42)}
+.db-hero .lab{color:var(--text-2);font-size:14px}
+.db-hero .big{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:6px 0 16px;font:700 44px/1 var(--head)}
+.db-hero .big small{font:600 20px/1 var(--head);color:var(--text-2)}
+.db-hero .big em{flex-basis:100%;font:600 25px/1.2 var(--head);font-style:normal}
+.db-bar{position:relative;height:16px;border-radius:5px;background:rgba(255,255,255,.1)}
+.db-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:5px}
+.db-bar .fc{background:repeating-linear-gradient(115deg,rgba(255,255,255,.3) 0 3px,rgba(255,255,255,.08) 3px 7px)}
+.db-bar .ft{background:#e5383b;box-shadow:2px 0 0 var(--surface)}
+.db-bar .mk{width:2px;top:-6px;bottom:-6px;border-radius:0;background:#fff}
+.db-key{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 0 16px;font-size:13px;color:var(--text-2)}
+.db-key span{display:inline-flex;align-items:center;gap:7px}
+.db-key u{width:12px;height:10px;border-radius:3px;text-decoration:none}
+.db-key .k1{background:#e5383b}.db-key .k2{background:repeating-linear-gradient(115deg,rgba(255,255,255,.4) 0 2px,rgba(255,255,255,.1) 2px 5px)}.db-key .k3{width:2px;height:14px;background:#fff}
+.db-facts{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;border-top:1px solid rgba(255,255,255,.1);padding-top:16px}
+.db-facts span{display:block;font-size:13px;color:var(--muted);margin-bottom:5px}
+.db-facts b{font:600 21px/1 var(--head)}
+.db-facts small{display:block;font-size:12.5px;color:var(--text-2);margin-top:5px}
+.up,.down{white-space:nowrap}.up::before{content:"▲ ";color:var(--ok);font-size:.75em}.down::before{content:"▼ ";color:var(--bad);font-size:.75em}
+.db-kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.db-kpis .db-p{padding:14px;border-radius:14px}
+.db-kpis span{display:block;font-size:13px;color:var(--muted);margin-bottom:8px}
+.db-kpis b{display:block;font:600 27px/1 var(--head)}
+.db-kpis em i{white-space:normal}
+.db-kpis em{display:block;font-style:normal;font-size:13px;color:var(--text-2);margin-top:8px;line-height:1.3}
+.db-share{display:flex;gap:2px;height:22px;margin-bottom:8px}
+.db-share i{min-width:3px;background:var(--c)}
+.db-share i:first-child{border-radius:5px 0 0 5px}.db-share i:last-child{border-radius:0 5px 5px 0}.db-share i:only-child{border-radius:5px}
+.db-m{display:block;width:calc(100% + 16px);margin:0 -8px;padding:11px 8px;border:0;border-radius:10px;background:none;text-align:left}
+.db-m+.db-m{box-shadow:0 -1px 0 var(--line)}
+.db-m[aria-pressed="true"]{background:var(--surface-2)}
+.db-m .l1{display:flex;align-items:center;gap:9px;font-weight:600;font-size:15px}
+.db-m .l1 span:nth-child(2){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.db-m .l1 b{font:600 18px/1 var(--head)}
+.db-m .l2{display:flex;justify-content:space-between;gap:10px;margin-top:6px;padding-left:19px;font-size:13px;color:var(--muted)}
+.db-meter{position:relative;height:5px;border-radius:3px;background:rgba(255,255,255,.09);margin:8px 0 0 19px;overflow:hidden}
+.db-meter i{display:block;height:100%;border-radius:3px;background:var(--c,#aeb4bf)}
+.db-seg{display:inline-grid;grid-template-columns:auto auto;gap:3px;padding:3px;border:1px solid var(--line);border-radius:10px;margin-bottom:14px}
+.db-seg button{min-height:36px;padding:0 13px;border:0;border-radius:7px;background:none;font-size:14px;font-weight:600;color:var(--muted)}
+.db-seg button[aria-pressed="true"]{background:var(--surface-2);color:#fff}
+.db-plot{position:relative;height:210px;margin:6px 0 24px 44px}
+.db-plot .gl{position:absolute;left:0;right:0;height:1px;background:var(--line)}
+.db-plot .gl s{position:absolute;right:100%;top:-8px;margin-right:8px;font-size:11.5px;color:var(--muted);text-decoration:none;white-space:nowrap}
+.db-cols{position:absolute;inset:0;display:flex}
+.db-c{position:relative;flex:1;min-width:0;padding:0 1px;border:0;background:none;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px}
+.db-c i{display:block;width:100%;max-width:22px;background:var(--c);min-height:2px}
+.db-c i:first-of-type{border-radius:4px 4px 0 0}
+.db-c s{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:7px;font-size:11.5px;color:var(--muted);text-decoration:none}
+.db-c.off{opacity:.32}
+.db-c[aria-pressed="true"] s{color:#fff;font-weight:700}
+.db-c:disabled{cursor:default}
+.db-plot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.db-x{position:absolute;top:100%;transform:translateX(-50%);margin-top:7px;font-size:11.5px;color:var(--muted)}
+.db-cross{position:absolute;top:0;bottom:0;width:1px;background:rgba(255,255,255,.5);display:none;pointer-events:none}
+.db-tip{position:absolute;z-index:8;min-width:170px;max-width:240px;padding:10px 12px;border-radius:10px;background:#2a2e37;border:1px solid var(--line-2);box-shadow:0 12px 30px rgba(0,0,0,.5);font-size:13px;line-height:1.35;pointer-events:none;display:none}
+.db-tip b{display:block;margin-bottom:5px}
+.db-tip p{display:flex;align-items:center;gap:7px;margin:3px 0 0;color:var(--text-2)}
+.db-tip p u{margin-left:auto;color:#fff;text-decoration:none;font-weight:600;padding-left:10px;white-space:nowrap}
+.db-leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--text-2)}
+.db-leg span{display:inline-flex;align-items:center;gap:7px}
+.db-leg .ln{width:16px;height:0;border-top:2px solid var(--c)}.db-leg .ln.d{border-top-style:dashed}
+.db-t{width:100%;border-collapse:collapse;font-size:14px}
+.db-t th{padding:0 0 9px;text-align:right;font-weight:500;font-size:12.5px;color:var(--muted)}
+.db-t td{padding:10px 0;border-top:1px solid var(--line);text-align:right;white-space:nowrap;vertical-align:top}
+.db-t th:first-child,.db-t td:first-child{text-align:left;white-space:normal}
+.db-t th+th,.db-t td+td{padding-left:12px}
+.db-t td b{font:600 16px/1.2 var(--head)}
+.db-t .sub{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.db-t .db-meter{margin:7px 0 0;max-width:190px}
+.db-b{padding:9px 0}
+.db-b div{display:flex;justify-content:space-between;gap:12px;font-size:14px;margin-bottom:6px}
+.db-b div span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.db-b div b{flex:none;font:600 15.5px/1.2 var(--head)}
+.db-b small{font-size:12.5px;color:var(--muted)}
+.db-b .db-meter{margin:0 0 5px}
+.db-lead{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.db-lead span{display:block;font-size:13px;color:var(--muted);margin-bottom:5px}
+.db-lead b{display:flex;align-items:center;gap:7px;font:600 18px/1.1 var(--head)}
+.db-lead small{display:block;margin-top:4px;font-size:13px;color:var(--text-2)}
+.db-sales .st{color:var(--muted)}.db-sales .st.ok{color:var(--ok)}.db-sales .st.no{color:var(--wait)}
+.db-more{margin-top:12px;min-height:46px;font-size:15px}
+.db-chip{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;border:1px solid var(--line-2);border-radius:12px;background:var(--surface-2);font-size:14px}
+.db-chip button{border:0;background:none;color:#fff;font-weight:600;min-height:32px;text-decoration:underline;text-underline-offset:3px}
+.db-note{font-size:13px;line-height:1.45;color:var(--muted);margin:4px 0 0}
+.db-link{margin-bottom:16px;font-size:15px;min-height:50px}
+.db-who button:focus-visible,.db-m:focus-visible,.db-c:focus-visible,.db-seg button:focus-visible,.db-chip button:focus-visible{outline:2px solid #fff;outline-offset:1px}
+@media (max-width:899px){.db-sales table,.db-sales tbody{display:block}.db-sales thead{display:none}
+.db-sales tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;padding:12px 0;border-top:1px solid var(--line)}
+.db-sales td,.db-sales td+td{border:0;padding:0;text-align:left;white-space:normal}
+.db-sales .c-sum,.db-sales .c-st{text-align:right!important;white-space:nowrap!important}
+.db-sales .c-cl{order:1;font-weight:600}.db-sales .c-sum{order:2}.db-sales .c-sv{order:3;color:var(--text-2);font-size:13.5px}.db-sales .c-st{order:4;font-size:13px}.db-sales .c-at{order:5;color:var(--muted);font-size:13px;grid-column:1/-1}.db-sales .c-mg,.db-sales .c-pay{display:none}}
+@media (min-width:900px){
+.in-dash .app{padding-left:32px;padding-right:32px}
+.db-top{grid-template-columns:320px minmax(0,1fr) auto;align-items:center;gap:16px}
+.db-nav{height:46px}.db-nav .sm-arrow{height:46px}
+.db-who{margin:0;padding:2px;flex-wrap:wrap;overflow:visible}
+.db-act{flex-direction:row}.db-act span:first-child{flex:none}
+.db-grid{grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.db-p{padding:20px}
+.g-hero{grid-column:span 8}.g-kpis{grid-column:span 4}.g-chart{grid-column:span 8}.g-team{grid-column:span 4}
+.g-cat,.g-lead{grid-column:span 5}.g-serv{grid-column:span 4;grid-row:span 2}.g-pay{grid-column:span 3;grid-row:span 2}.g-sales,.g-chip{grid-column:1/-1}
+.db-hero .big{font-size:60px}.db-hero .big em{flex-basis:auto;margin-left:auto;font-size:46px;line-height:1}
+.db-facts{grid-template-columns:repeat(4,1fr)}.db-facts b{font-size:24px}
+.db-kpis .db-p{padding:18px;display:flex;flex-direction:column;justify-content:center}.db-kpis b{font-size:32px}
+.db-plot{height:280px}
+.db-m-only{display:none}
+.db-c:not(:disabled):hover i{filter:brightness(1.2)}.db-m:hover{background:var(--surface-2)}
+.db-more{max-width:320px;margin-left:auto;margin-right:auto}
+}
+
 /* ---------- Доступ (v5) ---------- */
 .card .pend{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--wait);margin-top:6px;font-weight:600}
 .card .pend::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--wait);box-shadow:0 0 0 3px rgba(240,178,50,.2)}
@@ -709,6 +835,23 @@ select.inp.sm-month{min-height:50px;padding:0 34px 0 14px;font:600 17px/1 var(--
     <div class="pane" data-pane="history"></div>
   </section>
 
+  <!-- Дашборд продаж (v9): телефон — столбцом, от 900 px — сетка для ПК -->
+  <section class="screen" id="s-dash" data-section="dash">
+    <button class="back" data-back type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg>Меню</button>
+    <h2 class="sec-title">Дашборд продаж</h2>
+    <p class="sec-sub">По продажам, внесённым через «Отчёт ОП»</p>
+    <div class="db-top">
+      <div class="db-nav">
+        <button class="sm-arrow" id="db-prev" type="button" aria-label="Предыдущий месяц"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg></button>
+        <div class="db-month" id="db-month" aria-live="polite"></div>
+        <button class="sm-arrow" id="db-next" type="button" aria-label="Следующий месяц"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></button>
+      </div>
+      <div class="db-who" id="db-who" role="group" aria-label="Чьи продажи"></div>
+      <div class="db-act"><span id="db-stamp"></span><button class="refresh hidden" id="db-full" type="button">На весь экран</button><button class="refresh" id="db-refresh" type="button">Обновить</button></div>
+    </div>
+    <div id="db-body"></div>
+  </section>
+
   <!-- Сводка (v3) -->
   <section class="screen" id="s-summary" data-section="summary">
     <button class="back" data-back type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg>Меню</button>
@@ -936,7 +1079,8 @@ function show(id, push) {
   if (push !== false && state.screen && state.screen !== id && state.screen !== 's-loading') state.stack.push(state.screen);
   $$('.screen').forEach(s => s.classList.toggle('active', s.id === id));
   state.screen = id;
-  document.body.classList.toggle('in-form', ['s-discount', 's-op', 's-trenery', 's-summary', 's-access', 's-person'].includes(id));
+  document.body.classList.toggle('in-form', ['s-discount', 's-op', 's-trenery', 's-summary', 's-dash', 's-access', 's-person'].includes(id));
+  document.body.classList.toggle('in-dash', id === 's-dash');
   window.scrollTo(0, 0);
   if (tg && tg.BackButton) {
     const showBack = !['s-menu', 's-loading', 's-fatal'].includes(id);
@@ -952,6 +1096,7 @@ function goBack() {
   const prev = state.stack.pop() || 's-menu';
   show(prev === 's-success' ? 's-menu' : prev, false);
   if (state.screen === 's-summary') loadSummary(false);
+  if (state.screen === 's-dash') loadDash(false);
 }
 $$('[data-back]').forEach(b => b.addEventListener('click', goBack));
 
@@ -970,10 +1115,12 @@ const ICONS = {
   op: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>',
   discount: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><path d="m9 15 6-6"/><circle cx="9.5" cy="9.5" r=".6" fill="#fff"/><circle cx="14.5" cy="14.5" r=".6" fill="#fff"/></svg>',
   trenery: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14" r="7"/><path d="M12 14V10.5M10 3h4M12 3v4M18.5 7.5l1.5-1.5"/></svg>',
+  dash: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M16 3.5A9 9 0 0 1 20.5 8H16z"/></svg>',
   summary: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M6.5 16v-4M11 16V7M15.5 16v-6M20 16V4"/></svg>',
   access: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4.5"/><path d="m11.2 11.8 8.3-8.3M16.5 6.5l2.5 2.5M14 9l2 2"/></svg>'
 };
 const SECTIONS = [
+  { id: 'dash', title: 'Дашборд', text: 'План, доли и аналитика продаж' },
   { id: 'op', title: 'Отчёт ОП', text: 'Продажа клиенту и фото чека' },
   { id: 'discount', title: 'Заявка на скидку', text: 'Согласование цены в Telegram' },
   { id: 'trenery', title: 'Учёт тренеров', text: 'Занятия и участники' },
@@ -987,6 +1134,7 @@ function renderMenu() {
   $('#hello').style.setProperty('--n', Math.max(7, first.length)); // длинное имя — мельче, без переноса внутри слова
   $('#foot-id').textContent = 'Telegram ID ' + d.user.id;
   $('#foot-name').textContent = d.user.accessName || '';
+  d.access.dash = Boolean(d.access.op || d.access.summary);
   renderTree();
   const card = s => {
     const locked = !d.access[s.id];
@@ -997,8 +1145,9 @@ function renderMenu() {
       '</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></button>';
   };
   // Ежедневные формы — крупными строками, «Сводка» и «Доступ» — плитками под ними.
-  $('#menu').innerHTML = SECTIONS.filter(s => s.id !== 'summary').map(card).join('') +
-    '<div class="tiles">' + card(SECTIONS.find(s => s.id === 'summary')) + (d.isAdmin ? adminCard(d.adminPending || 0) : '') + '</div>';
+  $('#menu').innerHTML = SECTIONS.filter(s => !['summary', 'dash'].includes(s.id)).map(card).join('') +
+    '<div class="tiles">' + (d.access.dash ? card(SECTIONS.find(s => s.id === 'dash')) : '') + card(SECTIONS.find(s => s.id === 'summary')) + '</div>' +
+    (d.isAdmin ? adminCard(d.adminPending || 0) : '');
   $$('[data-open]').forEach(b => b.addEventListener('click', () => { haptic.tap(); b.dataset.open === 'access' ? openAccess() : openSection(b.dataset.open); }));
 }
 
@@ -1016,6 +1165,7 @@ function openSection(id) {
   state.section = id;
   show('s-' + id);
   if (id === 'summary') return openSummary();
+  if (id === 'dash') return openDash();
   selectTab(id, 'form');
   if (id === 'trenery') loadTrenery();
 }
@@ -1867,8 +2017,9 @@ function smDiscount(d, month) {
 }
 
 function smOp(o, month) {
-  if (!o.count) return smEmpty('Продаж нет', 'За ' + periodWord(month) + ' в отчёте ОП нет продаж.');
-  let html = kpiGrid([
+  const go = '<button class="btn ghost db-link" type="button" data-dash>Открыть дашборд продаж</button>';
+  if (!o.count) return go + smEmpty('Продаж нет', 'За ' + periodWord(month) + ' в отчёте ОП нет продаж.');
+  let html = go + kpiGrid([
     kpi('Сумма продаж', num(o.total), { cls: 'wide', unit: 'сум', em: o.count + ' ' + plural(o.count, ['продажа', 'продажи', 'продаж']) }),
     kpi('Продаж', num(o.count)),
     kpi('Средний чек', num(o.avgCheck), { cls: 'money', unit: 'сум' })
@@ -1933,6 +2084,7 @@ function smTrDay(d, day) {
   return html;
 }
 function onSummaryClick(e) {
+  if (e.target.closest('[data-dash]')) { haptic.tap(); show('s-dash'); return openDash(smPeriod().slice(0, 7)); }
   const only = e.target.closest('[data-only]');
   if (only) { e.preventDefault(); if (SM.only === only.dataset.only) return; haptic.pick(); SM.only = only.dataset.only; const y = window.scrollY; renderSummary(); window.scrollTo(0, y); return; }
   const mark = e.target.closest('[data-mark]');
@@ -2485,6 +2637,7 @@ function demoApi(action, payload) {
     case 'op.submit':
       DEMO_DB.op.unshift({ key: String(Date.now()), createdAt: new Date().toISOString(), title: payload.lastName + ' ' + payload.firstName, subtitle: payload.service, amount: Number(payload.amount.replace(/\s/g, '').replace(',', '.')), note: payload.payments, status: 'Не проведено в ПО', tone: 'wait' });
       return reply({ status: 'ok', receiptUrl: payload.receiptBase64 ? 'https://drive.google.com/' : '', warning: '' }, 1100);
+    case 'op.dashboard': return reply(demoDash(payload.month || smToday().slice(0, 7)), 700);
     case 'summary':
       return reply(payload.day ? demoDay(payload.day) : demoSummary(payload.month || smMonths()[0]), 800);
     case 'trenery.submit':
@@ -2581,6 +2734,264 @@ function demoSummary(month) {
     classes: trainers.map(x => ({ name: kl[x.name], classes: x.classes, participants: x.participants })).sort((a, b) => b.participants - a.participants)
   };
   return { month, generatedAt: new Date().toISOString(), discount, op, trenery };
+}
+
+// Демо дашборда: выдуманные продажи, одинаковые при каждом открытии.
+function demoDash(month) {
+  const today = smToday(), current = month === today.slice(0, 7), days = new Date(Date.UTC(+month.slice(0, 4), +month.slice(5), 0)).getUTCDate();
+  const upto = current ? +today.slice(8) : days;
+  let seed = +month.replace('-', '');
+  const rnd = () => (seed = (seed * 16807 + 11) % 2147483647) / 2147483647;
+  const managers = ['Руслан', 'Сибель', 'Камила', 'Рустам'], payments = ['Терминал', 'Наличные', 'Пейми', 'Клик', 'Алиф', 'Узум'];
+  const cat = [['Мужской стандарт 12 мес', 7700000], ['Мужской стандарт 6 мес', 6400000], ['Мужской стандарт 3 мес', 3400000], ['Женский стандарт 6 мес', 5800000], ['Женский дневной 3 мес', 2200000], ['Детский 1 мес М', 1500000],
+    ['Индивидуальные занятия 12 занятий', 2500000], ['Индивидуальные занятия БоевЕдин 1 занятие', 400000], ['Разовое посещение клуба', 300000], ['Массаж', 400000], ['Аренда шкафчика', 300000]];
+  const names = ['Каримов Азиз', 'Юсупова Мадина', 'Ли Анна', 'Рахимов Тимур', 'Петрова Ольга', 'Саидов Бек', 'Ким Виктор'];
+  const one = (day, i) => [day, String(10 + Math.floor(i % 12)).padStart(2, '0') + ':' + String(Math.floor(rnd() * 60)).padStart(2, '0'), [0, 0, 0, 1, 1, 2, 3, 3][Math.floor(rnd() * 8)], Math.floor(rnd() * cat.length), Math.floor(rnd() * 6)];
+  const rows = [], prev = {};
+  for (let d = 1; d <= upto; d++) for (let i = 0, n = 3 + Math.floor(rnd() * 8); i < n; i++) { const r = one(d, i); rows.push(r.concat([cat[r[3]][1], d < upto - 2 || rnd() > .6 ? 1 : 0, names[Math.floor(rnd() * 7)]])); }
+  for (let d = 1; d <= 30; d++) for (let i = 0, n = 2 + Math.floor(rnd() * 8); i < n; i++) { const r = one(d, i), k = d + '|' + r[2], g = prev[k] || (prev[k] = [d, r[2], 0, 0]); g[2] += cat[r[3]][1]; g[3]++; }
+  return { month, today, first: smMonths()[5], generatedAt: new Date().toISOString(), managers, services: cat.map(c => c[0]), payments, rows, prev: Object.values(prev), me: 0, lead: true,
+    plan: { total: 720000000, member: 610000000, personal: 90000000, massage: 12000000, locker: 8000000, managers: ['Руслан', 'Сибель', 'Камила', 'Рустам'] } };
+}
+
+// ---------------------------------------------------------------------
+// ДАШБОРД ПРОДАЖ (v9)
+// ---------------------------------------------------------------------
+// Сервер отдаёт строки месяца, отбор по менеджеру и дню — мгновенно на странице.
+// Строка: [день, время, менеджер, услуга, оплата, сумма, проведено, клиент].
+const DB = { ready: false, data: {}, month: '', who: -1, day: 0, mode: 'day', shown: 10, req: 0 };
+const DB_COLORS = { 'Руслан': '#e5383b', 'Сибель': '#3987e5', 'Камила': '#c98500', 'Рустам': '#199e70' }; // цвет закреплён за человеком
+const dbColor = name => DB_COLORS[name] || '#8b919d';
+const DB_CATS = [['member', 'Абонементы', /^(мужской|женский|детский)/i], ['personal', 'Индивидуальные', /^индивидуальн/i], ['once', 'Разовые посещения', /^разов/i], ['massage', 'Массаж', /^массаж/i], ['locker', 'Шкафчики', /шкафчик/i], ['other', 'Прочее', /./]];
+const dbCat = service => DB_CATS.find(c => c[2].test(service))[0];
+const dec = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 1 });
+const short = v => Math.abs(v) >= 1e9 ? dec.format(v / 1e9) + ' млрд' : Math.abs(v) >= 1e6 ? dec.format(v / 1e6) + ' млн' : Math.abs(v) >= 1e3 ? dec.format(v / 1e3) + ' тыс.' : num(v);
+const dpct = (a, b) => b ? (a / b * 100 > 0 && a / b * 100 < 1 ? '<1' : Math.round(a / b * 100)) + '%' : '—';
+const sales = n => n + ' ' + plural(n, ['продажа', 'продажи', 'продаж']);
+const sumOf = rows => rows.reduce((a, x) => a + x[5], 0);
+
+function openDash(month) {
+  if (!DB.ready) initDash();
+  DB.data = {}; DB.day = 0; DB.shown = 10; DB.who = null;
+  DB.month = month || smToday().slice(0, 7);
+  loadDash(false);
+}
+function initDash() {
+  DB.ready = true;
+  const step = n => { const d = new Date(Date.UTC(+DB.month.slice(0, 4), +DB.month.slice(5) - 1 + n, 15)); DB.month = d.toISOString().slice(0, 7); DB.day = 0; DB.shown = 10; haptic.tap(); loadDash(false); };
+  $('#db-prev').addEventListener('click', () => step(-1));
+  $('#db-next').addEventListener('click', () => step(1));
+  $('#db-refresh').addEventListener('click', () => { haptic.tap(); loadDash(true); });
+  $('#s-dash').addEventListener('click', onDashClick);
+  $('#db-body').addEventListener('pointermove', dashHover);
+  $('#db-body').addEventListener('pointerleave', hideTip);
+  $('#db-body').addEventListener('focusin', dashHover);
+  // Telegram на компьютере открывает узкое окно — предлагаем развернуть.
+  const full = $('#db-full');
+  if (tg && tg.requestFullscreen && tg.isVersionAtLeast && tg.isVersionAtLeast('8.0') && /desktop|macos|web|unigram/i.test(tg.platform || '')) {
+    full.classList.remove('hidden');
+    const label = () => { full.textContent = tg.isFullscreen ? 'Свернуть окно' : 'На весь экран'; };
+    full.addEventListener('click', () => { try { tg.isFullscreen ? tg.exitFullscreen() : tg.requestFullscreen(); } catch (_) {} });
+    if (tg.onEvent) { tg.onEvent('fullscreenChanged', label); tg.onEvent('fullscreenFailed', () => toast('Telegram не дал развернуть окно. Обновите приложение.')); }
+    label();
+  }
+}
+async function loadDash(refresh) {
+  const month = DB.month, id = ++DB.req, have = DB.data[month], btn = $('#db-refresh');
+  $('#db-month').textContent = monthLabel(month);
+  $('#db-next').disabled = month >= smToday().slice(0, 7);
+  if (have) $('#db-prev').disabled = month <= have.first;
+  if (have && !refresh) { btn.disabled = false; btn.textContent = 'Обновить'; return renderDash(); }
+  if (!have) { $('#db-stamp').textContent = ''; $('#db-body').innerHTML = '<div class="db-grid"><div class="skel g-hero" style="height:260px"></div><div class="skel g-kpis" style="height:260px"></div><div class="skel g-chart" style="height:300px"></div><div class="skel g-team" style="height:300px"></div></div>'; }
+  btn.disabled = true; btn.innerHTML = '<span class="spin" style="width:14px;height:14px;border-width:2px"></span>Загрузка';
+  const done = () => { btn.disabled = false; btn.textContent = 'Обновить'; };
+  try {
+    const data = await api('op.dashboard', { month, refresh: Boolean(refresh) }, 60000);
+    if (id !== DB.req) return;
+    DB.data[month] = data;
+    if (DB.who === null) DB.who = !data.lead && data.me >= 0 ? data.managers[data.me] : '';
+    done();
+    $('#db-prev').disabled = month <= data.first;
+    if (refresh) toast('Дашборд обновлён');
+    renderDash();
+  } catch (e) {
+    if (id !== DB.req) return;
+    done();
+    if (e.code === 'NO_ACCESS') return showNoAccess('op', e.telegramId);
+    if (e.code === 'AUTH_EXPIRED' || e.code === 'AUTH') return fatal('Сессия устарела', e.message);
+    if (have) return toast(e.message);
+    $('#db-body').innerHTML = smError(e.message);
+    $('[data-reload]', $('#db-body')).addEventListener('click', () => { haptic.tap(); loadDash(true); });
+  }
+}
+function onDashClick(e) {
+  const b = e.target.closest('[data-who],[data-day],[data-mode],[data-clear],[data-more]');
+  if (!b || b.disabled) return;
+  haptic.pick();
+  if (b.dataset.who !== undefined) { DB.who = b.classList.contains('db-m') && DB.who === b.dataset.who ? '' : b.dataset.who; DB.shown = 10; }
+  else if (b.dataset.day) { DB.day = DB.day === +b.dataset.day ? 0 : +b.dataset.day; DB.shown = 10; }
+  else if (b.dataset.mode) DB.mode = b.dataset.mode;
+  else if (b.dataset.clear) DB.day = 0;
+  else DB.shown += 30;
+  renderDash();
+}
+
+function dashCalc(d) {
+  const [y, m] = d.month.split('-').map(Number), days = new Date(Date.UTC(y, m, 0)).getUTCDate();
+  const live = d.month === d.today.slice(0, 7), passed = live ? +d.today.slice(8) : days;
+  const who = DB.who ? d.managers.indexOf(DB.who) : -1, absent = DB.who && who < 0;
+  const mine = d.rows.filter(x => !DB.who || x[2] === who), prev = d.prev.filter(x => !DB.who || x[1] === who);
+  // План человека — равная доля общего, как в «Дашборд UFC GYM». Кого нет в плане — без плана.
+  const p = d.plan, members = p ? p.managers.length : 0;
+  const part = !p ? 0 : !DB.who ? 1 : p.managers.includes(DB.who) ? 1 / members : 0;
+  const total = sumOf(mine), plan = p ? p.total * part : 0;
+  return { d, days, live, passed, who, absent, mine, prev, p, part, total, plan, forecast: live ? total / passed * days : total, view: DB.day ? mine.filter(x => x[0] === DB.day) : mine };
+}
+
+function renderDash() {
+  const d = DB.data[DB.month];
+  if (!d) return;
+  const c = dashCalc(d), dayText = DB.day ? dayWord(d.month + '-' + String(DB.day).padStart(2, '0')) : '';
+  $('#db-stamp').textContent = 'Данные на ' + new Date(d.generatedAt).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Tashkent' });
+  const names = d.managers.filter((n, i) => d.rows.some(x => x[2] === i) || (d.plan && d.plan.managers.includes(n)) || i === d.me || n === DB.who);
+  if (DB.who && !names.includes(DB.who)) names.push(DB.who);
+  if (d.me >= 0) names.sort((a, b) => (b === d.managers[d.me]) - (a === d.managers[d.me]));
+  $('#db-who').innerHTML = '<button type="button" data-who="" aria-pressed="' + !DB.who + '">Вся команда</button>' +
+    names.map(n => '<button type="button" data-who="' + esc(n) + '" aria-pressed="' + (DB.who === n) + '"><i class="sw" style="--c:' + dbColor(n) + '"></i>' + (n === d.managers[d.me] ? 'Мои продажи' : esc(n)) + '</button>').join('');
+  const y = window.scrollY;
+  $('#db-body').innerHTML = '<div class="db-grid">' + dashHero(c) + dashKpis(c) + dashChart(c) + dashTeam(c) +
+    (DB.day ? '<div class="db-chip g-chip"><span>Ниже показано за <b>' + dayText + '</b>: ' + sales(c.view.length) + ' на ' + short(sumOf(c.view)) + '</span><button type="button" data-clear="1">Весь месяц</button></div>' : '') +
+    (c.view.length ? dashCats(c) + dashBars('g-serv', 'Услуги', c.view, 3, d.services, 8) + dashBars('g-pay', 'Виды оплаты', c.view, 4, d.payments, 8) + (DB.who ? '' : dashLeaders(c)) + dashSales(c)
+      : '<div class="g-sales">' + smEmpty('Продаж нет', DB.who ? 'У менеджера ' + DB.who + ' нет внесённых продаж за этот период.' : 'За этот период в «Отчёт ОП» ничего не внесли.') + '</div>') +
+    '</div><p class="db-note" style="margin-top:14px">Дашборд считает только то, что внесли через «Отчёт ОП». Звонков, лидов, встреч и деления на новых и продления в форме нет, поэтому их нет и здесь.</p>';
+  window.scrollTo(0, y);
+}
+
+function dashHero(c) {
+  const lab = (DB.who ? (c.who >= 0 && c.who === c.d.me ? 'Мои продажи' : DB.who) : 'Вся команда') + ', ' + (c.live ? 'с начала месяца' : 'за месяц');
+  const exact = num(c.total) + '<small>сум</small>';
+  const fact = (l, v, s) => '<div><span>' + l + '</span><b>' + v + '</b>' + (s ? '<small>' + s + '</small>' : '') + '</div>';
+  const pace = c.total / c.passed;
+  if (!c.plan) return '<section class="db-p db-hero g-hero"><div class="lab">' + esc(lab) + '</div><div class="big">' + exact + '</div><div class="db-facts">' +
+    (c.live ? fact('Прогноз на месяц', short(c.forecast), 'если темп сохранится') : fact('Дней в месяце', c.days)) + fact('В среднем за день', short(pace)) + '</div><p class="db-note" style="margin-top:16px">' +
+    (c.p ? 'В плане на этот месяц нет менеджера ' + esc(DB.who) + ', поэтому выполнение не считается.' : 'Плана на этот месяц нет. Добавьте строку на лист «План ОП» таблицы «Отчет ОП».') + '</p></section>';
+  const left = Math.max(0, c.plan - c.total), restDays = c.days - c.passed, due = c.plan * c.passed / c.days, scale = Math.max(c.plan, c.forecast, c.total);
+  const w = v => (v / scale * 100).toFixed(2) + '%';
+  return '<section class="db-p db-hero g-hero"><div class="lab">' + esc(lab) + '</div><div class="big">' + exact + '<em>' + dpct(c.total, c.plan) + ' плана</em></div>' +
+    '<div class="db-bar" role="img" aria-label="Внесено ' + short(c.total) + ' из плана ' + short(c.plan) + '">' + (c.live ? '<i class="fc" style="width:' + w(c.forecast) + '"></i>' : '') + '<i class="ft" style="width:' + w(c.total) + '"></i><i class="mk" style="left:calc(' + w(c.live ? due : c.plan) + ' - 1px)"></i></div>' +
+    '<div class="db-key"><span><u class="k1"></u>Факт</span>' + (c.live ? '<span><u class="k2"></u>Прогноз</span><span><u class="k3"></u>По плану на сегодня ' + short(due) + '</span>' : '<span><u class="k3"></u>План</span>') + '</div>' +
+    '<div class="db-facts">' + fact('План', short(c.plan), DB.who ? 'равная доля от ' + short(c.p.total) : '') +
+    (c.live ? fact('Прогноз', short(c.forecast), '<span class="' + (c.forecast >= c.plan ? 'up' : 'down') + '" style="display:inline;color:inherit">' + dpct(c.forecast, c.plan) + ' плана</span>') +
+      fact('До плана', left ? short(left) : 'Выполнен', restDays && left ? 'осталось ' + restDays + ' ' + plural(restDays, ['день', 'дня', 'дней']) : '') + fact('Нужно в день', left ? short(left / Math.max(1, restDays)) : '0', 'сейчас ' + short(pace))
+      : fact(c.total >= c.plan ? 'Сверх плана' : 'Не хватило', short(Math.abs(c.plan - c.total))) + fact('В среднем за день', short(pace)) + fact('Продаж', num(c.mine.length))) + '</div></section>';
+}
+
+function dashKpis(c) {
+  const v = c.view, sum = sumOf(v), until = c.live ? c.passed : 31;
+  const same = c.prev.filter(x => DB.day ? x[0] === DB.day : x[0] <= until), ps = same.reduce((a, x) => a + x[2], 0), pn = same.reduce((a, x) => a + x[3], 0);
+  const open = v.filter(x => !x[6]), avg = v.length ? sum / v.length : 0;
+  const diff = (a, b) => !b ? 'в прошлом месяце не было' : '<i class="' + (a >= b ? 'up' : 'down') + '" style="font-style:normal">' + (a >= b ? '+' : '−') + Math.abs(Math.round((a / b - 1) * 100)) + '%</i> к прошлому месяцу';
+  const tile = (l, b, e) => '<div class="db-p"><span>' + l + '</span><b>' + b + '</b><em>' + e + '</em></div>';
+  return '<div class="db-kpis g-kpis">' + tile(DB.day ? 'Сумма за день' : 'Прошлый месяц' + (c.live ? ' к этому дню' : ''), DB.day ? short(sum) : short(ps), DB.day ? diff(sum, ps) : ps ? 'сейчас <i class="' + (sum >= ps ? 'up' : 'down') + '" style="font-style:normal">' + (sum >= ps ? 'больше' : 'меньше') + ' на ' + short(Math.abs(sum - ps)) + '</i>' : 'нет данных') +
+    tile('Продаж', num(v.length), diff(v.length, pn)) + tile('Средний чек', short(avg), diff(avg, pn ? ps / pn : 0)) +
+    tile('Не проведено в ПО', num(open.length), open.length ? 'на ' + short(sumOf(open)) : 'всё проведено') + '</div>';
+}
+
+function dashTeam(c) {
+  const src = DB.day ? c.d.rows.filter(x => x[0] === DB.day) : c.d.rows, all = sumOf(src), each = c.p && !DB.day ? c.p.total / c.p.managers.length : 0;
+  const list = c.d.managers.map((name, i) => { const r = src.filter(x => x[2] === i); return { name, n: r.length, sum: sumOf(r), plan: each && c.p.managers.includes(name) ? each : 0 }; })
+    .filter(g => g.n || g.plan).sort((a, b) => b.sum - a.sum);
+  return '<section class="db-p g-team"><h3>Доли менеджеров<small>' + (DB.day ? 'за ' + dayWord(c.d.month + '-' + String(DB.day).padStart(2, '0')) : 'за месяц') + '</small></h3>' +
+    (all ? '<div class="db-share" aria-hidden="true">' + list.filter(g => g.sum).map(g => '<i style="--c:' + dbColor(g.name) + ';flex:' + (g.sum / all).toFixed(4) + ' 1 0"></i>').join('') + '</div>' : '') +
+    list.map(g => '<button class="db-m" type="button" data-who="' + esc(g.name) + '" aria-pressed="' + (DB.who === g.name) + '"><div class="l1"><i class="sw" style="--c:' + dbColor(g.name) + '"></i><span>' + esc(g.name) + '</span><b>' + dpct(g.sum, all) + '</b></div>' +
+      '<div class="l2"><span>' + short(g.sum) + ', ' + sales(g.n) + '</span>' + (g.plan ? '<span>' + dpct(g.sum, g.plan) + ' плана</span>' : '') + '</div>' + (g.plan ? '<div class="db-meter" style="--c:' + dbColor(g.name) + '"><i style="width:' + Math.min(100, g.sum / g.plan * 100) + '%"></i></div>' : '') + '</button>').join('') + '</section>';
+}
+
+function niceMax(v) {
+  if (v <= 0) return 1e6;
+  const p = Math.pow(10, Math.floor(Math.log10(v / 4)));
+  return [1, 1.25, 1.5, 2, 2.5, 3, 4, 5, 7.5, 10].map(k => k * p * 4).find(x => x >= v);
+}
+function dashSeries(c) {
+  const day = Array(c.days + 1).fill(0), before = Array(c.days + 1).fill(0);
+  c.mine.forEach(x => { day[x[0]] += x[5]; });
+  c.prev.forEach(x => { before[Math.min(x[0], c.days)] += x[2]; });
+  let a = 0, b = 0;
+  return { day, fact: day.map((v, i) => i <= c.passed ? (a += v) : null), last: before.map(v => (b += v)) };
+}
+function dashChart(c) {
+  const s = dashSeries(c), cum = DB.mode === 'sum', max = niceMax(cum ? Math.max(c.plan, s.fact[c.passed], s.last[c.days]) : Math.max(...s.day));
+  const grid = [0, .25, .5, .75, 1].map(k => '<div class="gl" style="bottom:' + k * 100 + '%"><s>' + (k === 1 ? dec.format(max / 1e6) + ' млн' : dec.format(max * k / 1e6)) + '</s></div>').join('');
+  const tick = i => i === 1 || (i % 5 === 0 && i !== c.days - 1) ? i : '';
+  let plot, legend = '';
+  if (cum) {
+    const X = i => (i - 1) / (c.days - 1) * 100, Y = v => 100 - v / max * 100;
+    const line = (arr, col, extra) => '<polyline fill="none" stroke="' + col + '" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"' + (extra || '') + ' points="' + arr.map((v, i) => i && v !== null ? X(i).toFixed(2) + ',' + Y(v).toFixed(2) : '').filter(Boolean).join(' ') + '"/>';
+    const col = DB.who ? dbColor(DB.who) : '#fff';
+    plot = '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">' + (c.plan ? line(s.day.map((_, i) => c.plan * i / c.days), '#8b919d', ' stroke-dasharray="5 5"') : '') + line(s.last, '#646b78') + line(s.fact, col).replace('stroke-width="2"', 'stroke-width="3"') + '</svg><div class="db-cross"></div>' +
+      Array.from({ length: c.days }, (_, k) => tick(k + 1) ? '<span class="db-x" style="left:' + X(k + 1) + '%">' + tick(k + 1) + '</span>' : '').join('');
+    legend = '<div class="db-leg"><span style="--c:' + col + '"><i class="ln"></i>Этот месяц</span><span style="--c:#646b78"><i class="ln"></i>Прошлый</span>' + (c.plan ? '<span style="--c:#8b919d"><i class="ln d"></i>Темп плана</span>' : '') + '</div>';
+  } else {
+    plot = '<div class="db-cols">' + Array.from({ length: c.days }, (_, k) => {
+      const i = k + 1, by = {}; c.mine.forEach(x => { if (x[0] === i) by[x[2]] = (by[x[2]] || 0) + x[5]; });
+      const label = dayWord(c.d.month + '-' + String(i).padStart(2, '0')) + ': ' + short(s.day[i]);
+      return '<button class="db-c' + (DB.day && DB.day !== i ? ' off' : '') + '" type="button" data-day="' + i + '" aria-pressed="' + (DB.day === i) + '" aria-label="' + label + '"' + (s.day[i] ? '' : ' disabled') + '>' +
+        c.d.managers.map((n, m) => by[m] ? '<i style="--c:' + dbColor(n) + ';height:' + (by[m] / max * 100).toFixed(2) + '%"></i>' : '').join('') + '<s>' + tick(i) + '</s></button>';
+    }).join('') + '</div>';
+    if (!DB.who) legend = '<div class="db-leg">' + c.d.managers.filter((n, m) => c.mine.some(x => x[2] === m)).map(n => '<span style="--c:' + dbColor(n) + '"><i class="sw"></i>' + esc(n) + '</span>').join('') + '</div>';
+  }
+  return '<section class="db-p g-chart"><h3>Динамика<small>' + (cum ? 'сумма с начала месяца' : 'нажмите на день') + '</small></h3><div class="db-seg" role="group" aria-label="Вид графика"><button type="button" data-mode="day" aria-pressed="' + !cum + '">По дням</button><button type="button" data-mode="sum" aria-pressed="' + cum + '">Нарастающим</button></div>' +
+    '<div class="db-plot" id="db-plot">' + grid + plot + '<div class="db-tip" id="db-tip"></div></div>' + legend + '</section>';
+}
+function hideTip() { const t = $('#db-tip'); if (t) { t.style.display = 'none'; const x = $('.db-cross'); if (x) x.style.display = 'none'; } }
+function dashHover(e) {
+  const plot = e.target.closest('#db-plot'), d = DB.data[DB.month];
+  if (!plot || !d || (e.pointerType === 'touch' && DB.mode === 'day')) return hideTip();
+  const c = dashCalc(d), box = plot.getBoundingClientRect(), col = e.target.closest('.db-c');
+  let i;
+  if (DB.mode === 'day') { if (!col) return hideTip(); i = +col.dataset.day; }
+  else { if (e.clientX === undefined) return; i = Math.max(1, Math.min(c.days, Math.round((e.clientX - box.left) / box.width * (c.days - 1)) + 1)); }
+  const s = dashSeries(c), row = (color, l, v) => '<p><i class="sw" style="--c:' + color + '"></i>' + esc(l) + '<u>' + short(v) + '</u></p>';
+  let html = '<b>' + dayWord(d.month + '-' + String(i).padStart(2, '0')) + '</b>';
+  if (DB.mode === 'day') {
+    if (!s.day[i]) return hideTip();
+    const r = c.mine.filter(x => x[0] === i);
+    d.managers.forEach((n, m) => { const v = sumOf(r.filter(x => x[2] === m)); if (v) html += row(dbColor(n), n, v); });
+    html += '<p>' + sales(r.length) + '<u>' + short(s.day[i]) + '</u></p>';
+  } else {
+    if (s.fact[i] !== null) html += row(DB.who ? dbColor(DB.who) : '#fff', 'Этот месяц', s.fact[i]);
+    html += row('#646b78', 'Прошлый', s.last[i]);
+    if (c.plan) html += row('#8b919d', 'Темп плана', c.plan * i / c.days);
+    const x = $('.db-cross'); x.style.display = 'block'; x.style.left = (i - 1) / (c.days - 1) * 100 + '%';
+  }
+  const tip = $('#db-tip'); tip.innerHTML = html; tip.style.display = 'block';
+  const at = DB.mode === 'day' ? (i - .5) / c.days * box.width : (i - 1) / (c.days - 1) * box.width;
+  tip.style.top = '4px'; tip.style.left = Math.max(-40, at > box.width / 2 ? at - tip.offsetWidth - 14 : at + 14) + 'px';
+}
+
+function dashCats(c) {
+  const all = sumOf(c.view), withPlan = c.p && c.part && !DB.day;
+  const rows = DB_CATS.map(([id, name]) => { const r = c.view.filter(x => dbCat(c.d.services[x[3]]) === id); return { name, n: r.length, sum: sumOf(r), plan: withPlan ? (c.p[id] || 0) * c.part : 0 }; }).filter(g => g.n || g.plan);
+  return '<section class="db-p g-cat"><h3>Что продаём' + (withPlan ? '<small>план и факт</small>' : '') + '</h3><table class="db-t"><thead><tr><th scope="col">Направление</th><th scope="col">Факт</th><th scope="col">' + (withPlan ? 'План' : 'Доля') + '</th></tr></thead><tbody>' +
+    rows.map(g => '<tr><td>' + g.name + '<span class="sub">' + sales(g.n) + '</span>' + (g.plan ? '<div class="db-meter"><i style="width:' + Math.min(100, g.sum / g.plan * 100) + '%"></i></div>' : '') + '</td><td><b>' + short(g.sum) + '</b><span class="sub">' + dpct(g.sum, all) + ' суммы</span></td><td>' +
+      (withPlan ? g.plan ? '<b>' + dpct(g.sum, g.plan) + '</b><span class="sub">из ' + short(g.plan) + '</span>' : '<span class="sub">без плана</span>' : '<b>' + dpct(g.sum, all) + '</b>') + '</td></tr>').join('') + '</tbody></table></section>';
+}
+function dashBars(cls, title, rows, col, names, limit) {
+  const all = sumOf(rows), g = names.map((name, i) => { const r = rows.filter(x => x[col] === i); return { name, n: r.length, sum: sumOf(r) }; }).filter(x => x.n).sort((a, b) => b.sum - a.sum || b.n - a.n), max = g[0].sum || 1;
+  return '<section class="db-p ' + cls + '"><h3>' + title + (g.length > limit ? '<small>' + limit + ' из ' + g.length + '</small>' : '') + '</h3>' + g.slice(0, limit).map(x => '<div class="db-b"><div><span title="' + esc(x.name) + '">' + esc(x.name) + '</span><b>' + short(x.sum) + '</b></div><div class="db-meter"><i style="width:' + (x.sum / max * 100).toFixed(1) + '%"></i></div><small>' + dpct(x.sum, all) + ' суммы, ' + sales(x.n) + '</small></div>').join('') + '</section>';
+}
+function dashLeaders(c) {
+  const t = c.d.managers.map((name, i) => { const r = c.view.filter(x => x[2] === i), extra = r.filter(x => ['personal', 'massage', 'locker'].includes(dbCat(c.d.services[x[3]]))); return { name, n: r.length, sum: sumOf(r), avg: r.length ? sumOf(r) / r.length : 0, extra: sumOf(extra) }; }).filter(g => g.n);
+  if (t.length < 2) return '';
+  const best = (l, k, f) => { const g = t.slice().sort((a, b) => b[k] - a[k])[0]; return g[k] ? '<div><span>' + l + '</span><b><i class="sw" style="--c:' + dbColor(g.name) + '"></i>' + esc(g.name) + '</b><small>' + f(g[k]) + '</small></div>' : ''; };
+  return '<section class="db-p g-lead"><h3>Лидеры</h3><div class="db-lead">' + best('Сумма продаж', 'sum', short) + best('Количество', 'n', sales) + best('Средний чек', 'avg', short) + best('Доп. услуги', 'extra', short) + '</div></section>';
+}
+function dashSales(c) {
+  const d = c.d, list = c.view.slice().sort((a, b) => b[0] - a[0] || (a[1] < b[1] ? 1 : -1)), hidden = !d.lead && list.some(x => x[2] !== d.me);
+  return '<section class="db-p g-sales db-sales"><h3>Продажи<small>' + sales(list.length) + '</small></h3><table class="db-t"><thead><tr><th scope="col">Когда</th><th scope="col" style="text-align:left">Клиент</th><th scope="col" style="text-align:left">Услуга</th><th scope="col" style="text-align:left">Оплата</th><th scope="col" style="text-align:left">Менеджер</th><th scope="col">Сумма</th><th scope="col">В ПО</th></tr></thead><tbody>' +
+    list.slice(0, DB.shown).map(x => { const when = String(x[0]).padStart(2, '0') + '.' + d.month.slice(5) + ', ' + x[1], m = d.managers[x[2]];
+      return '<tr><td class="c-at">' + when + '<span class="db-m-only"> · ' + esc(m) + ' · ' + esc(d.payments[x[4]]) + '</span></td><td class="c-cl" style="text-align:left">' + (esc(x[7]) || 'Клиент скрыт') + '</td><td class="c-sv" style="text-align:left">' + esc(d.services[x[3]]) + '</td><td class="c-pay" style="text-align:left">' + esc(d.payments[x[4]]) + '</td><td class="c-mg" style="text-align:left"><i class="sw" style="--c:' + dbColor(m) + ';display:inline-block;margin-right:7px"></i>' + esc(m) + '</td><td class="c-sum"><b>' + num(x[5]) + '</b></td><td class="c-st st ' + (x[6] ? 'ok">Проведено' : 'no">Не проведено') + '</td></tr>'; }).join('') + '</tbody></table>' +
+    (list.length > DB.shown ? '<button class="btn ghost db-more" type="button" data-more="1">Показать ещё</button>' : '') + (hidden ? '<p class="db-note">Имена клиентов видны только в ваших продажах.</p>' : '') + '</section>';
 }
 
 // ---------------------------------------------------------------------
